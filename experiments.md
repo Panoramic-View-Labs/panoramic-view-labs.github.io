@@ -1,18 +1,18 @@
 ---
 layout: default
 title: Practical Experiments & Field Synthesis
-description: Real production experiments and case studies across just3ws.com, phalanxduel.com, media-pipeline, ztranscribe, and zdots that shaped Panoramic View Labs.
+description: Field case studies across real production workflows, distributed tracing rollouts, deterministic engines, and engineering working groups that forged Panoramic View Labs.
 ---
 
 # Practical Experiments &amp; Field Synthesis
 
-Panoramic View Labs was not designed top-down on a whiteboard. Every schema field, cohort separation rule, and formal proof obligation in `spec` came directly from debugging real production systems and dogfooding across incompatible runtimes.
+These specs did not start on a whiteboard. Each invariant—paired boundary closure, strict cohort separation, and formal state checks—grew out of real production blind spots.
 
 ---
 
 ## Experiment 1: Hunting the Silent 4% Application Drop
 
-Before OpenTelemetry existed in the enterprise stack, Mike Hall traced a 4% customer funnel drop across a digital consumer lending flow spanning browser UI, Rails middleware, MuleSoft integration APIs, and mainframe origination systems.
+Before OpenTelemetry existed in the enterprise stack, tracing a 4% customer funnel drop across a multi-step lending application—spanning browser UI, Rails middleware, MuleSoft integration APIs, and mainframe origination backends—exposed how easily monitoring dashboards lie.
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/panoramic-view-reconciliation.svg' | relative_url }}" alt="Reconciling interested-party understanding, implemented domain model, and observed runtime behavior in Panoramic View" />
@@ -32,7 +32,7 @@ Read the full retrospective on [just3ws.com](https://www.just3ws.com/2026/08/30/
 
 ## Experiment 2: Multi-Plane Media Operations &amp; Control-Cohort Isolation
 
-In `media-pipeline`, `ztranscribe`, and `zdots`, a single media publication journey spans bash acquisition scripts, background Ruby/Solid Queue workers, Metal GPU Whisper transcription (`ztranscribe`), local llama.cpp distillation, PostgreSQL ledgers, and YouTube quota gates.
+When multi-stage media ingestion pipelines bridge shell scripts, background queues, local GPU transcription, database ledgers, and third-party quota gates, trace gaps appear fast.
 
 ### Lessons Refined in Production (Z-357 Activation)
 
@@ -47,7 +47,7 @@ Explore the system architecture on [media-pipeline](https://github.com/just3ws/m
 
 ## Experiment 3: Deterministic Engine, Cryptographic Replay &amp; Living Diagrams
 
-[Phalanx Duel](https://phalanxduel.com/) (`phalanxduel/game`) tests the opposite architectural extreme from asynchronous media workflows: a **deterministic, zero-RNG server-authoritative state machine** shared across React Web, Go (`duel-cli`), SwiftUI, and MCP AI-agent clients.
+A deterministic multiplayer card-combat engine (shared across React Web, a Go CLI, and MCP AI clients) tests the opposite architectural extreme from async queues: zero RNG and strict rule legibility (<a href="https://phalanxduel.com/">phalanxduel.com</a>).
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/phalanx-duel-combat-cascade.svg' | relative_url }}" alt="Phalanx Duel deterministic 8-phase combat cascade and shield-weapon-clamp boundary resolution" />
@@ -76,26 +76,26 @@ When AI coding assistants modify multi-service repos without grounded structural
 ### Cross-Domain Vocabulary &amp; Security Graph Audits
 
 - **Lattice Work Rosetta Stone:** Bridges domain dialects (Clinical treatment/SBAR handoff, corporate OKRs, SRE SLIs/SLOs/SLAs, and Cartography) onto shared measurable nouns: *Friction Seam*, *Invariant*, *Gateway Target*, *Telemetry Measurement*, *Proof/Mitigation Action*, and *Carried Session Handoff*.
-- **Pavel (`PVL`) Agent &amp; AST Security Invariant Enforcement (`zdots-graph-audit`):** Named from the spoken pronunciation of `PVL`, **Pavel** operates as the Panoramic View specialist agent on `zdots`—proposing changes inside probabilistic AI sessions while deterministic `graphify` + Ruby 4 `Prism` AST audits (`libexec/zdots-graph-ruby-edges`) enforce that every inference path hits local PHI/locality gates (`assert_local!`) and encrypted attributes traverse `current_key` before code ships.
+- **AST Security Invariant Enforcement:** Static AST resolution plus knowledge-graph audits assert that every inference path traverses locality and encryption gates before code ships.
 
 ---
 
-## Experiment 5: Observability Education, Geekfest@OMF &amp; the OpenTelemetry Working Group
+## Experiment 5: Observability Education &amp; Cross-Team Working Groups
 
-Telemetry pipelines fail as often from organizational silos and intimidating setup ceremony as from missing instrumentation. Across 17 years of peer-learning work—from co-founding **Software Craftsmanship McHenry County (SCMC)** in late 2009 (with Ryan Gerry and Jim Suchy) and learning inside **Obtiva's Tuesday Geekfest** (pioneered by Dave Hoover and Kevin Taylor) to recording the **UGtastic** oral-history archive—**making learning visible** proved decisive before scaling tooling.
+Telemetry pipelines fail as often from organizational silos and intimidating setup ceremony as from missing instrumentation. Peer learning forums—weekly brown-bags paired with open community workshops—proved decisive before scaling tooling.
 
 <figure class="diagram">
-  <img src="{{ '/assets/diagrams/geekfest-to-otel-arc.svg' | relative_url }}" alt="3-year community arc from Chicago craftsmanship roots through Geekfest@OMF and the OpenTelemetry Working Group to permanent funded stewardship" />
-  <figcaption>From Obtiva Tuesday Geekfest and SCMC through 49+ Geekfest@OMF sessions and the 122-member OpenTelemetry Working Group to funded full-time stewardship (Sep 12, 2025). Source: <a href="https://www.just3ws.com/2026/11/27/geekfest-at-omf-part-4-from-brown-bag-to-community-of-practice-and-handoff.html">just3ws.com</a>.</figcaption>
+  <img src="{{ '/assets/diagrams/geekfest-to-otel-arc.svg' | relative_url }}" alt="3-year community arc from weekly brown-bag demos through an OpenTelemetry Working Group to permanent funded stewardship" />
+  <figcaption>From weekly scratch demos and a 122-member OpenTelemetry Working Group to funded full-time stewardship. Background notes: <a href="https://www.just3ws.com/2026/11/27/geekfest-at-omf-part-4-from-brown-bag-to-community-of-practice-and-handoff.html">Geekfest@OMF Part 4</a>.</figcaption>
 </figure>
 
-### Why Shared Learning Drives the Bare-Metal OTel Showcase
+### Why Shared Learning Drives the Bare-Metal Showcase
 
-- **Zero-Ceremony Scratch Demos Beat Big-Bang Rollouts:** At **Geekfest@OMF** (49+ weekly Tuesday brown-bags from November 2022 to February 2024), distributed tracing became real when engineers watched a brand-new minimal Rails app emit live OTLP spans to port `4318` on September 12, 2023—and rehearsed the February 13, 2024 SCMC talk *"From Monitoring to Observability with OpenTelemetry"* inside the same room.
-- **Representative Cross-Lane Practice (OTel WG):** Spinning out in April 2024 as OneMain Financial's first Community of Practice, the weekly **OpenTelemetry Working Group** grew to **122 invited members and 40+ active engineers across 6 lanes**, pairing on W3C `traceparent` headers, collector-edge PII scrubbing, and Rails-to-mainframe tracing under a plain-language one-page **Code of Conduct** (leave title hierarchy at the door, assume good intent, keep newcomers safe).
-- **Plan Your Exit Into Sustainable Ownership:** On September 12, 2025, that grassroots working group transitioned to **two dedicated full-time roles** and **three permanent working groups**.
+- **Zero-Ceremony Scratch Demos Beat Big-Bang Rollouts:** Distributed tracing clicked across product squads once teams watched a throwaway Rails app emit live OTLP spans to port `4318`, removing legacy-codebase defensiveness.
+- **Representative Cross-Lane Practice:** A 122-member OpenTelemetry Working Group across six lanes focused on W3C `traceparent` headers and collector-edge PII scrubbing under a plain-language one-page Code of Conduct (leave title hierarchy at the door, assume good intent, protect practitioners doing the work).
+- **Plan Your Exit Into Sustainable Ownership:** After 17 months, that grassroots forum transitioned cleanly into two dedicated full-time roles and three permanent working groups.
 
-Every design choice in **Panoramic View Labs** honors that mission: inspectable bare-metal `panoramic otel-project` pipelines, standard `127.0.0.1:4318` OTLP feeds, plain-language mental models, and lightweight container-free polyglot workshops so any engineer can teach, trace, and verify their system in minutes without waiting on heavy infrastructure. Read Parts 1–4 of the [Geekfest@OMF field series](https://www.just3ws.com/2026/11/27/geekfest-at-omf-part-4-from-brown-bag-to-community-of-practice-and-handoff.html) and [Rolling Out OpenTelemetry in the Real World](https://www.just3ws.com/2026/08/30/rolling-out-opentelemetry-in-the-real-world/).
+Every lab in **Panoramic View Labs** honors that lesson: inspectable bare-metal `panoramic otel-project` pipelines, standard `127.0.0.1:4318` OTLP feeds, and container-free workshops so any team can see how their system behaves in minutes without heavy infrastructure.
 
 ### 4-Stage Proof &amp; Teaching Lab (`make proof-lab` in `spec`)
 

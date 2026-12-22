@@ -6,7 +6,7 @@ description: Inverted nested boundary graphs, change touch-sets, Before/During/A
 
 # Mapping the System as a Complicated Machine
 
-Synthesized from the [System-as-Machine guide](https://www.just3ws.com/panoramic-view/system-as-machine/) and [Decision-Asset Cartography](https://github.com/just3ws/just3ws.github.io/blob/main/docs/panoramic-view-decision-assets-and-time-dimension.md) specification.
+When a complex distributed workflow misbehaves across services, queues, and storage layers, you do not need every internal implementation detail at once—you need a clean nested map anchored at its outer boundary.
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/panoramic-system-as-machine.svg' | relative_url }}" alt="Nested inverted graph of an outer business journey, inner decision and dependency spans, and before/after context" />

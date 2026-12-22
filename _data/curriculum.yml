@@ -19,23 +19,23 @@ seasons:
     episodes:
       - id: "ep-01-causal-chain-logs-to-pvl"
         episode_number: 1
-        title: "From Runtime Logs and 2009 AOP to Panoramic View Labs (Why Pavel Exists)"
+        title: "From Scattered Logs & AOP Seams to a Navigable Map"
         short_title: "Stop Scattering Logs: Observe at the Seam"
         format_label: "16:9 Deep Dive + 9:16 Cut"
         duration_target: "6m / 55s"
-        intent_signal: "Three Accounts Delta: Intended vs. Encoded vs. Runtime Reality"
-        companion_url: "https://www.just3ws.com/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html"
-        runnable_cmd: "open https://www.just3ws.com/panoramic-view/"
+        intent_signal: "Three Accounts Delta: Expected vs. Encoded vs. Observed Reality"
+        companion_url: "https://panoramicviewlabs.github.io/"
+        runnable_cmd: "open https://panoramicviewlabs.github.io/with-vs-without/"
         youtube_id: null
         summary: >-
-          Trace the 17-year causal chain from scattered .NET logs, HttpModules, and
-          2009 PostSharp multicast seams to heterogeneous monolith tracing, the OTel WG,
-          and the PVL ('Pavel') synthesis.
+          Why manual log statements blind production teams, how method-boundary join
+          points separate operational evidence from business logic, and how three accounts
+          turn system chaos into a map.
         beats:
-          - "Show the 2009 PostSharp OnMethodBoundaryAspect seam vs. polluted business logic."
-          - "Trace how Ruby Module#prepend & W3C traceparent scaled that idea from browser to mainframe."
-          - "Introduce PVL (pronounced 'Pavel') and why heavy container setups stayed pinned."
-          - "Preview the three live blinkenlight tells used all season: open pairs, cohort separation, and Z3 verdicts."
+          - "Compare business logic cluttered with manual logs vs. non-invasive boundary seams."
+          - "Trace why local interceptors fail when requests cross queues, gateways, and backends."
+          - "Walk the Three Accounts map: what stakeholders expect, code enforces, and runtime proves."
+          - "Preview the season blinkenlights: open pairs, cohort quarantine, and Z3 verdicts."
 
       - id: "ep-02-with-vs-without-silent-drop"
         episode_number: 2
@@ -115,22 +115,22 @@ seasons:
 
       - id: "ep-06-deterministic-software-from-nondeterministic-tools"
         episode_number: 6
-        title: "Deterministic Systems From Non-Deterministic Tools (Pavel, Z3 & dehum)"
+        title: "Getting Deterministic Software From Non-Deterministic Tools"
         short_title: "Probabilistic Helpers Inside Deterministic Seams"
         format_label: "16:9 Deep Dive + 9:16 Cut"
         duration_target: "7m / 55s"
-        intent_signal: "Z3 PROVED (unsat) + Prism AST security gate (7 ok, 0 fail) + physical FFT delta"
+        intent_signal: "Z3 PROVED (unsat) + Static AST Security Gate (0 failures)"
         companion_url: "https://www.just3ws.com/2026/10/20/phalanx-duel-make-the-rules-legible-scmc-presentation-and-game-architecture.html"
-        runnable_cmd: "zdots-graph-audit && zdots grid record"
+        runnable_cmd: "panoramic verify z3 --root examples/polyglot-journey"
         youtube_id: null
         summary: >-
-          Connect the September 2026 SCMC Phalanx Duel presentation, the high-tension wire
-          dehum investigation, and the Pavel agent on zdots to strict machine-checked boundaries.
+          Keep probabilistic AI agents out of authoritative state transitions by separating
+          exploratory hypotheses from strict schema contracts and Z3 verification gates.
         beats:
-          - "Revisit the September 15, 2026 SCMC diagram: Probabilistic Space -> Protocol Seam -> Authoritative Engine."
-          - "Run panoramic verify z3 on journey_fsm.smt2 showing mathematical refutation (unsat)."
-          - "Run zdots-graph-audit to show Ruby 4 Prism AST verification over inference calls."
-          - "Show zdots grid record 4D Tron flythrough light-trails over real PostgreSQL health tells."
+          - "Map the three-zone boundary: Probabilistic Space -> Protocol Seam -> Authoritative Engine."
+          - "Run panoramic verify z3 on journey_fsm.smt2 showing mathematical counterexample refutation."
+          - "Show how static AST dependency checks ensure inference always traverses locality gates."
+          - "Verify real signal output against physical measurements before trusting summaries."
 
       - id: "ep-07-gates-and-waits-grey-time"
         episode_number: 7
@@ -153,19 +153,19 @@ seasons:
 
       - id: "ep-08-otel-wg-education-blueprint"
         episode_number: 8
-        title: "Growing an OpenTelemetry Working Group Without Title Hierarchy"
-        short_title: "122 Engineers, 6 Lanes, 1-Page Code of Conduct"
+        title: "Growing an Enterprise OpenTelemetry Working Group Without Title Barriers"
+        short_title: "Cross-Lane Pairing With a 1-Page Code of Conduct"
         format_label: "16:9 Deep Dive + 9:16 Cut"
         duration_target: "6m / 55s"
-        intent_signal: "49+ Geekfest Sessions -> 122 OTel WG -> Funded Permanent Ownership"
+        intent_signal: "Scratch :4318 Demos -> Cross-Lane Forum -> Funded Ownership"
         companion_url: "https://panoramicviewlabs.github.io/experiments/#experiment-5"
-        runnable_cmd: "open https://panoramicviewlabs.github.io/experiments/"
+        runnable_cmd: "open https://panoramicviewlabs.github.io/cookbook/"
         youtube_id: null
         summary: >-
-          Walk the three-year community arc from Obtiva Geekfest and SCMC through Geekfest@OMF
-          and the 122-member OpenTelemetry Working Group to sustainable full-time stewardship.
+          Why instrumentation stalls on organization charts, and how low-ceremony scratch
+          demos plus a plain-language working group scale observability across teams.
         beats:
-          - "Show the Sep 12, 2023 throwaway Rails app (:4318) that sparked curiosity without politics."
-          - "Review the 5 principles of the plain-language Code of Conduct."
-          - "Contrast Conway's Law failures against representative cross-lane pairing."
-          - "Explain how designing your own exit turned grassroots practice into permanent capability."
+          - "Start with throwaway scratch demos on port :4318 to remove codebase politics."
+          - "Review the 5 rules of a plain-language Code of Conduct for cross-team rooms."
+          - "Contrast Conway's Law blind spots against peer pairing across heterogeneous queues."
+          - "Design the handoff early so grassroots practice becomes permanent team ownership."
