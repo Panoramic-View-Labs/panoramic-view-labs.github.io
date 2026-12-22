@@ -1,0 +1,58 @@
+---
+layout: default
+title: Agent Integration & Sensemaking Guide
+description: Practical guide for AI agents integrating with Pavel across harnesses to derive candidate ingress, egress, interrupt, and shared state-transition instrumentation grounded in production reality.
+---
+
+<section class="hero">
+  <p class="eyebrow">Named Agent Integration · Human-Led Sensemaking</p>
+  <h1>Integrating Agents With Pavel for System Sensemaking</h1>
+  <p class="lede">
+    AI agents can explore discrete workflows alongside a human engineer, surface hidden gaps between expectation and production telemetry, and derive concrete <code>ingress</code>, <code>egress</code>, interrupt, and state-transition candidates without inventing disconnected abstractions.
+  </p>
+  <div class="cta-row">
+    <a class="btn primary" href="https://github.com/panoramicviewlabs/spec/blob/main/docs/agent-sensemaking-guide.md" target="_blank" rel="noopener">Canonical Spec Guide</a>
+    <a class="btn" href="{{ '/cookbook/' | relative_url }}">Zero-SDK Cookbook</a>
+    <a class="btn" href="{{ '/with-vs-without/' | relative_url }}">With vs. Without</a>
+  </div>
+</section>
+
+<h2>1. How Any Named Agent Connects to Pavel</h2>
+
+<p>Agents running under <strong>Antigravity (<code>agy</code>)</strong>, <strong>Codex CLI (<code>codex</code>)</strong>, <strong>Claude Code (<code>claude</code>)</strong>, <strong>Gemini CLI (<code>gm</code>)</strong>, or <strong>Oh-My-Pi (<code>zomp</code>)</strong> share one operational contract:</p>
+
+<ul>
+  <li><strong>Shared Role Skill (<code>.agents/skills/panoramic-view/SKILL.md</code>):</strong> Defines <strong>Pavel</strong>'s read-only guardrails, cohort rules, and candidate derivation protocol cleanly across harnesses.</li>
+  <li><strong>Schemas &amp; Semconv (<code>panoramicviewlabs/spec</code>):</strong> Binds recommendations to Draft 2020-12 contracts (<code>panoramic.event.v1</code>, <code>panoramic.catalog.v1</code>, <code>panoramic.gate.v1</code>, <code>panoramic.proof.v1</code>).</li>
+  <li><strong>Feedback &amp; Recommendations (<code>zdots-ctx</code> / <code>ctx-mcp</code> / <code>zdots-issue</code>):</strong> Hydrates prior lessons, files friction tagged by <code>--reporter</code>, and inspects <code>zdots-ctx recommend</code> alongside <code>~/.config/adots/handoffs/</code>.</li>
+</ul>
+
+<h2>2. Sensemaking Discrete Workflows: Finding Candidate Seams</h2>
+
+<ol>
+  <li><strong>Start with conversation:</strong> Elicit the actor's goal, expected discrete workflow steps, suspected drop/wait seams, and explicit unknowns from the human engineer.</li>
+  <li><strong>Inspect implemented reality:</strong> Trace concrete routes, workers, state mutations, and SQL constraints in the repository and pair them with live OTLP spans (<code>panoramic otel-project</code>).</li>
+  <li><strong>Target the shared state-transition seam:</strong> When a process transitions from <code>State A</code> to <code>State B</code>, the validated state change is both the closure of <code>State A</code> and the <strong><code>ingress</code> to <code>State B</code></strong>. Carrying <code>journey_id</code>, <code>run_id</code>, and <code>correlation_id</code> across that shared commit seam prevents failures between states from vanishing.</li>
+  <li><strong>Classify interrupts and errors explicitly:</strong> Model early cancellations, timeouts, dead-letters, and human hold gates with <code>boundary.role = "error"</code> or <code>gate.disposition</code> (<code>held</code>, <code>deferred</code>, <code>rejected</code>, <code>failed</code>).</li>
+</ol>
+
+<h2>3. One Ingress Per Egress in a Pair (Distributed Goal Invariant)</h2>
+
+<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+  <div class="card">
+    <h3>Multiple Paths Share <code>journey_id</code></h3>
+    <p>A real process can accept multiple distinct ingresses (web, webhook, CLI backfill) and terminate at multiple egresses or interrupts aligned to the same business goal. Share <code>panoramic.journey.id</code> across the lifecycle, while issuing a dedicated <code>pair_id</code> per resolved ingress-to-egress instance.</p>
+  </div>
+  <div class="card">
+    <h3>Strict <code>1:1</code> Default Per <code>pair_id</code></h3>
+    <p><code>panoramic.v_boundary_pairs</code> evaluates seam closure per <code>boundary_pair_id</code> (one <code>ingress</code> paired to one <code>egress</code> or <code>error</code>). For genuinely distributed egress decisions, keep one outer <code>1:1</code> pair around the goal and spawn nested child runs (<code>parent_run_id</code>, shared <code>correlation_id</code>, child <code>pair_id</code> per distributed branch).</p>
+  </div>
+</div>
+
+<h2>4. Anchoring Recommendations to Production Reality</h2>
+
+<ul>
+  <li>Pin every candidate boundary or gate to verified <code>path:start_line..end_line</code> anchors via <code>panoramic.catalog.v1</code> (<code>lifecycle: "candidate"</code>) and check parity with <code>panoramic verify catalog</code>.</li>
+  <li>Validate state-transition completeness using Z3 (<code>panoramic verify z3</code>) and prototype boundary emission via stock OTLP attributes (<code>panoramic otel-project</code>) before introducing package dependencies.</li>
+  <li>Record verified patterns with <code>zdots-ctx add-lesson</code> and open gaps via <code>zdots-issue --reporter &lt;agent&gt;</code> so subsequent human and agent sessions build on a verified map.</li>
+</ul>

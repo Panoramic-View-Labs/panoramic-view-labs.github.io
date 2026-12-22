@@ -16,6 +16,7 @@ description: Turn silent drops, split traces, and conflicting system accounts in
   <div class="cta-row">
     <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">See the Delta: With vs. Without</a>
     <a class="btn" href="{{ '/cookbook/' | relative_url }}">Adopt Zero-SDK (Cookbook)</a>
+    <a class="btn" href="{{ '/sensemaking/' | relative_url }}">Agent Sensemaking (Pavel)</a>
     <a class="btn" href="{{ '/viewer/' | relative_url }}">Open Live Evidence Viewer</a>
     <a class="btn" href="{{ '/series/' | relative_url }}">Video Series: Blinkenlights</a>
   </div>
