@@ -17,6 +17,18 @@ description: Communicating intent through blinkenlights in Season 1 runnable wal
   </div>
 </section>
 
+<section class="card" aria-labelledby="concepts-demo-heading">
+  <h2 id="concepts-demo-heading">Live Proof Demo: Concepts in Motion</h2>
+  <p class="lede">Recorded directly from the live observability stack: operational vs. control cohort comparison, Z3 boundary proof checks, macOS <code>launchd</code> OTLP collector tap into Postgres views, and Groma/Graphify sensemaking.</p>
+  <figure class="demo-video">
+    <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border);background:#0d1117;">
+      <source src="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}" type="video/mp4">
+      Your browser does not support HTML5 video. You can <a href="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}">download the demo MP4</a>.
+    </video>
+    <figcaption class="meta">Narration by Mike Hall (synthesized voice). Recorded via <code>scripts/record_concepts_demo.mjs</code> against live stack telemetry.</figcaption>
+  </figure>
+</section>
+
 {% for season in c.seasons %}
 <h2>{{ season.name }}</h2>
 <p style="color:var(--muted);">{{ season.description }}</p>
