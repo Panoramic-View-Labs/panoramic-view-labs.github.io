@@ -16,6 +16,7 @@ description: Concepts-first system cartography, OpenTelemetry-inspired open sema
   </p>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">Compare: With vs. Without</a>
+    <a class="btn" href="{{ '/series/' | relative_url }}">Series: Blinkenlights</a>
     <a class="btn" href="{{ '/viewer/' | relative_url }}">Launch Live Evidence Viewer</a>
     <a class="btn" href="{{ '/experiments/' | relative_url }}">Read Practical Experiments</a>
     <a class="btn" href="{{ '/semconv/' | relative_url }}">Inspect semconv (`panoramic.*`)</a>

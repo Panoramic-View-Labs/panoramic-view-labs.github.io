@@ -1,0 +1,171 @@
+series_title: "Communicating Intent Through Blinkenlights"
+subtitle: "Panoramic View Labs · Season 1"
+channel_url: "https://www.youtube.com/@just3ws-mike"
+playlist_id: null
+thesis: >-
+  Observability only earns trust when you can watch a system carry real intent
+  across planes like lights on a logic analyzer—surfacing silent drops, control
+  cohorts, formal proofs, and missing evidence (`NO DATA`) instead of synthetic green
+  dashboards.
+
+seasons:
+  - number: 1
+    slug: "season-1"
+    name: "Season 1 — Communicating Intent Through Blinkenlights"
+    description: >-
+      Eight runnable episodes connecting 2009 runtime logs and AOP seams through
+      the OpenTelemetry Working Group to bare-metal OTLP traces, PostgreSQL calibration
+      views, Z3 proofs, and live browser projections.
+    episodes:
+      - id: "ep-01-causal-chain-logs-to-pvl"
+        episode_number: 1
+        title: "From Runtime Logs and 2009 AOP to Panoramic View Labs (Why Pavel Exists)"
+        short_title: "Stop Scattering Logs: Observe at the Seam"
+        format_label: "16:9 Deep Dive + 9:16 Cut"
+        duration_target: "6m / 55s"
+        intent_signal: "Three Accounts Delta: Intended vs. Encoded vs. Runtime Reality"
+        companion_url: "https://www.just3ws.com/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html"
+        runnable_cmd: "open https://www.just3ws.com/panoramic-view/"
+        youtube_id: null
+        summary: >-
+          Trace the 17-year causal chain from scattered .NET logs, HttpModules, and
+          2009 PostSharp multicast seams to heterogeneous monolith tracing, the OTel WG,
+          and the PVL ('Pavel') synthesis.
+        beats:
+          - "Show the 2009 PostSharp OnMethodBoundaryAspect seam vs. polluted business logic."
+          - "Trace how Ruby Module#prepend & W3C traceparent scaled that idea from browser to mainframe."
+          - "Introduce PVL (pronounced 'Pavel') and why heavy container setups stayed pinned."
+          - "Preview the three live blinkenlight tells used all season: open pairs, cohort separation, and Z3 verdicts."
+
+      - id: "ep-02-with-vs-without-silent-drop"
+        episode_number: 2
+        title: "With vs. Without Panoramic View: Catching the Silent 4% Drop"
+        short_title: "HTTP 200 Lied: Catching an Open Ingress Seam"
+        format_label: "16:9 Deep Dive + 9:16 Cut"
+        duration_target: "5m / 50s"
+        intent_signal: "v_boundary_pairs -> pair-case-drop | closed = false (Open Seam Amber Tell)"
+        companion_url: "https://panoramicviewlabs.github.io/with-vs-without/"
+        runnable_cmd: "open 'https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=operational'"
+        youtube_id: null
+        summary: >-
+          Compare stock monitoring metrics returning HTTP 200 against paired boundary
+          markers catching an unclosed 4 KB cookie-overflow drop before escalation panic begins.
+        beats:
+          - "Show naive dashboard greens hiding a dropped Rack session."
+          - "Load /viewer/?preset=comparison&cohort=operational to light up open=1 on run-case-silent-drop."
+          - "Inspect run-case-healed closing ingress -> handoff -> egress (closed=1)."
+          - "Verify the matching SQL output on panoramic.v_boundary_pairs."
+
+      - id: "ep-03-cohort-calibration-isolation"
+        episode_number: 3
+        title: "Cohort Hygiene: Never Let Synthetic Probes Poison Baseline Latency"
+        short_title: "Operational vs. Control: Keep Your p95 Honest"
+        format_label: "16:9 Deep Dive + 9:16 Cut"
+        duration_target: "5m / 45s"
+        intent_signal: "v_cohort_calibration -> operational (15.2ms) vs. control (340.0ms)"
+        companion_url: "https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=control"
+        runnable_cmd: "open 'https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=control'"
+        youtube_id: null
+        summary: >-
+          Demonstrate how canary traffic and fault injections wake on-call when mixed
+          into production metrics, and how a two-value panoramic.cohort attribute isolates them.
+        beats:
+          - "Switch the live viewer dropdown between operational and control cohorts."
+          - "Inspect COOKIE_4KB_OVERFLOW at 340.0ms quarantined strictly under cohort=control."
+          - "Show how empty operational windows render honest calibration/NO DATA status instead of 0% errors."
+          - "Connect this rule back to the Epistemic Hygiene rule in media-pipeline and zdots."
+
+      - id: "ep-04-zero-sdk-stock-otel-projection"
+        episode_number: 4
+        title: "Concepts First, Zero Lock-In: Stock OpenTelemetry → panoramic otel-project"
+        short_title: "Zero Custom Libraries Needed: Pure OTLP Attributes"
+        format_label: "16:9 Deep Dive + 9:16 Cut"
+        duration_target: "6m / 60s"
+        intent_signal: "Jaeger v2 (:16686) + panoramic.v_run_waterfall joined on stock-otel-worker"
+        companion_url: "https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab"
+        runnable_cmd: "cd ~/github.com/panoramicviewlabs/spec && make proof-lab"
+        youtube_id: null
+        summary: >-
+          Send pure Python stdlib OTLP JSON without importing any panoramic-* SDK, route
+          through bare-metal otel-collector into Jaeger v2, and project into PostgreSQL.
+        beats:
+          - "Inspect stage3_stock_otel.py importing only stdlib json and urllib."
+          - "Push span carrying panoramic.* attributes live to 127.0.0.1:4318/v1/traces."
+          - "Run panoramic otel-project and show ledger.post joining run-lab-remediated in PostgreSQL."
+          - "Run make proof-lab end-to-end as a 15-minute newcomer test."
+
+      - id: "ep-05-six-planes-one-traceparent-bare-metal"
+        episode_number: 5
+        title: "Six Planes, One traceparent, Zero Containers (make showcase)"
+        short_title: "Shell to PostgreSQL in 5 Seconds Without Docker"
+        format_label: "16:9 Deep Dive + 9:16 Cut"
+        duration_target: "7m / 60s"
+        intent_signal: "Shell -> Go -> TS -> Python -> Ruby -> PostgreSQL + Jaeger v2 lit in sequence"
+        companion_url: "https://github.com/panoramicviewlabs/spec/tree/main/examples/polyglot-journey"
+        runnable_cmd: "cd ~/github.com/panoramicviewlabs/spec && make showcase"
+        youtube_id: null
+        summary: >-
+          Pin heavy container infrastructure and watch one distributed journey propagate W3C
+          traceparent across five runtimes directly into local Jaeger and PostgreSQL.
+        beats:
+          - "Explain why container-requiring PVL-014 is pinned while keeping the exact value goal."
+          - "Run make showcase linking Shell, Go, Node/TS, Python, and Ruby under one trace_id."
+          - "Inspect ~/.local/state/zsh/collector-traces.json projected back through panoramic otel-project."
+          - "Browse the resulting showcase stream live in the portal viewer."
+
+      - id: "ep-06-deterministic-software-from-nondeterministic-tools"
+        episode_number: 6
+        title: "Deterministic Systems From Non-Deterministic Tools (Pavel, Z3 & dehum)"
+        short_title: "Probabilistic Helpers Inside Deterministic Seams"
+        format_label: "16:9 Deep Dive + 9:16 Cut"
+        duration_target: "7m / 55s"
+        intent_signal: "Z3 PROVED (unsat) + Prism AST security gate (7 ok, 0 fail) + physical FFT delta"
+        companion_url: "https://www.just3ws.com/2026/10/20/phalanx-duel-make-the-rules-legible-scmc-presentation-and-game-architecture.html"
+        runnable_cmd: "zdots-graph-audit && zdots grid record"
+        youtube_id: null
+        summary: >-
+          Connect the September 2026 SCMC Phalanx Duel presentation, the high-tension wire
+          dehum investigation, and the Pavel agent on zdots to strict machine-checked boundaries.
+        beats:
+          - "Revisit the September 15, 2026 SCMC diagram: Probabilistic Space -> Protocol Seam -> Authoritative Engine."
+          - "Run panoramic verify z3 on journey_fsm.smt2 showing mathematical refutation (unsat)."
+          - "Run zdots-graph-audit to show Ruby 4 Prism AST verification over inference calls."
+          - "Show zdots grid record 4D Tron flythrough light-trails over real PostgreSQL health tells."
+
+      - id: "ep-07-gates-and-waits-grey-time"
+        episode_number: 7
+        title: "Gates & Waits: Separating Machine Work From Human & Agent Waiting"
+        short_title: "Where Did the Week Go? Measuring Grey Wait Time"
+        format_label: "16:9 Deep Dive + 9:16 Cut"
+        duration_target: "5m / 50s"
+        intent_signal: "panoramic.v_gates_and_waits -> duration_ms (350ms) vs. wait_ms (42000ms)"
+        companion_url: "https://panoramicviewlabs.github.io/gates-and-waits/"
+        runnable_cmd: "panoramic gates stamp -work-item PVL-018 -gate review -owner dev -git-rev HEAD"
+        youtube_id: null
+        summary: >-
+          Stop conflating CI/compute speed with calendar delivery time by stamping explicit
+          human, review, and agent approval gates under panoramic.gate.v1.
+        beats:
+          - "Stamp real commit-to-gate timing with panoramic gates stamp -git-rev."
+          - "Query panoramic.v_gates_and_waits to separate execution from queue/review waits."
+          - "Inspect wait waterfalls inside the live portable viewer."
+          - "Show how small PR slices compress grey wait without rushing checks."
+
+      - id: "ep-08-otel-wg-education-blueprint"
+        episode_number: 8
+        title: "Growing an OpenTelemetry Working Group Without Title Hierarchy"
+        short_title: "122 Engineers, 6 Lanes, 1-Page Code of Conduct"
+        format_label: "16:9 Deep Dive + 9:16 Cut"
+        duration_target: "6m / 55s"
+        intent_signal: "49+ Geekfest Sessions -> 122 OTel WG -> Funded Permanent Ownership"
+        companion_url: "https://panoramicviewlabs.github.io/experiments/#experiment-5"
+        runnable_cmd: "open https://panoramicviewlabs.github.io/experiments/"
+        youtube_id: null
+        summary: >-
+          Walk the three-year community arc from Obtiva Geekfest and SCMC through Geekfest@OMF
+          and the 122-member OpenTelemetry Working Group to sustainable full-time stewardship.
+        beats:
+          - "Show the Sep 12, 2023 throwaway Rails app (:4318) that sparked curiosity without politics."
+          - "Review the 5 principles of the plain-language Code of Conduct."
+          - "Contrast Conway's Law failures against representative cross-lane pairing."
+          - "Explain how designing your own exit turned grassroots practice into permanent capability."

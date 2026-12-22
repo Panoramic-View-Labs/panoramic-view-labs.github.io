@@ -13,6 +13,7 @@ SITE = ROOT / "_site"
 REQUIRED_OUTPUTS = [
     "index.html",
     "with-vs-without/index.html",
+    "series/index.html",
     "experiments/index.html",
     "system-as-machine/index.html",
     "gates-and-waits/index.html",
