@@ -26,7 +26,7 @@ Before OpenTelemetry existed in the enterprise stack, Mike Hall traced a 4% cust
   1. **Pair outer boundaries (`ingress` ↔ `egress` / `error`)** so silent middle drops leave open pairs instead of disappearing.
   2. **Never trust inferred intent without runtime boundary receipts.**
 
-Read the full retrospective on [just3ws.com](https://www.just3ws.com/2026/08/30/hunting-the-4-percent-defect-rails-cookie-overflow.html).
+Read the full retrospective on [just3ws.com](https://www.just3ws.com/2026/08/30/hunting-the-4-percent-defect-rails-cookie-overflow.html) or walk through the interactive <a href="{{ '/with-vs-without/' | relative_url }}">With vs. Without Panoramic View</a> comparison.
 
 ---
 

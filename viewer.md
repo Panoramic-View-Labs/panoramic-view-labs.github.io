@@ -12,6 +12,7 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
   </p>
   <div class="cta-row">
     <button id="loadShowcaseBtn" class="btn primary" type="button">Bare-Metal Polyglot + OTLP Showcase</button>
+    <button id="loadComparisonBtn" class="btn" type="button">With vs. Without (4% Drop + Cohort)</button>
     <button id="loadProofLabBtn" class="btn" type="button">4-Stage Proof &amp; Teaching Lab</button>
     <button id="loadMixedBtn" class="btn" type="button">Load Mixed Multi-Terrain Demo</button>
     <button id="loadMediaBtn" class="btn" type="button">Media Pipeline + ztranscribe Run</button>
@@ -264,8 +265,10 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
 
   const SHOWCASE_URL = "{{ '/assets/data/polyglot-showcase.jsonl' | relative_url }}";
   const PROOF_LAB_URL = "{{ '/assets/data/proof-lab.jsonl' | relative_url }}";
+  const COMPARISON_URL = "{{ '/assets/data/with-vs-without.jsonl' | relative_url }}";
 
   document.getElementById("loadShowcaseBtn").addEventListener("click", () => loadRemoteStream(SHOWCASE_URL, cohortSelect.value));
+  document.getElementById("loadComparisonBtn").addEventListener("click", () => loadRemoteStream(COMPARISON_URL, cohortSelect.value));
   document.getElementById("loadProofLabBtn").addEventListener("click", () => loadRemoteStream(PROOF_LAB_URL, cohortSelect.value));
   document.getElementById("loadMixedBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"));
   document.getElementById("loadMediaBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"));
@@ -279,5 +282,16 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
     render();
   });
 
-  loadRemoteStream(SHOWCASE_URL, "operational");
+  const params = new URLSearchParams(window.location.search);
+  const initialCohort = params.get("cohort") === "control" ? "control" : "operational";
+  const initialPreset = params.get("preset");
+  if (initialPreset === "comparison") {
+    loadRemoteStream(COMPARISON_URL, initialCohort);
+  } else if (initialPreset === "proof-lab") {
+    loadRemoteStream(PROOF_LAB_URL, initialCohort);
+  } else if (initialPreset === "mixed") {
+    loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], initialCohort);
+  } else {
+    loadRemoteStream(SHOWCASE_URL, initialCohort);
+  }
 </script>

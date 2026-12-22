@@ -15,7 +15,8 @@ description: Concepts-first system cartography, OpenTelemetry-inspired open sema
     <strong>Panoramic View Labs</strong> (<code>PVL</code>, pronounced <em>"Pavel"</em>—also the name of our specialist system-cartography agent) grew out of enterprise production diagnosis (tracing digital workflows end to end from browser to application services to integration buses to mainframes and back again), observability education via <strong>Geekfest@OMF</strong> and the <strong>OpenTelemetry Working Group (OTel WG)</strong>, grassroots developer communities (<strong>SCMC</strong>, <strong>Obtiva Geekfest</strong>, <strong>UGtastic</strong>), and building deterministic systems with non-deterministic tools across <strong>Phalanx Duel</strong>, <strong>dehum</strong>, and media automation.
   </p>
   <div class="cta-row">
-    <a class="btn primary" href="{{ '/viewer/' | relative_url }}">Launch Live Evidence Viewer</a>
+    <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">Compare: With vs. Without</a>
+    <a class="btn" href="{{ '/viewer/' | relative_url }}">Launch Live Evidence Viewer</a>
     <a class="btn" href="{{ '/experiments/' | relative_url }}">Read Practical Experiments</a>
     <a class="btn" href="{{ '/semconv/' | relative_url }}">Inspect semconv (`panoramic.*`)</a>
     <a class="btn" href="https://github.com/panoramicviewlabs/spec">Browse `spec` on GitHub</a>

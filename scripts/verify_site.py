@@ -12,6 +12,7 @@ SITE = ROOT / "_site"
 
 REQUIRED_OUTPUTS = [
     "index.html",
+    "with-vs-without/index.html",
     "experiments/index.html",
     "system-as-machine/index.html",
     "gates-and-waits/index.html",
@@ -20,6 +21,7 @@ REQUIRED_OUTPUTS = [
     "assets/css/site.css",
     "assets/js/panoramic-ui.js",
     "assets/diagrams/roadmap-dag.svg",
+    "assets/diagrams/with-vs-without.svg",
     "schemas/panoramic.event.v1.schema.json",
     "schemas/panoramic.slo.v1.schema.json",
 ]
