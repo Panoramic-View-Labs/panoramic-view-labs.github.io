@@ -58,7 +58,7 @@ Explore the system architecture on [media-pipeline](https://github.com/just3ws/m
 
 - **Deterministic State + Ledger Hash Parity:** Every move executes through an 8-phase lifecycle with canonical SHA-256 turn hashes in `PostgresLedgerStore`, allowing full replay verification across WebSocket (`/ws`), HTTP, and Go CLI clients using `@panoramicviewlabs/core` and `panoramic-go`.
 - **Two-Tier Living Architecture:** Instead of hand-maintained diagrams that rot within a week, Phalanx Duel enforces machine-checked wiki diagrams (pinned to `Applies to version` and a 90-day `Reconfirm by` date via `check-diagram-freshness`) alongside auto-generated Groma C4 maps and [4D Panoramic Orbit](https://phalanxduel.com/panoramic-orbit/) views. PVL generalizes this pattern into `panoramic verify diagrams`.
-- **Formal Counterexample Refutation (Z3):** Both Phalanx Duel (8/8 combat, carryover, and noninterference proofs plus a 2,355,388-case reference proof) and `media-pipeline` (FK DAG acyclicity, FSM termination, CLI mutex, trace conformance, surface coverage) compile machine-checkable SMT-LIB2 obligations verified through `panoramic verify z3`.
+- **Formal Counterexample Refutation (Z3) &amp; Deterministic Engine Seam:** Presented at SCMC on September 15, 2026 (<a href="https://www.just3ws.com/2026/10/20/phalanx-duel-make-the-rules-legible-scmc-presentation-and-game-architecture.html"><em>Phalanx Duel: Make the Rules Legible</em></a>) as a study in building strictly deterministic software using non-deterministic AI tooling: probabilistic agents propose actions through explicit schema boundaries while Z3 (8/8 combat, carryover, and noninterference proofs plus a 2,355,388-case reference proof) and `panoramic verify z3` enforce deterministic correctness.
 
 Read Parts 3 and 4 of the [Phalanx Duel engineering series](https://phalanxduel.com/articles/living-architecture-and-diagrams/).
 
@@ -76,7 +76,7 @@ When AI coding assistants modify multi-service repos without grounded structural
 ### Cross-Domain Vocabulary &amp; Security Graph Audits
 
 - **Lattice Work Rosetta Stone:** Bridges domain dialects (Clinical treatment/SBAR handoff, corporate OKRs, SRE SLIs/SLOs/SLAs, and Cartography) onto shared measurable nouns: *Friction Seam*, *Invariant*, *Gateway Target*, *Telemetry Measurement*, *Proof/Mitigation Action*, and *Carried Session Handoff*.
-- **AST Security Invariant Enforcement (`zdots-graph-audit`):** Uses `graphify` plus Ruby 4 `Prism` constant-receiver resolution (`libexec/zdots-graph-ruby-edges`) to assert every inference path traverses local PHI/locality gates (`assert_local!`) and encrypted attributes traverse `current_key` before code ships.
+- **Pavel (`PVL`) Agent &amp; AST Security Invariant Enforcement (`zdots-graph-audit`):** Named from the spoken pronunciation of `PVL`, **Pavel** operates as the Panoramic View specialist agent on `zdots`—proposing changes inside probabilistic AI sessions while deterministic `graphify` + Ruby 4 `Prism` AST audits (`libexec/zdots-graph-ruby-edges`) enforce that every inference path hits local PHI/locality gates (`assert_local!`) and encrypted attributes traverse `current_key` before code ships.
 
 ---
 

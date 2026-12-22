@@ -12,7 +12,7 @@ description: Concepts-first system cartography, OpenTelemetry-inspired open sema
     what stakeholders believe it does, what source code and schemas say it does, and what runtime traces and ledgers prove it did.
   </p>
   <p>
-    Born out of enterprise production diagnosis (tracing digital workflows end to end from browser to application services to integration buses to mainframes and back again), cross-team observability education via <strong>Geekfest@OMF</strong> and the <strong>OpenTelemetry Working Group (OTel WG)</strong>, grassroots developer communities (<strong>SCMC</strong>, <strong>Obtiva Geekfest</strong>, <strong>UGtastic</strong>), and live media/game dogfooding, packaged under <strong>Panoramic View Labs</strong> as zero-lock-in schemas and idiomatic adapters.
+    <strong>Panoramic View Labs</strong> (<code>PVL</code>, pronounced <em>"Pavel"</em>—also the name of our specialist system-cartography agent) grew out of enterprise production diagnosis (tracing digital workflows end to end from browser to application services to integration buses to mainframes and back again), observability education via <strong>Geekfest@OMF</strong> and the <strong>OpenTelemetry Working Group (OTel WG)</strong>, grassroots developer communities (<strong>SCMC</strong>, <strong>Obtiva Geekfest</strong>, <strong>UGtastic</strong>), and building deterministic systems with non-deterministic tools across <strong>Phalanx Duel</strong>, <strong>dehum</strong>, and media automation.
   </p>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/viewer/' | relative_url }}">Launch Live Evidence Viewer</a>
