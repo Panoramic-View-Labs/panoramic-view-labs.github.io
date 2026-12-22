@@ -12,6 +12,7 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
   </p>
   <div class="cta-row">
     <button id="loadShowcaseBtn" class="btn primary" type="button">Bare-Metal Polyglot + OTLP Showcase</button>
+    <button id="loadProofLabBtn" class="btn" type="button">4-Stage Proof &amp; Teaching Lab</button>
     <button id="loadMixedBtn" class="btn" type="button">Load Mixed Multi-Terrain Demo</button>
     <button id="loadMediaBtn" class="btn" type="button">Media Pipeline + ztranscribe Run</button>
     <button id="loadPhalanxBtn" class="btn" type="button">Phalanx Duel (Control Cohort)</button>
@@ -248,9 +249,9 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
     render();
   }
 
-  async function loadShowcase(cohort = "operational") {
+  async function loadRemoteStream(url, cohort = "operational") {
     try {
-      const resp = await fetch("{{ '/assets/data/polyglot-showcase.jsonl' | relative_url }}");
+      const resp = await fetch(url);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const text = await resp.text();
       cohortSelect.value = cohort;
@@ -261,7 +262,11 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
     }
   }
 
-  document.getElementById("loadShowcaseBtn").addEventListener("click", () => loadShowcase(cohortSelect.value));
+  const SHOWCASE_URL = "{{ '/assets/data/polyglot-showcase.jsonl' | relative_url }}";
+  const PROOF_LAB_URL = "{{ '/assets/data/proof-lab.jsonl' | relative_url }}";
+
+  document.getElementById("loadShowcaseBtn").addEventListener("click", () => loadRemoteStream(SHOWCASE_URL, cohortSelect.value));
+  document.getElementById("loadProofLabBtn").addEventListener("click", () => loadRemoteStream(PROOF_LAB_URL, cohortSelect.value));
   document.getElementById("loadMixedBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"));
   document.getElementById("loadMediaBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"));
   document.getElementById("loadPhalanxBtn").addEventListener("click", () => loadPreset(PHALANX_LINES, "control"));
@@ -274,5 +279,5 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
     render();
   });
 
-  loadShowcase("operational");
+  loadRemoteStream(SHOWCASE_URL, "operational");
 </script>

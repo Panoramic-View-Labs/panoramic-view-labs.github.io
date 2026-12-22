@@ -96,3 +96,12 @@ Telemetry pipelines fail as often from organizational silos and intimidating set
 - **Plan Your Exit Into Sustainable Ownership:** On September 12, 2025, that grassroots working group transitioned to **two dedicated full-time roles** and **three permanent working groups**.
 
 Every design choice in **Panoramic View Labs** honors that mission: inspectable bare-metal `panoramic otel-project` pipelines, standard `127.0.0.1:4318` OTLP feeds, plain-language mental models, and lightweight container-free polyglot workshops so any engineer can teach, trace, and verify their system in minutes without waiting on heavy infrastructure. Read Parts 1–4 of the [Geekfest@OMF field series](https://www.just3ws.com/2026/11/27/geekfest-at-omf-part-4-from-brown-bag-to-community-of-practice-and-handoff.html) and [Rolling Out OpenTelemetry in the Real World](https://www.just3ws.com/2026/08/30/rolling-out-opentelemetry-in-the-real-world/).
+
+### 4-Stage Proof &amp; Teaching Lab (`make proof-lab` in `spec`)
+
+To make that philosophy empirically falsifiable by any engineer or team without containers, run `make proof-lab` inside [`spec/examples/proof-lab/`](https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab):
+
+1. **Stage 1 — Timed First Trace (`cohort=control`)**: Emits a live `control` trace and records onboarding latency (`onboarding_first_trace`) via `panoramic.gate.v1`.
+2. **Stage 2 — Silent Drop Boundary Drill**: Compares an unclosed `ingress` drop (`pair-lab-drop` → `closed=false` in `panoramic.v_boundary_pairs`) against a closed remediation (`pair-lab-fixed` → `closed=true`) plus the Z3 silent-drop theorem (`unsat`).
+3. **Stage 3 — Zero-Lock-In Stock OTel Span**: Sends pure Python-stdlib OTLP JSON (`zero-sdk-otel-stdlib`, importing **no** `panoramic-*` library) and joins `ledger.post` into `panoramic.v_run_waterfall` right beside SDK steps via `panoramic otel-project`.
+4. **Stage 4 — Conformance &amp; Viewer Export**: Validates all events and gate stamps against Draft 2020-12 schemas and exports the bundle playable interactively in the [Live Portable Evidence Viewer]({{ '/viewer/' | relative_url }}).
