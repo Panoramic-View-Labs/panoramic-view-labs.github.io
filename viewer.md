@@ -11,7 +11,8 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
     Paste or upload any <code>panoramic.event.v1</code> or <code>panoramic.gate.v1</code> JSONL stream, switch cohorts to isolate synthetic control runs from operational baselines, and inspect boundary pair closure plus Gates &amp; Waits waterfalls directly in your browser.
   </p>
   <div class="cta-row">
-    <button id="loadMixedBtn" class="btn primary" type="button">Load Mixed Multi-Terrain Demo</button>
+    <button id="loadShowcaseBtn" class="btn primary" type="button">Bare-Metal Polyglot + OTLP Showcase</button>
+    <button id="loadMixedBtn" class="btn" type="button">Load Mixed Multi-Terrain Demo</button>
     <button id="loadMediaBtn" class="btn" type="button">Media Pipeline + ztranscribe Run</button>
     <button id="loadPhalanxBtn" class="btn" type="button">Phalanx Duel (Control Cohort)</button>
   </div>
@@ -247,6 +248,20 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
     render();
   }
 
+  async function loadShowcase(cohort = "operational") {
+    try {
+      const resp = await fetch("{{ '/assets/data/polyglot-showcase.jsonl' | relative_url }}");
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const text = await resp.text();
+      cohortSelect.value = cohort;
+      jsonlInput.value = text.trim();
+      render();
+    } catch {
+      loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], cohort);
+    }
+  }
+
+  document.getElementById("loadShowcaseBtn").addEventListener("click", () => loadShowcase(cohortSelect.value));
   document.getElementById("loadMixedBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"));
   document.getElementById("loadMediaBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"));
   document.getElementById("loadPhalanxBtn").addEventListener("click", () => loadPreset(PHALANX_LINES, "control"));
@@ -259,5 +274,5 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
     render();
   });
 
-  loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational");
+  loadShowcase("operational");
 </script>

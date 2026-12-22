@@ -71,8 +71,8 @@ description: Concepts-first system cartography, OpenTelemetry-inspired open sema
 </table>
 
 <figure class="diagram">
-  <img src="{{ '/assets/diagrams/roadmap-dag.svg' | relative_url }}" alt="Panoramic View Labs initialization and migration DAG across Wave 1 contracts, Wave 2 language adapters, Wave 3 dogfooded applications, and Wave 4 portal and OpenTelemetry Astronomy Shop showcase" />
-  <figcaption>Initiative dependency DAG tracked in <a href="https://github.com/panoramicviewlabs/spec/blob/main/docs/diagrams/roadmap-dag.d2"><code>spec/docs/diagrams/roadmap-dag.d2</code></a> — Waves 1–3 complete across Go, TypeScript, Ruby/Rails, Python, Shell, and PostgreSQL.</figcaption>
+  <img src="{{ '/assets/diagrams/roadmap-dag.svg' | relative_url }}" alt="Panoramic View Labs initialization and migration DAG across Wave 1 contracts, Wave 2 language adapters, Wave 3 dogfooded applications, and Wave 4 portal and native OpenTelemetry polyglot showcase" />
+  <figcaption>Initiative dependency DAG tracked in <a href="https://github.com/panoramicviewlabs/spec/blob/main/docs/diagrams/roadmap-dag.d2"><code>spec/docs/diagrams/roadmap-dag.d2</code></a> — Waves 1–4 core deliverables complete across Shell, Go, TypeScript, Python, Ruby, PostgreSQL, Z3, and native OTLP projection (optional container packaging pinned).</figcaption>
 </figure>
 
 <h2>Live Dogfooded Terrains</h2>
