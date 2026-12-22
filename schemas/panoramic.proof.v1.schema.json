@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.proof.v1.schema.json",
+  "$id": "https://panoramicviewlabs.github.io/schemas/panoramic.proof.v1.schema.json",
   "title": "panoramic.proof.v1",
   "description": "Formal verification certificate generated from Z3 SMT proof suites.",
   "type": "object",

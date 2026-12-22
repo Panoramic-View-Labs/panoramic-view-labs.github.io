@@ -1,11 +1,11 @@
 ---
 layout: default
 title: Live Portable Evidence Viewer
-description: Interactive browser projection powered by @panoramic-view/core/ui rendering multi-terrain operational runs, control tracer baselines, and Gates & Waits waterfalls.
+description: Interactive browser projection powered by @panoramicviewlabs/core/ui rendering multi-terrain operational runs, control tracer baselines, and Gates & Waits waterfalls.
 ---
 
 <section class="hero">
-  <p class="eyebrow">Powered by `@panoramic-view/core/ui` (Zero Build, Static Browser ESM)</p>
+  <p class="eyebrow">Powered by `@panoramicviewlabs/core/ui` (Zero Build, Static Browser ESM)</p>
   <h1>Live Portable Evidence Viewer</h1>
   <p class="lede">
     Paste or upload any <code>panoramic.event.v1</code> or <code>panoramic.gate.v1</code> JSONL stream, switch cohorts to isolate synthetic control runs from operational baselines, and inspect boundary pair closure plus Gates &amp; Waits waterfalls directly in your browser.

@@ -56,7 +56,7 @@ Explore the system architecture on [media-pipeline](https://github.com/just3ws/m
 
 ### Key Practices Cross-Pollinated into PVL
 
-- **Deterministic State + Ledger Hash Parity:** Every move executes through an 8-phase lifecycle with canonical SHA-256 turn hashes in `PostgresLedgerStore`, allowing full replay verification across WebSocket (`/ws`), HTTP, and Go CLI clients using `@panoramic-view/core` and `panoramic-go`.
+- **Deterministic State + Ledger Hash Parity:** Every move executes through an 8-phase lifecycle with canonical SHA-256 turn hashes in `PostgresLedgerStore`, allowing full replay verification across WebSocket (`/ws`), HTTP, and Go CLI clients using `@panoramicviewlabs/core` and `panoramic-go`.
 - **Two-Tier Living Architecture:** Instead of hand-maintained diagrams that rot within a week, Phalanx Duel enforces machine-checked wiki diagrams (pinned to `Applies to version` and a 90-day `Reconfirm by` date via `check-diagram-freshness`) alongside auto-generated Groma C4 maps and [4D Panoramic Orbit](https://phalanxduel.com/panoramic-orbit/) views. PVL generalizes this pattern into `panoramic verify diagrams`.
 - **Formal Counterexample Refutation (Z3):** Both Phalanx Duel (8/8 combat, carryover, and noninterference proofs plus a 2,355,388-case reference proof) and `media-pipeline` (FK DAG acyclicity, FSM termination, CLI mutex, trace conformance, surface coverage) compile machine-checkable SMT-LIB2 obligations verified through `panoramic verify z3`.
 

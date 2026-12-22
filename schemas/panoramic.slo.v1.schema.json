@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.slo.v1.schema.json",
+  "$id": "https://panoramicviewlabs.github.io/schemas/panoramic.slo.v1.schema.json",
   "title": "panoramic.slo.v1",
   "description": "Versioned SLO policy rules enforcing explicit operational sample windows, sustained breach windows, and metric-safe alert labels.",
   "type": "object",

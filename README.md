@@ -1,6 +1,6 @@
-# panoramic-view-labs.github.io
+# panoramicviewlabs.github.io
 
-Public documentation portal and interactive field guide for **Panoramic View Labs** (`https://panoramic-view-labs.github.io`).
+Public documentation portal and interactive field guide for **Panoramic View Labs** (`https://panoramicviewlabs.github.io`).
 
-- Driven by semantic conventions and schemas from [`Panoramic-View-Labs/spec`](https://github.com/Panoramic-View-Labs/spec).
-- Embeds static diagram outputs and the portable viewer from [`Panoramic-View-Labs/panoramic-ts`](https://github.com/Panoramic-View-Labs/panoramic-ts).
+- Driven by semantic conventions and schemas from [`panoramicviewlabs/spec`](https://github.com/panoramicviewlabs/spec).
+- Embeds static diagram outputs and the portable viewer from [`panoramicviewlabs/panoramic-ts`](https://github.com/panoramicviewlabs/panoramic-ts).

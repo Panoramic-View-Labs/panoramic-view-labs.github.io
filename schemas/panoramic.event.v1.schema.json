@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.event.v1.schema.json",
+  "$id": "https://panoramicviewlabs.github.io/schemas/panoramic.event.v1.schema.json",
   "title": "panoramic.event.v1",
   "description": "Portable durable evidence envelope emitted across TypeScript, Go, Ruby, Python, and Shell runtimes.",
   "type": "object",

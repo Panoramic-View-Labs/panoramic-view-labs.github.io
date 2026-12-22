@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.gate.v1.schema.json",
+  "$id": "https://panoramicviewlabs.github.io/schemas/panoramic.gate.v1.schema.json",
   "title": "panoramic.gate.v1",
   "description": "Gates and Waits stamp schema unifying human/agent delivery timelines with Panoramic workflow journeys.",
   "type": "object",

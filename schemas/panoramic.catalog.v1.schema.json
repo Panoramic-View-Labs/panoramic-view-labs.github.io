@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.catalog.v1.schema.json",
+  "$id": "https://panoramicviewlabs.github.io/schemas/panoramic.catalog.v1.schema.json",
   "title": "panoramic.catalog.v1",
   "description": "Curated inventory of systems, workflow contracts, gates, evidence stores, and source-line anchors.",
   "type": "object",

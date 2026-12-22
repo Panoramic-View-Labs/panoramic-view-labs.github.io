@@ -15,7 +15,7 @@ TS_DIR = ROOT.parent / "panoramic-ts"
 SEMCONV_HEADER = """---
 layout: default
 title: Semantic Conventions & Schemas
-description: Generated panoramic.* semantic conventions and Draft 2020-12 JSON Schemas from Panoramic-View-Labs/spec.
+description: Generated panoramic.* semantic conventions and Draft 2020-12 JSON Schemas from panoramicviewlabs/spec.
 ---
 
 """

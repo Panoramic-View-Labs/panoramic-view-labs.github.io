@@ -18,7 +18,7 @@ description: Concepts-first system cartography, OpenTelemetry-inspired open sema
     <a class="btn primary" href="{{ '/viewer/' | relative_url }}">Launch Live Evidence Viewer</a>
     <a class="btn" href="{{ '/experiments/' | relative_url }}">Read Practical Experiments</a>
     <a class="btn" href="{{ '/semconv/' | relative_url }}">Inspect semconv (`panoramic.*`)</a>
-    <a class="btn" href="https://github.com/Panoramic-View-Labs/spec">Browse `spec` on GitHub</a>
+    <a class="btn" href="https://github.com/panoramicviewlabs/spec">Browse `spec` on GitHub</a>
   </div>
 </section>
 
@@ -61,24 +61,24 @@ description: Concepts-first system cartography, OpenTelemetry-inspired open sema
     <tr><th>Repository</th><th>Role</th><th>Idiomatic Conventions</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="https://github.com/Panoramic-View-Labs/spec"><code>spec</code></a></td><td>Single source of truth</td><td><code>semconv/panoramic.yaml</code>, Draft 2020-12 JSON Schemas, codegen, canonical skills, RFCs</td></tr>
-    <tr><td><a href="https://github.com/Panoramic-View-Labs/panoramic-go"><code>panoramic-go</code></a></td><td>Go SDK, CLI &amp; shell shim</td><td><code>context.Context</code> carrier, <code>panoramic emit</code> / <code>gates stamp</code> / <code>ingest-pg</code> / <code>verify</code>, <code>shell/panoramic.sh</code></td></tr>
-    <tr><td><a href="https://github.com/Panoramic-View-Labs/panoramic-ts"><code>panoramic-ts</code></a></td><td><code>@panoramic-view/core</code> + UI</td><td>Zero-dep ESM helpers, OTel bridge, JSONL sink, portable browser projections</td></tr>
-    <tr><td><a href="https://github.com/Panoramic-View-Labs/panoramic-rb"><code>panoramic-rb</code></a></td><td><code>panoramic_view</code> gem</td><td>Pure Ruby core (calibration percentiles, SLO evaluator) + opt-in <code>ActiveRecordAppendOnly</code></td></tr>
-    <tr><td><a href="https://github.com/Panoramic-View-Labs/panoramic-py"><code>panoramic-py</code></a></td><td><code>panoramic-view</code> package</td><td>Python 3.11+ <code>contextvars</code>, subprocess env handoff, JSONL &amp; OTel helpers</td></tr>
-    <tr><td><a href="https://github.com/Panoramic-View-Labs/panoramic-pg"><code>panoramic-pg</code></a></td><td>PostgreSQL schema contract</td><td>Append-only table, immutability triggers, run/pair/cohort/gate SQL analytical views</td></tr>
+    <tr><td><a href="https://github.com/panoramicviewlabs/spec"><code>spec</code></a></td><td>Single source of truth</td><td><code>semconv/panoramic.yaml</code>, Draft 2020-12 JSON Schemas, codegen, canonical skills, RFCs</td></tr>
+    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-go"><code>panoramic-go</code></a></td><td>Go SDK, CLI &amp; shell shim</td><td><code>context.Context</code> carrier, <code>panoramic emit</code> / <code>gates stamp</code> / <code>ingest-pg</code> / <code>verify</code>, <code>shell/panoramic.sh</code></td></tr>
+    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-ts"><code>panoramic-ts</code></a></td><td><code>@panoramicviewlabs/core</code> + UI</td><td>Zero-dep ESM helpers, OTel bridge, JSONL sink, portable browser projections</td></tr>
+    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-rb"><code>panoramic-rb</code></a></td><td><code>panoramic_view</code> gem</td><td>Pure Ruby core (calibration percentiles, SLO evaluator) + opt-in <code>ActiveRecordAppendOnly</code></td></tr>
+    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-py"><code>panoramic-py</code></a></td><td><code>panoramic-view</code> package</td><td>Python 3.11+ <code>contextvars</code>, subprocess env handoff, JSONL &amp; OTel helpers</td></tr>
+    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-pg"><code>panoramic-pg</code></a></td><td>PostgreSQL schema contract</td><td>Append-only table, immutability triggers, run/pair/cohort/gate SQL analytical views</td></tr>
   </tbody>
 </table>
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/roadmap-dag.svg' | relative_url }}" alt="Panoramic View Labs initialization and migration DAG across Wave 1 contracts, Wave 2 language adapters, Wave 3 dogfooded applications, and Wave 4 portal and OpenTelemetry Astronomy Shop showcase" />
-  <figcaption>Initiative dependency DAG tracked in <a href="https://github.com/Panoramic-View-Labs/spec/blob/main/docs/diagrams/roadmap-dag.d2"><code>spec/docs/diagrams/roadmap-dag.d2</code></a> — Waves 1–3 complete across Go, TypeScript, Ruby/Rails, Python, Shell, and PostgreSQL.</figcaption>
+  <figcaption>Initiative dependency DAG tracked in <a href="https://github.com/panoramicviewlabs/spec/blob/main/docs/diagrams/roadmap-dag.d2"><code>spec/docs/diagrams/roadmap-dag.d2</code></a> — Waves 1–3 complete across Go, TypeScript, Ruby/Rails, Python, Shell, and PostgreSQL.</figcaption>
 </figure>
 
 <h2>Live Dogfooded Terrains</h2>
 
 <ul>
   <li><strong><a href="https://github.com/just3ws/media-pipeline">media-pipeline</a> &amp; <a href="https://github.com/just3ws/ztranscribe">ztranscribe</a> (<a href="https://www.just3ws.com/panoramic-view/">just3ws.com</a>):</strong> Cross-system BPMN 2.0 Call Activities, 6-layer L0–L5 health checks, Z3 formal proofs, NIST SP 800-53 controls, synthetic <code>control</code> cohort tracer vs. operational baselines, using <code>panoramic_view</code> + <code>panoramic verify z3|diagrams</code>.</li>
-  <li><strong><a href="https://github.com/phalanxduel/phalanxduel">Phalanx Duel</a> (<a href="https://phalanxduel.com/panoramic-orbit/">phalanxduel.com</a>):</strong> Server-authoritative 8-phase combat state machine, SHA-256 hash-chained Postgres ledger, Go <code>duel-cli</code> on <code>panoramic-go</code>, Fastify server on <code>@panoramic-view/core</code>, Z3 verification via <code>panoramic verify z3</code>, and 90-day living diagram freshness gates.</li>
+  <li><strong><a href="https://github.com/phalanxduel/phalanxduel">Phalanx Duel</a> (<a href="https://phalanxduel.com/panoramic-orbit/">phalanxduel.com</a>):</strong> Server-authoritative 8-phase combat state machine, SHA-256 hash-chained Postgres ledger, Go <code>duel-cli</code> on <code>panoramic-go</code>, Fastify server on <code>@panoramicviewlabs/core</code>, Z3 verification via <code>panoramic verify z3</code>, and 90-day living diagram freshness gates.</li>
   <li><strong><a href="https://github.com/just3ws/zdots">zdots</a>:</strong> Personal OS control plane emitting <code>panoramic.event.v1</code> from local media ingestion, enforcing <code>zdots-graph-audit</code> with Ruby 4 <code>Prism</code> AST reconciliation, and checking repository D2 architecture via <code>panoramic verify diagrams</code>.</li>
 </ul>
