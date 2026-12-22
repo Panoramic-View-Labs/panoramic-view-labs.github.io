@@ -77,3 +77,22 @@ When AI coding assistants modify multi-service repos without grounded structural
 
 - **Lattice Work Rosetta Stone:** Bridges domain dialects (Clinical treatment/SBAR handoff, corporate OKRs, SRE SLIs/SLOs/SLAs, and Cartography) onto shared measurable nouns: *Friction Seam*, *Invariant*, *Gateway Target*, *Telemetry Measurement*, *Proof/Mitigation Action*, and *Carried Session Handoff*.
 - **AST Security Invariant Enforcement (`zdots-graph-audit`):** Uses `graphify` plus Ruby 4 `Prism` constant-receiver resolution (`libexec/zdots-graph-ruby-edges`) to assert every inference path traverses local PHI/locality gates (`assert_local!`) and encrypted attributes traverse `current_key` before code ships.
+
+---
+
+## Experiment 5: Observability Education, Geekfest@OMF &amp; the OpenTelemetry Working Group
+
+Telemetry pipelines fail as often from organizational silos and intimidating setup ceremony as from missing instrumentation. Across 17 years of peer-learning work—from co-founding **Software Craftsmanship McHenry County (SCMC)** in late 2009 (with Ryan Gerry and Jim Suchy) and learning inside **Obtiva's Tuesday Geekfest** (pioneered by Dave Hoover and Kevin Taylor) to recording the **UGtastic** oral-history archive—**making learning visible** proved decisive before scaling tooling.
+
+<figure class="diagram">
+  <img src="{{ '/assets/diagrams/geekfest-to-otel-arc.svg' | relative_url }}" alt="3-year community arc from Chicago craftsmanship roots through Geekfest@OMF and the OpenTelemetry Working Group to permanent funded stewardship" />
+  <figcaption>From Obtiva Tuesday Geekfest and SCMC through 49+ Geekfest@OMF sessions and the 122-member OpenTelemetry Working Group to funded full-time stewardship (Sep 12, 2025). Source: <a href="https://www.just3ws.com/2026/11/27/geekfest-at-omf-part-4-from-brown-bag-to-community-of-practice-and-handoff.html">just3ws.com</a>.</figcaption>
+</figure>
+
+### Why Shared Learning Drives the Bare-Metal OTel Showcase
+
+- **Zero-Ceremony Scratch Demos Beat Big-Bang Rollouts:** At **Geekfest@OMF** (49+ weekly Tuesday brown-bags from November 2022 to February 2024), distributed tracing became real when engineers watched a brand-new minimal Rails app emit live OTLP spans to port `4318` on September 12, 2023—and rehearsed the February 13, 2024 SCMC talk *"From Monitoring to Observability with OpenTelemetry"* inside the same room.
+- **Representative Cross-Lane Practice (OTel WG):** Spinning out in April 2024 as OneMain Financial's first Community of Practice, the weekly **OpenTelemetry Working Group** grew to **122 invited members and 40+ active engineers across 6 lanes**, pairing on W3C `traceparent` headers, collector-edge PII scrubbing, and Rails-to-mainframe tracing under a plain-language one-page **Code of Conduct** (leave title hierarchy at the door, assume good intent, keep newcomers safe).
+- **Plan Your Exit Into Sustainable Ownership:** On September 12, 2025, that grassroots working group transitioned to **two dedicated full-time roles** and **three permanent working groups**.
+
+Every design choice in **Panoramic View Labs** honors that mission: inspectable bare-metal `panoramic otel-project` pipelines, standard `127.0.0.1:4318` OTLP feeds, plain-language mental models, and lightweight container-free polyglot workshops so any engineer can teach, trace, and verify their system in minutes without waiting on heavy infrastructure. Read Parts 1–4 of the [Geekfest@OMF field series](https://www.just3ws.com/2026/11/27/geekfest-at-omf-part-4-from-brown-bag-to-community-of-practice-and-handoff.html) and [Rolling Out OpenTelemetry in the Real World](https://www.just3ws.com/2026/08/30/rolling-out-opentelemetry-in-the-real-world/).

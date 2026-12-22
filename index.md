@@ -12,7 +12,7 @@ description: Concepts-first system cartography, OpenTelemetry-inspired open sema
     what stakeholders believe it does, what source code and schemas say it does, and what runtime traces and ledgers prove it did.
   </p>
   <p>
-    Born out of enterprise production diagnosis (tracing digital workflows end to end from browser to application services to integration buses to mainframes and back again), refined across live media automation and deterministic multiplayer engines, and packaged under <strong>Panoramic View Labs</strong> as zero-lock-in schemas and idiomatic adapters.
+    Born out of enterprise production diagnosis (tracing digital workflows end to end from browser to application services to integration buses to mainframes and back again), cross-team observability education via <strong>Geekfest@OMF</strong> and the <strong>OpenTelemetry Working Group (OTel WG)</strong>, grassroots developer communities (<strong>SCMC</strong>, <strong>Obtiva Geekfest</strong>, <strong>UGtastic</strong>), and live media/game dogfooding, packaged under <strong>Panoramic View Labs</strong> as zero-lock-in schemas and idiomatic adapters.
   </p>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/viewer/' | relative_url }}">Launch Live Evidence Viewer</a>
@@ -52,6 +52,17 @@ description: Concepts-first system cartography, OpenTelemetry-inspired open sema
   <li><strong>Clean Nesting &amp; Orthogonal Rotation:</strong> <code>journey</code> → <code>run</code> → <code>checkpoint</code> / <code>gate</code> → child runs nest cleanly so any dataset can be rotated across journey timeline, shared resource hub, cohort calibration, or human/agent <em>Gates &amp; Waits</em> without changing emitters.</li>
   <li><strong>Schemas as Fail-Closed Contracts:</strong> Draft 2020-12 JSON Schemas, Z3 <code>.smt2</code> counterexample obligations, D2/DOT freshness checks, and append-only Postgres triggers reject silent drift at the seam.</li>
   <li><strong>The Path of <em>Wu Wei</em>:</strong> Pick any subset of concepts and keep idiomatic host conventions — <code>context.Context</code> + <code>slog</code> in Go, <code>contextvars</code> in Python, ActiveRecord in Rails, native SQL + triggers in PostgreSQL.</li>
+</ul>
+
+<h2>Observability Education &amp; OpenTelemetry Working Group Lineage</h2>
+
+<p>
+  <strong>Panoramic View Labs</strong> is built for teaching and shared ownership as much as production telemetry. Before writing SDK wrappers, Mike Hall applied this lens across <strong>Software Craftsmanship McHenry County (SCMC)</strong>, <strong>Geekfest@OMF</strong> (49+ weekly lunch sessions), and the <strong>OpenTelemetry Working Group</strong> (122 invited members, 40+ active engineers across 6 lanes from Rails to mainframes, culminating in funded permanent stewardship on September 12, 2025).
+</p>
+
+<ul>
+  <li><strong>Conway's Law First, Wires Second:</strong> Distributed traces across heterogeneous boundaries only work when adjacent teams have a psychologically safe forum to align on W3C <code>traceparent</code> propagation, collector-edge PII scrubbing, and shared boundary contracts.</li>
+  <li><strong>Low-Ceremony Teaching Lab:</strong> Standard local OTLP collectors (<code>127.0.0.1:4318</code>), portable browser ESM projections, and container-free polyglot exercises (<code>make showcase</code> in <code>spec</code>) let teams learn OpenTelemetry + Panoramic concepts in minutes without fighting Docker fleets or vendor lock-in.</li>
 </ul>
 
 <h2>Repositories &amp; Initiative DAG</h2>
