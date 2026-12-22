@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{{ page.description | default: site.description }}" />
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav-row">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Panoramic View Labs</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="{{ '/' | relative_url }}">Overview</a>
+          <a href="{{ '/experiments/' | relative_url }}">Experiments</a>
+          <a href="{{ '/system-as-machine/' | relative_url }}">System-as-Machine</a>
+          <a href="{{ '/gates-and-waits/' | relative_url }}">Gates &amp; Waits</a>
+          <a href="{{ '/semconv/' | relative_url }}">Semconv</a>
+          <a href="{{ '/viewer/' | relative_url }}">Live Viewer</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap content">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>Panoramic View Labs · Concepts first, native OpenTelemetry &amp; stdlib bindings second · Authored by Mike Hall</span>
+        <span class="footer-links">
+          <a href="https://github.com/Panoramic-View-Labs">GitHub</a> ·
+          <a href="https://github.com/Panoramic-View-Labs/spec">spec</a> ·
+          <a href="https://www.just3ws.com/panoramic-view/">just3ws.com</a> ·
+          <a href="https://phalanxduel.com/panoramic-orbit/">phalanxduel.com</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

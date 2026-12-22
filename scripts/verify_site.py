@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Verify built Jekyll site in _site/ for required pages, SVGs, schemas, and internal links."""
+
+from __future__ import annotations
+
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "_site"
+
+REQUIRED_OUTPUTS = [
+    "index.html",
+    "experiments/index.html",
+    "system-as-machine/index.html",
+    "gates-and-waits/index.html",
+    "semconv/index.html",
+    "viewer/index.html",
+    "assets/css/site.css",
+    "assets/js/panoramic-ui.js",
+    "assets/diagrams/roadmap-dag.svg",
+    "schemas/panoramic.event.v1.schema.json",
+    "schemas/panoramic.slo.v1.schema.json",
+]
+
+
+class LinkParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.refs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for k, v in attrs:
+            if k in ("href", "src") and v:
+                self.refs.append(v)
+
+
+def resolve_local_ref(ref: str) -> Path | None:
+    if ref.startswith(("http://", "https://", "mailto:", "#", "data:")):
+        return None
+    clean = ref.split("#", 1)[0].split("?", 1)[0]
+    if not clean:
+        return None
+    rel = clean.lstrip("/")
+    candidate = SITE / rel
+    if candidate.is_dir():
+        return candidate / "index.html"
+    if not candidate.exists() and (SITE / rel / "index.html").is_file():
+        return SITE / rel / "index.html"
+    return candidate
+
+
+def main() -> int:
+    if not SITE.is_dir():
+        print(f"FAIL: built site missing at {SITE}", file=sys.stderr)
+        return 1
+
+    errors: list[str] = []
+    for req in REQUIRED_OUTPUTS:
+        if not (SITE / req).is_file():
+            errors.append(f"missing built output: {req}")
+
+    for html in sorted(SITE.rglob("*.html")):
+        text = html.read_text(encoding="utf-8", errors="replace")
+        if "\u2014" in text and "<!-- Code generated" in text:
+            pass
+        parser = LinkParser()
+        parser.feed(text)
+        for ref in parser.refs:
+            target = resolve_local_ref(ref)
+            if target is not None and not target.exists():
+                errors.append(f"{html.relative_to(SITE)}: broken local ref '{ref}' -> {target}")
+
+    if errors:
+        for e in errors:
+            print(f"FAIL: {e}", file=sys.stderr)
+        return 1
+
+    html_count = len(list(SITE.rglob("*.html")))
+    print(f"Site verification passed ({html_count} HTML files, 0 broken local links).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

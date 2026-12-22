@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.slo.v1.schema.json",
+  "title": "panoramic.slo.v1",
+  "description": "Versioned SLO policy rules enforcing explicit operational sample windows, sustained breach windows, and metric-safe alert labels.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mode", "cohort", "minimum_samples", "policies"],
+  "properties": {
+    "schema_version": {
+      "const": "panoramic.slo.v1"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["calibration", "active"],
+      "description": "Calibration collects baseline ranges without firing alerts; active evaluates objectives against explicit numeric targets."
+    },
+    "cohort": {
+      "const": "operational",
+      "description": "SLO policies evaluate operational runs only; control/synthetic runs cannot establish production targets."
+    },
+    "minimum_samples": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 30,
+      "description": "Minimum eligible samples required in a window before an objective can evaluate as met or breached."
+    },
+    "policies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/policy" }
+    }
+  },
+  "if": {
+    "properties": { "mode": { "const": "active" } },
+    "required": ["mode"]
+  },
+  "then": {
+    "properties": {
+      "policies": {
+        "minItems": 1,
+        "items": {
+          "required": ["target"],
+          "properties": {
+            "target": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "workflow_id", "flow_id", "metric", "window_minutes"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "integer", "minimum": 1 },
+        "workflow_id": { "type": "string", "minLength": 1 },
+        "flow_id": { "type": "string", "minLength": 1 },
+        "checkpoint_id": { "type": ["string", "null"], "minLength": 1 },
+        "metric": {
+          "type": "string",
+          "enum": [
+            "checkpoint_duration_ms",
+            "path_duration_ms",
+            "handoff_latency_ms",
+            "queue_wait_ms",
+            "checkpoint_success_rate",
+            "path_completion_rate"
+          ]
+        },
+        "aggregation": {
+          "type": "string",
+          "enum": ["p50", "p95", "p99", "rate"]
+        },
+        "window_minutes": { "type": "integer", "minimum": 1 },
+        "target": { "type": ["number", "null"], "minimum": 0 },
+        "description": { "type": "string" },
+        "alert": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "sustain_windows", "action"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "critical"]
+            },
+            "sustain_windows": { "type": "integer", "minimum": 1 },
+            "action": {
+              "type": "string",
+              "enum": ["dashboard_badge", "webhook", "log"]
+            },
+            "labels": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Metric-safe dimensions only; identity IDs are forbidden.",
+              "properties": {
+                "panoramic.workflow.id": { "type": "string" },
+                "panoramic.flow.id": { "type": "string" },
+                "panoramic.cohort": { "const": "operational" },
+                "panoramic.checkpoint.id": { "type": "string" },
+                "panoramic.component": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.catalog.v1.schema.json",
+  "title": "panoramic.catalog.v1",
+  "description": "Curated inventory of systems, workflow contracts, gates, evidence stores, and source-line anchors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "source_system_id",
+    "reviewed_source_revision",
+    "source_revision_state",
+    "communities",
+    "domains",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": ["integer", "string"]
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity_strategy": {
+      "type": "string"
+    },
+    "reviewed_source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "github_source_ref": {
+      "type": ["string", "null"]
+    },
+    "source_revision_state": {
+      "type": "string",
+      "enum": ["reviewed", "published", "pending", "stale"]
+    },
+    "published_source_revision": {
+      "type": ["string", "null"]
+    },
+    "deployed_source_revision": {
+      "type": ["string", "null"]
+    },
+    "description": {
+      "type": "string"
+    },
+    "communities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "lifecycle"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "lifecycle": {
+            "type": "string",
+            "enum": ["candidate", "approved", "deprecated", "missing_from_source"]
+          }
+        }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "community_id", "name", "domain_type", "lifecycle"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "community_id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "domain_type": { "type": "string", "minLength": 1 },
+          "lifecycle": {
+            "type": "string",
+            "enum": ["candidate", "approved", "deprecated", "missing_from_source"]
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "name", "domain_id", "lifecycle", "sources"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": {
+            "type": "string",
+            "enum": [
+              "technology_asset",
+              "workflow_contract",
+              "decision_gate",
+              "operational_interface",
+              "data_asset",
+              "governance_asset",
+              "issue_family",
+              "metric_definition"
+            ]
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "domain_id": { "type": "string", "minLength": 1 },
+          "lifecycle": {
+            "type": "string",
+            "enum": ["candidate", "approved", "deprecated", "missing_from_source"]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["repo", "path", "start_line", "end_line"],
+              "properties": {
+                "repo": { "type": "string", "minLength": 1 },
+                "path": { "type": "string", "minLength": 1 },
+                "start_line": { "type": "integer", "minimum": 1 },
+                "end_line": { "type": "integer", "minimum": 1 },
+                "url": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

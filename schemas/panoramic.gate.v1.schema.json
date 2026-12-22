@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.gate.v1.schema.json",
+  "title": "panoramic.gate.v1",
+  "description": "Gates and Waits stamp schema unifying human/agent delivery timelines with Panoramic workflow journeys.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "work_item_id",
+    "gate_id",
+    "owner_role",
+    "stamped_at",
+    "source_kind",
+    "source_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "panoramic.gate.v1"
+    },
+    "work_item_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Join key for the unit of work (PR URL, ticket ID, journey_id)."
+    },
+    "gate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner_role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Role responsible for the gate or waiting period."
+    },
+    "stamped_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Tool-derived timestamp (commit date, PR event, run timestamp, or UTC clock). Never estimated."
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": ["git_commit", "pull_request", "ci_run", "backlog_ticket", "panoramic_run", "tool_log", "clock"]
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Immutable reference or ID from the source tool."
+    },
+    "run_id": {
+      "type": ["string", "null"],
+      "description": "Nested execution run under this gate, if any."
+    },
+    "span_kind": {
+      "type": "string",
+      "enum": ["gate_work", "nested_run", "grey_wait"],
+      "default": "gate_work"
+    },
+    "duration_ms": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "wait_ms": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "correction_of": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["prior_stamped_at", "reason"],
+      "properties": {
+        "prior_stamped_at": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

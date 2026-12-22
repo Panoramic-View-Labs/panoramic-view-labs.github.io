@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.proof.v1.schema.json",
+  "title": "panoramic.proof.v1",
+  "description": "Formal verification certificate generated from Z3 SMT proof suites.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "status",
+    "z3_version",
+    "git_head_sha",
+    "proved_count",
+    "total_count",
+    "theorems"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "panoramic.proof.v1"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PROVED", "FAILED", "SKIPPED"]
+    },
+    "reason": {
+      "type": ["string", "null"]
+    },
+    "z3_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "git_head_sha": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "generator_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "proof_sources_sha256": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "proved_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "total_elapsed_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "theorems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "path", "expected", "verdicts", "passed", "source_sha256"],
+        "properties": {
+          "file": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "expected": {
+            "oneOf": [
+              { "type": "string", "enum": ["sat", "unsat"] },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "enum": ["sat", "unsat"] }
+              }
+            ]
+          },
+          "verdicts": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "enum": ["sat", "unsat", "unknown"] }
+          },
+          "passed": { "type": "boolean" },
+          "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "model_input_sha256": {
+            "type": ["string", "null"],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "elapsed_ms": { "type": "number", "minimum": 0 },
+          "output_preview": { "type": "string" },
+          "stderr": { "type": "string" }
+        }
+      }
+    }
+  }
+}

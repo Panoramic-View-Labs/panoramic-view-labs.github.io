@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panoramic-view-labs.github.io/schemas/panoramic.event.v1.schema.json",
+  "title": "panoramic.event.v1",
+  "description": "Portable durable evidence envelope emitted across TypeScript, Go, Ruby, Python, and Shell runtimes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "observation_id",
+    "observed_at",
+    "journey_id",
+    "run_id",
+    "workflow_id",
+    "flow_id",
+    "cohort",
+    "checkpoint_id",
+    "outcome",
+    "service"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "panoramic.event.v1"
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for this observation (UUID recommended)."
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 / ISO 8601 UTC observation timestamp."
+    },
+    "journey_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlation_id": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "parent_run_id": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "baseline_run_id": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "workflow_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "flow_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "surface_flow_id": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "cohort": {
+      "type": "string",
+      "enum": ["operational", "control"]
+    },
+    "fixture_key": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "intent_id": {
+      "type": ["string", "null"]
+    },
+    "actor_kind": {
+      "type": ["string", "null"]
+    },
+    "trigger": {
+      "type": ["string", "null"]
+    },
+    "checkpoint_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "type": ["string", "null"]
+    },
+    "component": {
+      "type": ["string", "null"]
+    },
+    "surface": {
+      "type": ["string", "null"]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "outcome": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "error_code": {
+      "type": ["string", "null"]
+    },
+    "boundary": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["role"],
+      "properties": {
+        "pair_id": { "type": ["string", "null"] },
+        "role": {
+          "type": "string",
+          "enum": ["ingress", "egress", "handoff", "gate", "checkpoint", "error"]
+        },
+        "uri": { "type": ["string", "null"] }
+      }
+    },
+    "gate": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["gate_id", "disposition"],
+      "properties": {
+        "gate_id": { "type": "string", "minLength": 1 },
+        "route_id": { "type": ["string", "null"] },
+        "decision": { "type": ["string", "null"] },
+        "disposition": {
+          "type": "string",
+          "enum": ["continued", "held", "deferred", "rejected", "failed"]
+        },
+        "reason_code": { "type": ["string", "null"] },
+        "owner": { "type": ["string", "null"] }
+      }
+    },
+    "timing": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "duration_ms": { "type": ["number", "null"], "minimum": 0 },
+        "queue_wait_ms": { "type": ["number", "null"], "minimum": 0 },
+        "time_since_previous_ms": { "type": ["number", "null"], "minimum": 0 },
+        "handoff_latency_ms": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "namespace": { "type": ["string", "null"] },
+        "environment": { "type": ["string", "null"] },
+        "revision": { "type": ["string", "null"] }
+      }
+    },
+    "otel": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "trace_id": { "type": ["string", "null"], "pattern": "^[0-9a-f]{32}$" },
+        "span_id": { "type": ["string", "null"], "pattern": "^[0-9a-f]{16}$" },
+        "traceparent": { "type": ["string", "null"] }
+      }
+    },
+    "code_location": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["filepath"],
+      "properties": {
+        "filepath": { "type": "string", "minLength": 1 },
+        "lineno": { "type": ["integer", "null"], "minimum": 1 },
+        "function": { "type": ["string", "null"] }
+      }
+    },
+    "workflow_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Domain-specific attributes (e.g., match_id, turn_hash, media_asset_id).",
+      "additionalProperties": true
+    }
+  }
+}

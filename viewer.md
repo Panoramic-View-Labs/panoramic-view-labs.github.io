@@ -1,0 +1,263 @@
+---
+layout: default
+title: Live Portable Evidence Viewer
+description: Interactive browser projection powered by @panoramic-view/core/ui rendering multi-terrain operational runs, control tracer baselines, and Gates & Waits waterfalls.
+---
+
+<section class="hero">
+  <p class="eyebrow">Powered by `@panoramic-view/core/ui` (Zero Build, Static Browser ESM)</p>
+  <h1>Live Portable Evidence Viewer</h1>
+  <p class="lede">
+    Paste or upload any <code>panoramic.event.v1</code> or <code>panoramic.gate.v1</code> JSONL stream, switch cohorts to isolate synthetic control runs from operational baselines, and inspect boundary pair closure plus Gates &amp; Waits waterfalls directly in your browser.
+  </p>
+  <div class="cta-row">
+    <button id="loadMixedBtn" class="btn primary" type="button">Load Mixed Multi-Terrain Demo</button>
+    <button id="loadMediaBtn" class="btn" type="button">Media Pipeline + ztranscribe Run</button>
+    <button id="loadPhalanxBtn" class="btn" type="button">Phalanx Duel (Control Cohort)</button>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom: 1.25rem;">
+  <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
+    <strong>JSONL Evidence Stream</strong>
+    <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+      <label style="font-size:0.9rem;">
+        Cohort:
+        <select id="cohortSelect" style="background:#16161d; color:#dcd7ba; border:1px solid #363646; border-radius:4px; padding:0.28rem 0.5rem;">
+          <option value="operational">operational</option>
+          <option value="control">control</option>
+        </select>
+      </label>
+      <input id="jsonlFile" type="file" accept=".jsonl,.json,.txt" style="font-size:0.85rem;" />
+      <button id="renderBtn" class="btn" type="button">Render Stream</button>
+    </div>
+  </div>
+  <textarea id="jsonlInput" rows="8" style="width:100%; background:#121218; color:#dcd7ba; border:1px solid #363646; border-radius:6px; padding:0.65rem; font-family:ui-monospace,monospace; font-size:0.82rem;"></textarea>
+  <p id="summaryLine" style="margin:0.5rem 0 0; color:#9a988e; font-size:0.88rem;"></p>
+</section>
+
+<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
+  <section class="card">
+    <h3>Runs &amp; Paired Boundary Seams</h3>
+    <div id="runsRoot" style="color:#9a988e;">Loading sample stream...</div>
+  </section>
+  <section class="card">
+    <h3>Gates &amp; Waits Waterfall</h3>
+    <div id="gatesRoot" style="color:#9a988e;">Loading sample stamps...</div>
+  </section>
+</div>
+
+<script type="module">
+  import { parseJsonlStream, projectJourneys, projectGatesAndWaits } from "{{ '/assets/js/panoramic-ui.js' | relative_url }}";
+
+  const MEDIA_LINES = [
+    JSON.stringify({
+      schema_version: "panoramic.event.v1",
+      observation_id: "0194f1c0-0001-7000-8000-000000000001",
+      observed_at: "2026-12-22T17:00:00.000Z",
+      journey_id: "asset-660",
+      run_id: "mp-run-660-a",
+      workflow_id: "media-publication",
+      flow_id: "media-publication.v3",
+      cohort: "operational",
+      checkpoint_id: "intake.asset_registered",
+      stage: "intake",
+      outcome: "ok",
+      boundary: { pair_id: "pair-ingest-660", role: "ingress", uri: "pg://media_assets/660" },
+      timing: { duration_ms: 42.1, queue_wait_ms: 8.0 },
+      service: { name: "media-pipeline", namespace: "just3ws" }
+    }),
+    JSON.stringify({
+      schema_version: "panoramic.event.v1",
+      observation_id: "0194f1c0-0001-7000-8000-000000000002",
+      observed_at: "2026-12-22T17:00:02.150Z",
+      journey_id: "asset-660",
+      run_id: "mp-run-660-a",
+      workflow_id: "media-publication",
+      flow_id: "media-publication.v3",
+      cohort: "operational",
+      checkpoint_id: "ztranscribe.whisper_gpu",
+      stage: "transcription",
+      outcome: "ok",
+      boundary: { pair_id: "pair-zt-660", role: "checkpoint", uri: "subprocess://ztranscribe" },
+      gate: { gate_id: "transcript_confidence", disposition: "continued", reason_code: "threshold_met", owner: "pipeline" },
+      timing: { duration_ms: 1420.5, queue_wait_ms: 12.0, handoff_latency_ms: 34.2 },
+      service: { name: "ztranscribe", namespace: "just3ws" }
+    }),
+    JSON.stringify({
+      schema_version: "panoramic.event.v1",
+      observation_id: "0194f1c0-0001-7000-8000-000000000003",
+      observed_at: "2026-12-22T17:00:04.300Z",
+      journey_id: "asset-660",
+      run_id: "mp-run-660-a",
+      workflow_id: "media-publication",
+      flow_id: "media-publication.v3",
+      cohort: "operational",
+      checkpoint_id: "publish.youtube_clip",
+      stage: "publish",
+      outcome: "ok",
+      boundary: { pair_id: "pair-ingest-660", role: "egress", uri: "https://youtube.com/watch?v=demo" },
+      timing: { duration_ms: 615.0 },
+      service: { name: "media-pipeline", namespace: "just3ws" }
+    })
+  ];
+
+  const PHALANX_LINES = [
+    JSON.stringify({
+      schema_version: "panoramic.event.v1",
+      observation_id: "0194f1c0-0002-7000-8000-000000000001",
+      observed_at: "2026-12-22T17:01:00.000Z",
+      journey_id: "match-0194f1c0-9999",
+      run_id: "turn-0012",
+      correlation_id: "ws-session-abc",
+      workflow_id: "turn.action",
+      flow_id: "phalanx-combat.v1",
+      cohort: "control",
+      fixture_key: "combat-reference-proof",
+      checkpoint_id: "combat.ingress",
+      stage: "attack",
+      outcome: "ok",
+      boundary: { pair_id: "pair-ws-12", role: "ingress", uri: "ws://match/match-0194f1c0-9999" },
+      timing: { duration_ms: 0.9 },
+      service: { name: "phx-server", namespace: "phalanxduel" }
+    }),
+    JSON.stringify({
+      schema_version: "panoramic.event.v1",
+      observation_id: "0194f1c0-0002-7000-8000-000000000002",
+      observed_at: "2026-12-22T17:01:00.003Z",
+      journey_id: "match-0194f1c0-9999",
+      run_id: "turn-0012",
+      correlation_id: "ws-session-abc",
+      workflow_id: "turn.action",
+      flow_id: "phalanx-combat.v1",
+      cohort: "control",
+      fixture_key: "combat-reference-proof",
+      checkpoint_id: "combat.resolution",
+      stage: "combat",
+      outcome: "ok",
+      boundary: { pair_id: "pair-ws-12", role: "egress", uri: "pg://match_actions/12" },
+      timing: { duration_ms: 2.4 },
+      service: { name: "duel-cli", namespace: "phalanxduel" }
+    })
+  ];
+
+  const GATE_LINES = [
+    JSON.stringify({
+      schema_version: "panoramic.gate.v1",
+      work_item_id: "PVL-013",
+      gate_id: "contract_validation",
+      owner_role: "spec",
+      span_kind: "gate_work",
+      stamped_at: "2026-12-22T18:10:00Z",
+      duration_ms: 4200,
+      wait_ms: 0,
+      source_kind: "ci",
+      source_ref: "339c0f0"
+    }),
+    JSON.stringify({
+      schema_version: "panoramic.gate.v1",
+      work_item_id: "PVL-013",
+      gate_id: "human_touchid_sign",
+      owner_role: "operator",
+      span_kind: "human_wait",
+      stamped_at: "2026-12-22T18:10:45Z",
+      duration_ms: 1200,
+      wait_ms: 43800,
+      source_kind: "git",
+      source_ref: "c5b293f4"
+    }),
+    JSON.stringify({
+      schema_version: "panoramic.gate.v1",
+      work_item_id: "PVL-013",
+      gate_id: "portal_build_verify",
+      owner_role: "agent",
+      span_kind: "gate_work",
+      stamped_at: "2026-12-22T18:12:00Z",
+      duration_ms: 6800,
+      wait_ms: 8200,
+      source_kind: "ci",
+      source_ref: "jekyll-build"
+    })
+  ];
+
+  const jsonlInput = document.getElementById("jsonlInput");
+  const cohortSelect = document.getElementById("cohortSelect");
+  const jsonlFile = document.getElementById("jsonlFile");
+  const summaryLine = document.getElementById("summaryLine");
+  const runsRoot = document.getElementById("runsRoot");
+  const gatesRoot = document.getElementById("gatesRoot");
+
+  function esc(v) {
+    return String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+  }
+
+  function render() {
+    const parsed = parseJsonlStream(jsonlInput.value);
+    const cohort = cohortSelect.value;
+    const runs = projectJourneys(parsed.events, cohort);
+    const gates = projectGatesAndWaits(parsed.gates);
+    summaryLine.textContent = `events=${parsed.events.length} · gates=${parsed.gates.length} · skipped=${parsed.skippedLines} · cohort=${cohort}`;
+
+    if (runs.length === 0) {
+      runsRoot.innerHTML = `<p style="color:#9a988e;">No runs found in cohort <code>${esc(cohort)}</code>. Switch cohort or load a sample stream.</p>`;
+    } else {
+      runsRoot.innerHTML = runs.map((r) => `
+        <div style="margin-bottom:1rem;">
+          <div><strong>${esc(r.workflowId)}</strong> (<code>${esc(r.flowId)}</code>)</div>
+          <div style="color:#9a988e; font-size:0.84rem;">journey=<code>${esc(r.journeyId)}</code> · run=<code>${esc(r.runId)}</code> · pairs: closed=${r.closedPairs.length} open=${r.openPairs.length} error=${r.errorPairs.length}</div>
+          <table>
+            <thead><tr><th>Checkpoint</th><th>Role</th><th>Outcome</th><th>Dur (ms)</th><th>Wait (ms)</th></tr></thead>
+            <tbody>
+              ${r.steps.map((s) => `
+                <tr>
+                  <td><code>${esc(s.checkpointId)}</code></td>
+                  <td>${esc(s.boundaryRole || "-")}</td>
+                  <td style="color:${s.outcome === "failed" || s.outcome === "error" ? "#e46876" : "#98bb6c"};">${esc(s.outcome)}</td>
+                  <td>${s.durationMs ?? "-"}</td>
+                  <td>${s.queueWaitMs ?? "-"}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`).join("");
+    }
+
+    if (gates.length === 0) {
+      gatesRoot.innerHTML = `<p style="color:#9a988e;">No <code>panoramic.gate.v1</code> stamps in current stream.</p>`;
+    } else {
+      gatesRoot.innerHTML = `
+        <table>
+          <thead><tr><th>Work Item</th><th>Gate</th><th>Owner</th><th>Dur (ms)</th><th>Wait (ms)</th></tr></thead>
+          <tbody>
+            ${gates.map((g) => `
+              <tr>
+                <td><code>${esc(g.workItemId)}</code></td>
+                <td><code>${esc(g.gateId)}</code></td>
+                <td>${esc(g.ownerRole)}</td>
+                <td>${g.durationMs}</td>
+                <td>${g.waitMs}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>`;
+    }
+  }
+
+  function loadPreset(lines, cohort) {
+    cohortSelect.value = cohort;
+    jsonlInput.value = lines.join("\n");
+    render();
+  }
+
+  document.getElementById("loadMixedBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"));
+  document.getElementById("loadMediaBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"));
+  document.getElementById("loadPhalanxBtn").addEventListener("click", () => loadPreset(PHALANX_LINES, "control"));
+  document.getElementById("renderBtn").addEventListener("click", render);
+  cohortSelect.addEventListener("change", render);
+  jsonlFile.addEventListener("change", async () => {
+    const file = jsonlFile.files?.[0];
+    if (!file) return;
+    jsonlInput.value = await file.text();
+    render();
+  });
+
+  loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational");
+</script>

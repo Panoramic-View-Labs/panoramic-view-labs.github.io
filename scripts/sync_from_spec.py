@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Sync semconv docs, JSON Schemas, roadmap DAG, and UI bundle from sibling PVL repos."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import shutil
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+SPEC_DIR = ROOT.parent / "spec"
+TS_DIR = ROOT.parent / "panoramic-ts"
+
+SEMCONV_HEADER = """---
+layout: default
+title: Semantic Conventions & Schemas
+description: Generated panoramic.* semantic conventions and Draft 2020-12 JSON Schemas from Panoramic-View-Labs/spec.
+---
+
+"""
+
+SEMCONV_FOOTER = """
+## JSON Schema Catalog (Draft 2020-12)
+
+| Contract | File | Purpose |
+|---|---|---|
+| **Boundary & Journey Event** | [`panoramic.event.v1.schema.json`]({{ '/schemas/panoramic.event.v1.schema.json' | relative_url }}) | Runtime checkpoint, gate decision, timing, OTel link, and paired boundary marker envelope |
+| **Gates & Waits Stamp** | [`panoramic.gate.v1.schema.json`]({{ '/schemas/panoramic.gate.v1.schema.json' | relative_url }}) | Tool-stamped human and agent work-item gate duration and grey-wait ledger entry |
+| **Governance Catalog** | [`panoramic.catalog.v1.schema.json`]({{ '/schemas/panoramic.catalog.v1.schema.json' | relative_url }}) | Reviewed source-line anchors mapping assets and decisions back to exact files |
+| **Formal Proof Certificate** | [`panoramic.proof.v1.schema.json`]({{ '/schemas/panoramic.proof.v1.schema.json' | relative_url }}) | Machine-checked Z3 SMT-LIB2 theorem verdict certificate |
+| **SLO Policy Contract** | [`panoramic.slo.v1.schema.json`]({{ '/schemas/panoramic.slo.v1.schema.json' | relative_url }}) | Operational cohort targets, `minimum_samples`, sustained breach windows, and safe labels |
+"""
+
+
+def render_semconv() -> str:
+    body = (SPEC_DIR / "generated" / "docs" / "semconv.md").read_text(encoding="utf-8")
+    return SEMCONV_HEADER + body + SEMCONV_FOOTER
+
+
+def pairs() -> list[tuple[str, Path, str | Path]]:
+    items: list[tuple[str, Path, str | Path]] = [
+        ("text", ROOT / "semconv.md", render_semconv()),
+        ("file", ROOT / "assets" / "diagrams" / "roadmap-dag.svg", SPEC_DIR / "docs" / "diagrams" / "roadmap-dag.svg"),
+        ("file", ROOT / "assets" / "js" / "panoramic-ui.js", TS_DIR / "dist" / "ui.js"),
+    ]
+    for src in sorted((SPEC_DIR / "schemas").glob("*.schema.json")):
+        items.append(("file", ROOT / "schemas" / src.name, src))
+    return items
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Sync portal assets from spec and panoramic-ts.")
+    parser.add_argument("--check", action="store_true", help="Fail if any synced portal file differs")
+    args = parser.parse_args()
+
+    stale: list[str] = []
+    for kind, dst, src in pairs():
+        want = src.encode("utf-8") if kind == "text" else Path(src).read_bytes()
+        current = dst.read_bytes() if dst.exists() else None
+        if args.check:
+            if current != want:
+                stale.append(str(dst.relative_to(ROOT)))
+        else:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(want)
+            print(f"synced {dst.relative_to(ROOT)}")
+
+    if args.check:
+        if stale:
+            print("Stale synced files: " + ", ".join(stale), file=sys.stderr)
+            return 1
+        print(f"Portal assets match sibling spec & panoramic-ts ({len(pairs())} files).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
