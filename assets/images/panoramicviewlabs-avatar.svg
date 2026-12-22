@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Panoramic View Labs">
+  <defs>
+    <radialGradient id="pvl-bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#222230"/>
+      <stop offset="100%" stop-color="#14141b"/>
+    </radialGradient>
+    <linearGradient id="pvl-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0d39a"/>
+      <stop offset="50%" stop-color="#e6c384"/>
+      <stop offset="100%" stop-color="#b89352"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed dark Kanban/Kanagawa canvas so both rounded-square and circular crops look crisp -->
+  <rect width="512" height="512" fill="url(#pvl-bg)"/>
+
+  <!-- Precision outer bezel -->
+  <circle cx="256" cy="256" r="224" fill="none" stroke="url(#pvl-ring)" stroke-width="12"/>
+  <circle cx="256" cy="256" r="206" fill="none" stroke="#363646" stroke-width="2.5"/>
+
+  <!-- Layer 3 (Bottom): Observed Runtime & Ledger Truth -->
+  <polygon points="256,286 384,334 256,382 128,334"
+           fill="#98bb6c" fill-opacity="0.16"
+           stroke="#98bb6c" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Layer 2 (Middle): Implemented Domain & Schemas -->
+  <polygon points="256,208 384,256 256,304 128,256"
+           fill="#7e9cd8" fill-opacity="0.18"
+           stroke="#7e9cd8" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Layer 1 (Top): Actor Intention & Journey Boundary -->
+  <polygon points="256,130 384,178 256,226 128,178"
+           fill="#7fb4ca" fill-opacity="0.20"
+           stroke="#7fb4ca" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Dark halo under golden trace line for crisp layer separation -->
+  <polyline points="184,178 256,178 256,334 328,334"
+            fill="none" stroke="#14141b" stroke-width="20"
+            stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Golden Panoramic Trace linking Ingress -> Vertical Seam -> Egress -->
+  <polyline points="184,178 256,178 256,334 328,334"
+            fill="none" stroke="url(#pvl-ring)" stroke-width="10"
+            stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Intersection hubs & via nodes -->
+  <circle cx="256" cy="178" r="7" fill="#7fb4ca" stroke="#14141b" stroke-width="3"/>
+  <circle cx="256" cy="334" r="7" fill="#98bb6c" stroke="#14141b" stroke-width="3"/>
+
+  <!-- Ingress node (Top Plane) -->
+  <circle cx="184" cy="178" r="14" fill="#14141b" stroke="#7fb4ca" stroke-width="6"/>
+  <circle cx="184" cy="178" r="5" fill="#e6c384"/>
+
+  <!-- Center Gate / Verification Diamond (Middle Plane) -->
+  <polygon points="256,238 274,256 256,274 238,256"
+           fill="#14141b" stroke="url(#pvl-ring)" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="5" fill="#e6c384"/>
+
+  <!-- Egress node (Bottom Plane) -->
+  <circle cx="328" cy="334" r="14" fill="#14141b" stroke="#98bb6c" stroke-width="6"/>
+  <circle cx="328" cy="334" r="5" fill="#e6c384"/>
+</svg>
