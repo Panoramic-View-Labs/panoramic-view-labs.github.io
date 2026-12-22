@@ -8,7 +8,7 @@ description: Applying Panoramic View journey, run, and gate identities to measur
 
 > Where did the time go, and whose is it to make cheaper?
 
-Panoramic View instruments automated machine workflows (`journey_id`, `run_id`, checkpoints, gate decisions). **Gates and Waits** applies the exact same structural identity model to the human and agent work surrounding those systems — pull requests, review cycles, incident handoffs, and release trains.
+Panoramic View instruments automated machine workflows (`journey_id`, `run_id`, checkpoints, gate decisions). **Gates and Waits** applies the exact same structural identity model to the human and agent work surrounding those systems, including pull requests, review cycles, incident handoffs, and release trains.
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/pvl-zdots-ecosystem.svg' | relative_url }}" alt="Panoramic View Labs and zdots observability control plane uniting workflows, Gates and Waits stamps, and formal proofs" />
@@ -21,7 +21,7 @@ Panoramic View instruments automated machine workflows (`journey_id`, `run_id`, 
 |---|---|---|
 | **Work item** | Ticket, PR, or incident lifecycle join key | `journey_id` |
 | **Gate** | Concrete, owned act (plan check, failing test, passing commit, review, approval, merge) | `gate_id` + `owner` |
-| **Stamp** | Machine-read timestamp (`git`, CI API, clock) — never guessed | `panoramic.gate.v1` observation |
+| **Stamp** | Machine-read timestamp (`git`, CI API, clock), never guessed | `panoramic.gate.v1` observation |
 | **Wait** | Elapsed time between one gate ending and the next gate starting | `handoff_latency_ms` / grey wait |
 | **Run** | One concrete build, test suite, or agent session inside a gate | `run_id` |
 | **Span** | Timed slice of gate work vs. queue/human wait | `duration_ms` / `wait_ms` |
@@ -31,7 +31,7 @@ Panoramic View instruments automated machine workflows (`journey_id`, `run_id`, 
 1. **Every timestamp comes from a tool or source log** (commit timestamp, PR API, CI check, `date -u`), never a human estimate.
 2. **Every gate names an owner role.** Unowned gates accumulate orphan wait.
 3. **Corrections append alongside stamps** rather than silently rewriting history.
-4. **Grey wait is measurement, not blame** — it shows which handoff costs the most calendar time.
+4. **Grey wait is measurement, not blame**: it shows which handoff costs the most calendar time.
 5. **Runs nest beneath the gate that triggered them** so expensive CI reruns attribute to their true cause.
 6. **Rank spans by elapsed cost, then optimize the largest owner.**
 7. **Stay read-only on source systems** when projecting waterfalls.

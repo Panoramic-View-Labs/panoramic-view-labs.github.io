@@ -6,7 +6,7 @@ description: Inverted nested boundary graphs, change touch-sets, Before/During/A
 
 # Mapping the System as a Complicated Machine
 
-When a complex distributed workflow misbehaves across services, queues, and storage layers, you do not need every internal implementation detail at once—you need a clean nested map anchored at its outer boundary.
+When a complex distributed workflow misbehaves across services, queues, and storage layers, you do not need every internal implementation detail at once: you need a clean nested map anchored at its outer boundary.
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/panoramic-system-as-machine.svg' | relative_url }}" alt="Nested inverted graph of an outer business journey, inner decision and dependency spans, and before/after context" />

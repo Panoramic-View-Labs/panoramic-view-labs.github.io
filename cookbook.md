@@ -1,14 +1,14 @@
 ---
 layout: default
 title: Zero-SDK & Collector OTTL Cookbook
-description: Adopt Panoramic View using stock OpenTelemetry and standard libraries alone—no custom PVL packages required.
+description: Adopt Panoramic View using stock OpenTelemetry and standard libraries alone, with no custom PVL packages required.
 ---
 
 <section class="hero">
   <p class="eyebrow">100% Concepts · 0% Package Lock-In</p>
   <h1>Zero-SDK &amp; Collector OTTL Cookbook</h1>
   <p class="lede">
-    You do not need any <code>panoramic-*</code> library to adopt Panoramic View. Attach plain OpenTelemetry resource or span attributes at the source—or enrich existing spans at the <strong>OTel Collector</strong> edge with OTTL—and project directly into PostgreSQL or the portable browser viewer.
+    You do not need any <code>panoramic-*</code> library to adopt Panoramic View. Attach plain OpenTelemetry resource or span attributes at the source (or enrich existing spans at the <strong>OTel Collector</strong> edge with OTTL) and project directly into PostgreSQL or the portable browser viewer.
   </p>
   <div class="cta-row">
     <a class="btn primary" href="https://github.com/panoramicviewlabs/spec/tree/main/examples/zero-sdk" target="_blank" rel="noopener">Browse Verified Runnable Snippets</a>

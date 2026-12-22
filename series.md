@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Blinkenlights Video Series
-description: Communicating intent through blinkenlights — Season 1 runnable walkthroughs combining bare-metal OTLP collectors, Jaeger v2 traces, PostgreSQL views, Z3 proofs, and live 4D telemetry.
+description: Communicating intent through blinkenlights in Season 1 runnable walkthroughs combining bare-metal OTLP collectors, Jaeger v2 traces, PostgreSQL views, Z3 proofs, and live 4D telemetry.
 ---
 
 {% assign c = site.data.curriculum %}

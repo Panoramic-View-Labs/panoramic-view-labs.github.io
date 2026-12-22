@@ -11,7 +11,7 @@ description: Turn silent drops, split traces, and conflicting system accounts in
     Dashboards report <code>HTTP 200</code> while real requests quietly drop. Distributed traces snap at queue and gateway seams. Synthetic probes poison production latency averages. Stakeholders, source code, and production telemetry tell three conflicting stories.
   </p>
   <p>
-    <strong>Panoramic View Labs</strong> turns those blind spots into a concrete, repeatable map: pair every ingress with an explicit outcome, propagate one durable workflow identity across languages and queues, quarantine synthetic traffic in its own cohort, and verify transitions before deployment. Take the concepts with vanilla OpenTelemetry—no custom SDK lock-in required.
+    <strong>Panoramic View Labs</strong> turns those blind spots into a concrete, repeatable map: pair every ingress with an explicit outcome, propagate one durable workflow identity across languages and queues, quarantine synthetic traffic in its own cohort, and verify transitions before deployment. Take the concepts with vanilla OpenTelemetry; no custom SDK lock-in required.
   </p>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">See the Delta: With vs. Without</a>
@@ -57,7 +57,7 @@ description: Turn silent drops, split traces, and conflicting system accounts in
   </div>
   <div class="card">
     <h3>3. What Runtime Proves</h3>
-    <p>Append-only traces, closed boundary pairs, cohort percentiles, and explicit unknowns—reconciled continuously against intent.</p>
+    <p>Append-only traces, closed boundary pairs, cohort percentiles, and explicit unknowns reconciled continuously against intent.</p>
   </div>
 </div>
 
@@ -66,7 +66,7 @@ description: Turn silent drops, split traces, and conflicting system accounts in
 <ul>
   <li><strong>Start with vanilla OpenTelemetry (<a href="{{ '/cookbook/' | relative_url }}">Cookbook</a>):</strong> Add standard <code>panoramic.*</code> attributes to existing OTLP spans or enrich traffic at the Collector edge via OTTL <code>transform</code> rules without adding a single package dependency.</li>
   <li><strong>Inspect and prove locally:</strong> Project collector traces via <code>panoramic otel-project</code> into append-only PostgreSQL views (<code>v_boundary_pairs</code>, <code>v_cohort_calibration</code>, <code>v_run_waterfall</code>) or inspect JSONL streams directly in the <a href="{{ '/viewer/' | relative_url }}">browser viewer</a>.</li>
-  <li><strong>Optional thin adapters:</strong> When teams want typed helpers, adopt the idiomatic stdlib-first packages below—Go, TypeScript, Ruby/Rails, Python, or PostgreSQL—or run the 15-minute <a href="https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab">4-Stage Proof &amp; Teaching Lab</a> (<code>make proof-lab</code>).</li>
+  <li><strong>Optional thin adapters:</strong> When teams want typed helpers, adopt the idiomatic stdlib-first packages below (Go, TypeScript, Ruby/Rails, Python, or PostgreSQL) or run the 15-minute <a href="https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab">4-Stage Proof &amp; Teaching Lab</a> (<code>make proof-lab</code>).</li>
 </ul>
 
 <h2>Repositories &amp; Contracts</h2>

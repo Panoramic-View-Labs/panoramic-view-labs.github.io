@@ -6,13 +6,13 @@ description: Field case studies across real production workflows, distributed tr
 
 # Practical Experiments &amp; Field Synthesis
 
-These specs did not start on a whiteboard. Each invariant—paired boundary closure, strict cohort separation, and formal state checks—grew out of real production blind spots.
+These specs did not start on a whiteboard. Each invariant (paired boundary closure, strict cohort separation, and formal state checks) grew out of real production blind spots.
 
 ---
 
 ## Experiment 1: Hunting the Silent 4% Application Drop
 
-Before OpenTelemetry existed in the enterprise stack, tracing a 4% customer funnel drop across a multi-step lending application—spanning browser UI, Rails middleware, MuleSoft integration APIs, and mainframe origination backends—exposed how easily monitoring dashboards lie.
+Before OpenTelemetry existed in the enterprise stack, tracing a 4% customer funnel drop across a multi-step lending application (spanning browser UI, Rails middleware, MuleSoft integration APIs, and mainframe origination backends) exposed how easily monitoring dashboards lie.
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/panoramic-view-reconciliation.svg' | relative_url }}" alt="Reconciling interested-party understanding, implemented domain model, and observed runtime behavior in Panoramic View" />
@@ -82,7 +82,7 @@ When AI coding assistants modify multi-service repos without grounded structural
 
 ## Experiment 5: Observability Education &amp; Cross-Team Working Groups
 
-Telemetry pipelines fail as often from organizational silos and intimidating setup ceremony as from missing instrumentation. Peer learning forums—weekly brown-bags paired with open community workshops—proved decisive before scaling tooling.
+Telemetry pipelines fail as often from organizational silos and intimidating setup ceremony as from missing instrumentation. Peer learning forums, pairing weekly brown-bags with open community workshops, proved decisive before scaling tooling.
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/geekfest-to-otel-arc.svg' | relative_url }}" alt="3-year community arc from weekly brown-bag demos through an OpenTelemetry Working Group to permanent funded stewardship" />
@@ -101,7 +101,7 @@ Every lab in **Panoramic View Labs** honors that lesson: inspectable bare-metal 
 
 To make that philosophy empirically falsifiable by any engineer or team without containers, run `make proof-lab` inside [`spec/examples/proof-lab/`](https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab):
 
-1. **Stage 1 — Timed First Trace (`cohort=control`)**: Emits a live `control` trace and records onboarding latency (`onboarding_first_trace`) via `panoramic.gate.v1`.
-2. **Stage 2 — Silent Drop Boundary Drill**: Compares an unclosed `ingress` drop (`pair-lab-drop` → `closed=false` in `panoramic.v_boundary_pairs`) against a closed remediation (`pair-lab-fixed` → `closed=true`) plus the Z3 silent-drop theorem (`unsat`).
-3. **Stage 3 — Zero-Lock-In Stock OTel Span**: Sends pure Python-stdlib OTLP JSON (`zero-sdk-otel-stdlib`, importing **no** `panoramic-*` library) and joins `ledger.post` into `panoramic.v_run_waterfall` right beside SDK steps via `panoramic otel-project`.
-4. **Stage 4 — Conformance &amp; Viewer Export**: Validates all events and gate stamps against Draft 2020-12 schemas and exports the bundle playable interactively in the [Live Portable Evidence Viewer]({{ '/viewer/' | relative_url }}).
+1. **Stage 1: Timed First Trace (`cohort=control`)**: Emits a live `control` trace and records onboarding latency (`onboarding_first_trace`) via `panoramic.gate.v1`.
+2. **Stage 2: Silent Drop Boundary Drill**: Compares an unclosed `ingress` drop (`pair-lab-drop` → `closed=false` in `panoramic.v_boundary_pairs`) against a closed remediation (`pair-lab-fixed` → `closed=true`) plus the Z3 silent-drop theorem (`unsat`).
+3. **Stage 3: Zero-Lock-In Stock OTel Span**: Sends pure Python-stdlib OTLP JSON (`zero-sdk-otel-stdlib`, importing **no** `panoramic-*` library) and joins `ledger.post` into `panoramic.v_run_waterfall` right beside SDK steps via `panoramic otel-project`.
+4. **Stage 4: Conformance &amp; Viewer Export**: Validates all events and gate stamps against Draft 2020-12 schemas and exports the bundle playable interactively in the [Live Portable Evidence Viewer]({{ '/viewer/' | relative_url }}).

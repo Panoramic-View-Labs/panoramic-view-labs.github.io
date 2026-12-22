@@ -4,14 +4,14 @@ channel_url: "https://www.youtube.com/@just3ws-mike"
 playlist_id: null
 thesis: >-
   Observability only earns trust when you can watch a system carry real intent
-  across planes like lights on a logic analyzer—surfacing silent drops, control
+  across planes like lights on a logic analyzer, surfacing silent drops, control
   cohorts, formal proofs, and missing evidence (`NO DATA`) instead of synthetic green
   dashboards.
 
 seasons:
   - number: 1
     slug: "season-1"
-    name: "Season 1 — Communicating Intent Through Blinkenlights"
+    name: "Season 1: Communicating Intent Through Blinkenlights"
     description: >-
       Eight runnable episodes connecting 2009 runtime logs and AOP seams through
       the OpenTelemetry Working Group to bare-metal OTLP traces, PostgreSQL calibration
