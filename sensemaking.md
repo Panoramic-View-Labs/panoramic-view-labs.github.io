@@ -31,7 +31,7 @@ description: Practical guide for AI agents integrating with Pavel across harness
 
 <ol>
   <li><strong>Start with conversation:</strong> Elicit the actor's goal, expected discrete workflow steps, suspected drop/wait seams, and explicit unknowns from the human engineer.</li>
-  <li><strong>Inspect implemented reality:</strong> Trace concrete routes, workers, state mutations, and SQL constraints in the repository and pair them with live OTLP spans (<code>panoramic otel-project</code>).</li>
+  <li><strong>Inspect implemented reality via Groma and Graphify:</strong> Run <code>groma scan --plain</code>, <code>groma lint --plain</code>, and <code>groma find</code> to locate C4 containers, Conway ownership boundaries, and flows; run <code>graphify query --dfs</code>, <code>graphify path</code>, and <code>graphify affected</code> on <code>graphify-out/graph.json</code> to verify real AST call paths (<code>EXTRACTED</code> vs. <code>INFERRED</code>) and blast radius alongside live OTLP spans (<code>panoramic otel-project</code>).</li>
   <li><strong>Target the shared state-transition seam:</strong> When a process transitions from <code>State A</code> to <code>State B</code>, the validated state change is both the closure of <code>State A</code> and the <strong><code>ingress</code> to <code>State B</code></strong>. Carrying <code>journey_id</code>, <code>run_id</code>, and <code>correlation_id</code> across that shared commit seam prevents failures between states from vanishing.</li>
   <li><strong>Classify interrupts and errors explicitly:</strong> Model early cancellations, timeouts, dead-letters, and human hold gates with <code>boundary.role = "error"</code> or <code>gate.disposition</code> (<code>held</code>, <code>deferred</code>, <code>rejected</code>, <code>failed</code>).</li>
 </ol>
@@ -45,14 +45,15 @@ description: Practical guide for AI agents integrating with Pavel across harness
   </div>
   <div class="card">
     <h3>Strict <code>1:1</code> Default Per <code>pair_id</code></h3>
-    <p><code>panoramic.v_boundary_pairs</code> evaluates seam closure per <code>boundary_pair_id</code> (one <code>ingress</code> paired to one <code>egress</code> or <code>error</code>). For genuinely distributed egress decisions, keep one outer <code>1:1</code> pair around the goal and spawn nested child runs (<code>parent_run_id</code>, shared <code>correlation_id</code>, child <code>pair_id</code> per distributed branch).</p>
+    <p><code>panoramic.v_boundary_pairs</code> evaluates seam closure per <code>boundary_pair_id</code> (one <code>ingress</code> paired to one <code>egress</code> or <code>error</code>). For distributed egress decisions, keep one outer <code>1:1</code> pair around the goal and spawn nested child runs (<code>parent_run_id</code>, shared <code>correlation_id</code>, child <code>pair_id</code> per branch), using <strong>OTel Span Links</strong> when <code>N:1</code> batching or quorum joins occur.</p>
   </div>
 </div>
 
-<h2>4. Anchoring Recommendations to Production Reality</h2>
+<h2>4. Anchoring Recommendations &amp; Classic Extensions</h2>
 
 <ul>
-  <li>Pin every candidate boundary or gate to verified <code>path:start_line..end_line</code> anchors via <code>panoramic.catalog.v1</code> (<code>lifecycle: "candidate"</code>) and check parity with <code>panoramic verify catalog</code>.</li>
+  <li>Pin every candidate boundary or gate to verified <code>path:start_line..end_line</code> anchors via <code>panoramic.catalog.v1</code> (<code>lifecycle: "candidate"</code>) and check parity with <code>panoramic verify catalog</code>; draft architectural flows in <code>groma</code> (<code>groma draft</code> -&gt; <code>groma accept</code>).</li>
   <li>Validate state-transition completeness using Z3 (<code>panoramic verify z3</code>) and prototype boundary emission via stock OTLP attributes (<code>panoramic otel-project</code>) before introducing package dependencies.</li>
+  <li>Apply tail-based sampling (retaining <code>100%</code> of <code>control</code>, error, and unclosed pairs), dead-man timeout sweepers, and static-to-runtime process-mining diffs to catch silent production drift early.</li>
   <li>Record verified patterns with <code>zdots-ctx add-lesson</code> and open gaps via <code>zdots-issue --reporter &lt;agent&gt;</code> so subsequent human and agent sessions build on a verified map.</li>
 </ul>
