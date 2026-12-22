@@ -106,6 +106,17 @@ Interoperability fields linking durable Panoramic evidence to OpenTelemetry and 
 | `panoramic.code.lineno` | `int` | `opt_in` | `no` | 1-indexed line number of the emitting call site. |
 | `panoramic.code.function` | `string` | `opt_in` | `no` | Symbol or method name at the emitting call site. |
 
+## `panoramic.causal_and_transition`
+
+Monotonic causal ordering and shared state-transition ingress seams.
+
+| Attribute | Type | Requirement | Metric Label Safe | Description |
+|---|---|---|---|---|
+| `panoramic.causal.seq` | `int` | `opt_in` | `no` | Zero-based monotonic event ordinal within a run, immune to clock skew. |
+| `panoramic.transition.from_state` | `string` | `opt_in` | `yes` | Committed prior workflow state exited at a shared transition seam. |
+| `panoramic.transition.to_state` | `string` | `opt_in` | `yes` | Next workflow state entered atomically at the shared transition seam. |
+| `panoramic.transition.seam` | `string` | `opt_in` | `yes` | Commit boundary mode coupling exit and next-state ingress (post_commit, atomic_cas). |
+
 ## JSON Schema Catalog (Draft 2020-12)
 
 | Contract | File | Purpose |

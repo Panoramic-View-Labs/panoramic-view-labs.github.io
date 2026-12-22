@@ -48,6 +48,24 @@ description: Adopt Panoramic View using stock OpenTelemetry and standard librari
           - set(attributes["panoramic.boundary.role"], "ingress") where attributes["http.route"] != nil and attributes["panoramic.boundary.role"] == nil
           - set(attributes["panoramic.outcome"], "error") where status.code == STATUS_CODE_ERROR and attributes["panoramic.outcome"] == nil</code></pre>
 
+<h2>Tail-Based Collector Sampling (Keep Rare Drops, Sample Happy Paths)</h2>
+
+<p>Head sampling drops rare silent failures at random. Validated against <code>otelcol-contrib v0.165.0 validate</code> (<a href="https://github.com/panoramicviewlabs/spec/blob/main/examples/zero-sdk/otel-collector-tail.yaml"><code>examples/zero-sdk/otel-collector-tail.yaml</code></a>), the collector retains <code>100%</code> of <code>control</code> cohort runs, error outcomes, and boundary error markers while down-sampling steady happy paths:</p>
+
+<pre><code>processors:
+  tail_sampling:
+    decision_wait: 5s
+    policies:
+      - name: retain-control-cohort
+        type: string_attribute
+        string_attribute: { key: panoramic.cohort, values: ["control"] }
+      - name: retain-non-ok-outcomes
+        type: string_attribute
+        string_attribute: { key: panoramic.outcome, values: ["down", "held", "failed", "rejected", "error"] }
+      - name: sample-happy-operational
+        type: probabilistic
+        probabilistic: { sampling_percentage: 10 }</code></pre>
+
 <h2>Zero-Dependency Language Emitters</h2>
 
 <p>All five examples below use standard libraries only and pass <code>make verify-cookbook</code> in <code>spec</code>:</p>

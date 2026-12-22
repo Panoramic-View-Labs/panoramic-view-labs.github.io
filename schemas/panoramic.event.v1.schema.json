@@ -99,6 +99,11 @@
       "minimum": 1,
       "default": 1
     },
+    "causal_seq": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Zero-based monotonic event ordinal within a run for clock-skew-safe causal ordering."
+    },
     "outcome": {
       "type": "string",
       "minLength": 1,
@@ -163,7 +168,31 @@
       "properties": {
         "trace_id": { "type": ["string", "null"], "pattern": "^[0-9a-f]{32}$" },
         "span_id": { "type": ["string", "null"], "pattern": "^[0-9a-f]{16}$" },
-        "traceparent": { "type": ["string", "null"] }
+        "traceparent": { "type": ["string", "null"] },
+        "links": {
+          "type": ["array", "null"],
+          "description": "OTel Span Links attaching N upstream contexts onto a batch or quorum join span.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["trace_id", "span_id"],
+            "properties": {
+              "trace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+              "span_id": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+              "pair_id": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["to_state"],
+      "properties": {
+        "from_state": { "type": ["string", "null"], "minLength": 1 },
+        "to_state": { "type": "string", "minLength": 1 },
+        "seam": { "type": ["string", "null"], "minLength": 1 }
       }
     },
     "code_location": {
