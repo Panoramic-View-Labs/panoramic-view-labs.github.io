@@ -421,6 +421,7 @@ export function deriveBoardStateFromTelemetry(events, upToIdx) {
   let activeTurn = 0;
   let activePlayer = null;
   let pendingBotAction = null;
+  let lastAttackContext = { attacker: 0, defender: 1, attackingColumn: 0, defendingColumn: 0 };
   const derivationLog = [];
 
   const limit = Math.max(0, Math.min(upToIdx, events.length - 1));
@@ -456,11 +457,13 @@ export function deriveBoardStateFromTelemetry(events, upToIdx) {
       players[pIdx].tier = p.tier || p.strategy || "bot";
       const chosen = p.chosenAction || {};
       if (chosen.type === "deploy") {
-        const gIdx = chosen.gridIndex ?? ((chosen.row ?? 0) * COLS + (chosen.col ?? 0));
+        const gIdx = chosen.gridIndex ?? ((chosen.row ?? 0) * COLS + (chosen.col ?? chosen.column ?? 0));
         players[pIdx].targetHalo = { idx: gIdx, text: "BOT TARGET (deploy)" };
       } else if (chosen.type === "attack") {
         const opp = pIdx === 0 ? 1 : 0;
-        players[opp].targetHalo = { idx: chosen.defendingColumn ?? 0, text: `BOT AIM (Col ${chosen.defendingColumn ?? 0})` };
+        const dCol = chosen.defendingColumn ?? 0;
+        lastAttackContext = { attacker: pIdx, defender: opp, attackingColumn: chosen.attackingColumn ?? dCol, defendingColumn: dCol };
+        players[opp].targetHalo = { idx: dCol, text: `BOT AIM (Col ${dCol})` };
       }
       derivationLog.push(`seq ${ev.seq}: bot.decision (${p.strategy || "bot"}${p.mctsIterations ? ` ${p.mctsIterations}it` : ""}) aimed ${chosen.type || "move"}`);
     }
@@ -469,12 +472,13 @@ export function deriveBoardStateFromTelemetry(events, upToIdx) {
       const batch = Array.isArray(p.placements) ? p.placements : [p];
       for (const pl of batch) {
         const pIdx = pl.playerIndex ?? ev.player_index ?? 0;
-        const gIdx = pl.gridIndex ?? ((pl.row ?? 0) * COLS + (pl.col ?? 0));
+        const gIdx = pl.gridIndex ?? ((pl.row ?? 0) * COLS + (pl.col ?? pl.column ?? 0));
         if ((pIdx === 0 || pIdx === 1) && gIdx >= 0 && gIdx < ROWS * COLS) {
           players[pIdx].observed = true;
-          players[pIdx].slots[gIdx] = pl.card
-            ? { ...pl.card, maxHp: pl.card.hp, flash: "deploy" }
-            : { id: "?", name: `Card @${gIdx}`, hp: "?", atk: "?", flash: "deploy" };
+          const cardObj = pl.card && typeof pl.card === "object" ? pl.card : null;
+          players[pIdx].slots[gIdx] = cardObj
+            ? { id: cardObj.face ? `${cardObj.face}${cardObj.suit ? cardObj.suit[0].toUpperCase() : ""}` : (cardObj.id || `#${gIdx}`), hp: cardObj.hp ?? cardObj.value ?? "?", atk: cardObj.atk ?? cardObj.value ?? "?", flash: "deploy" }
+            : { id: `Slot ${gIdx}`, hp: "?", atk: "?", flash: "deploy" };
           derivationLog.push(`seq ${ev.seq}: P${pIdx} deploy -> slot[${Math.floor(gIdx / COLS)},${gIdx % COLS}]`);
         }
       }
@@ -483,34 +487,53 @@ export function deriveBoardStateFromTelemetry(events, upToIdx) {
 
     if (ev.kind === "game.reinforce.action") {
       const pIdx = p.playerIndex ?? ev.player_index ?? 0;
-      const fromIdx = ((p.moveFrom?.row ?? 1) * COLS) + (p.moveFrom?.col ?? 0);
-      const toIdx = ((p.moveTo?.row ?? 0) * COLS) + (p.moveTo?.col ?? 0);
-      const moved = players[pIdx]?.slots[fromIdx] || null;
-      if (moved) {
-        players[pIdx].slots[toIdx] = { ...moved, flash: "deploy" };
-        players[pIdx].slots[fromIdx] = null;
-        derivationLog.push(`seq ${ev.seq}: P${pIdx} reinforce slot ${fromIdx} -> ${toIdx}`);
+      if (p.moveFrom && p.moveTo) {
+        const fromIdx = ((p.moveFrom.row ?? 1) * COLS) + (p.moveFrom.col ?? 0);
+        const toIdx = ((p.moveTo.row ?? 0) * COLS) + (p.moveTo.col ?? 0);
+        const moved = players[pIdx]?.slots[fromIdx] || null;
+        if (moved) {
+          players[pIdx].slots[toIdx] = { ...moved, flash: "deploy" };
+          players[pIdx].slots[fromIdx] = null;
+        }
+      } else if (p.gridIndex !== undefined && players[pIdx]) {
+        const gIdx = p.gridIndex;
+        const frontIdx = gIdx % COLS;
+        const prevBack = players[pIdx].slots[COLS + frontIdx];
+        if (gIdx >= COLS && !players[pIdx].slots[frontIdx] && prevBack) {
+          players[pIdx].slots[frontIdx] = { ...prevBack, flash: "deploy" };
+        }
+        players[pIdx].slots[gIdx] = { id: `Reinf ${gIdx}`, hp: "?", atk: "?", flash: "deploy" };
       }
+      derivationLog.push(`seq ${ev.seq}: P${pIdx} reinforce grid=${p.gridIndex ?? "-"}`);
       if (p.phaseAfter) phase = p.phaseAfter;
     }
 
     if (ev.kind === "game.combat.step") {
-      const def = p.defenderPlayer ?? (ev.player_index === 0 ? 1 : 0);
-      const tRow = p.targetRow ?? 0;
-      const tCol = p.defendingColumn ?? 0;
+      const def = p.defenderPlayer ?? (ev.player_index !== null && ev.player_index !== undefined ? (ev.player_index === 0 ? 1 : 0) : lastAttackContext.defender);
+      const tRow = p.targetRow ?? (p.target === "backCard" ? 1 : 0);
+      const tCol = p.defendingColumn ?? lastAttackContext.defendingColumn ?? 0;
       const gIdx = tRow * COLS + tCol;
       if (players[def]) {
-        players[def].lastHitSlot = { idx: gIdx, dmg: p.incomingDamage ?? 0, overflow: p.overflow ?? 0 };
-        const existing = players[def].slots[gIdx];
-        if (p.destroyed) {
-          players[def].slots[gIdx] = existing ? { ...existing, hp: 0, destroyed: true, flash: "destroyed" } : null;
-        } else if (existing && p.hpAfter !== undefined) {
-          players[def].slots[gIdx] = { ...existing, hp: p.hpAfter, flash: "hit" };
+        const rawCard = p.card;
+        const cardLabel = rawCard && typeof rawCard === "object"
+          ? `${rawCard.face || ""}${rawCard.suit ? rawCard.suit[0].toUpperCase() : ""}`
+          : (typeof rawCard === "string" ? rawCard : `Col ${tCol}`);
+        const cardAtk = rawCard && typeof rawCard === "object" ? (rawCard.value ?? "?") : "?";
+        if (p.target !== "player") {
+          players[def].lastHitSlot = { idx: gIdx, dmg: p.incomingDamage ?? p.damage ?? 0, overflow: p.overflow ?? 0 };
+          const existing = players[def].slots[gIdx];
+          if (p.destroyed) {
+            players[def].slots[gIdx] = { ...(existing || { atk: cardAtk }), id: cardLabel || existing?.id || "?", hp: 0, destroyed: true, flash: "destroyed" };
+          } else if (p.hpAfter !== undefined) {
+            players[def].slots[gIdx] = { ...(existing || { atk: cardAtk }), id: cardLabel || existing?.id || "?", hp: p.hpAfter, flash: "hit" };
+          }
         }
         if (p.lpAfter !== undefined) {
           players[def].lp = p.lpAfter;
+        } else if (p.target === "player" && p.damage) {
+          players[def].lp = Math.max(0, players[def].lp - p.damage);
         }
-        derivationLog.push(`seq ${ev.seq}: combat -> P${def} slot[${tRow},${tCol}] hpAfter=${p.hpAfter ?? "-"} lp=${players[def].lp}`);
+        derivationLog.push(`seq ${ev.seq}: combat(${p.target}) -> P${def} slot[${tRow},${tCol}] hpAfter=${p.hpAfter ?? "-"} lp=${players[def].lp}`);
       }
     }
 
@@ -535,16 +558,17 @@ function normalizeUploadedRecord(raw, idx) {
   if (lane === "bot-evaluator" || kind === "bot.decision") { layerIdx = 0; compIdx = 1; }
   else if (lane === "ws-transport") { layerIdx = 0; compIdx = 0; }
   else if (lane === "state-machine" || raw.role === "exception" || raw.boundary?.role === "error") { layerIdx = 1; compIdx = 1; }
+  else if (raw.role === "ingress" && kind.startsWith("engine.")) { layerIdx = 1; compIdx = 1; }
   else if (kind === "game.combat.step") { layerIdx = 2; compIdx = 1; }
-  else if (kind === "game.phase.end" || raw.boundary?.role === "egress") { layerIdx = 3; compIdx = 1; }
+  else if (kind === "game.phase.end" || kind.endsWith(".egress") || raw.boundary?.role === "egress") { layerIdx = 3; compIdx = 1; }
 
   return {
     seq: raw.sequence_number ?? raw.extensions?.sequence_number ?? idx,
     ts: raw.timestamp || raw.observed_at || new Date().toISOString(),
     match_id: raw.match_id || raw.journey_id || "phalanx-match",
-    turn: p.turnNumber ?? raw.sequence_number ?? Math.floor(idx / 2),
-    phase: raw.phase_after || raw.phase_before || p.phaseAfter || p.to || "MatchRun",
-    nested_depth: kind.includes("phase") ? 1 : (kind === "bot.decision" ? 1 : 2),
+    turn: p.turnNumber ?? raw.sequence_number ?? Math.floor(idx / 3),
+    phase: raw.phase_after || raw.phase_before || p.phaseAfter || p.to || p.from || "MatchRun",
+    nested_depth: (kind === "game.phase.start" || kind === "game.phase.end" || kind.startsWith("engine.") || kind === "match.bootstrap") ? 1 : 2,
     lane,
     layerIdx,
     compIdx,
@@ -564,7 +588,7 @@ function normalizeUploadedRecord(raw, idx) {
   };
 }
 
-export function mountPhalanxVisualizer(rootEl) {
+export function mountPhalanxVisualizer(rootEl, opts = {}) {
   if (!rootEl) return;
 
   let events = [...PRESET_PLAYTHROUGHS.full_bot_duel.events];
@@ -581,6 +605,8 @@ export function mountPhalanxVisualizer(rootEl) {
           <div id="pvlPhxSubtitle" style="font-size:0.84rem; color:var(--soft);">${PRESET_PLAYTHROUGHS.full_bot_duel.subtitle}</div>
         </div>
         <div class="pvl-phx-actions">
+          <button type="button" id="pvlPhxGuidedBtn" class="btn primary">Annotated Walkthrough</button>
+          <button type="button" id="pvlPhxRealBtn" class="btn">Real Engine Capture (25 Turns)</button>
           <button type="button" id="pvlPhxPrevBtn" class="btn">Prev Step</button>
           <button type="button" id="pvlPhxPlayBtn" class="btn primary">Pause Playback</button>
           <button type="button" id="pvlPhxNextBtn" class="btn">Next Step</button>
@@ -897,6 +923,39 @@ export function mountPhalanxVisualizer(rootEl) {
   playBtn.addEventListener("click", () => {
     playing = !playing;
     playBtn.textContent = playing ? "Pause Playback" : "Resume Playback";
+  });
+
+  const guidedBtn = rootEl.querySelector("#pvlPhxGuidedBtn");
+  const realBtn = rootEl.querySelector("#pvlPhxRealBtn");
+  const subtitleEl = rootEl.querySelector("#pvlPhxSubtitle");
+
+  guidedBtn.addEventListener("click", () => {
+    guidedBtn.classList.add("primary");
+    realBtn.classList.remove("primary");
+    subtitleEl.textContent = PRESET_PLAYTHROUGHS.full_bot_duel.subtitle;
+    events = [...PRESET_PLAYTHROUGHS.full_bot_duel.events];
+    cursor = 5;
+    refreshAll();
+  });
+
+  realBtn.addEventListener("click", async () => {
+    if (!opts.realMatchUrl) return;
+    realBtn.classList.add("primary");
+    guidedBtn.classList.remove("primary");
+    try {
+      const resp = await fetch(opts.realMatchUrl);
+      const raw = await resp.text();
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const parsed = lines.map((l, idx) => normalizeUploadedRecord(JSON.parse(l), idx));
+      if (parsed.length > 0) {
+        events = parsed;
+        cursor = Math.min(28, parsed.length - 1);
+        playing = false;
+        playBtn.textContent = "Resume Playback";
+        subtitleEl.textContent = `Real MatchActor + computeBotAction JSONL capture (${parsed.length} telemetry events across 25 turns, P0 veteran vs P1 champion).`;
+        refreshAll();
+      }
+    } catch {}
   });
 
   rootEl.querySelector("#pvlPhxFileInput").addEventListener("change", async (e) => {

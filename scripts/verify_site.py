@@ -38,6 +38,7 @@ REQUIRED_OUTPUTS = [
     "assets/js/panoramic-4d.js",
     "assets/js/panoramic-mapper.js",
     "assets/js/panoramic-phalanx.js",
+    "assets/data/phalanx-real-match.jsonl",
     "assets/images/pvl-og-card.png",
     "assets/images/og-learn.png",
     "assets/images/og-thesis.png",

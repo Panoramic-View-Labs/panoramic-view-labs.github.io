@@ -39,5 +39,7 @@ description: "Watch telemetry pulse across Phalanx Duel's 4 layers to derive pla
 
 <script type="module">
   import { mountPhalanxVisualizer } from "{{ '/assets/js/panoramic-phalanx.js' | relative_url }}";
-  mountPhalanxVisualizer(document.getElementById("phalanxVisualizer"));
+  mountPhalanxVisualizer(document.getElementById("phalanxVisualizer"), {
+    realMatchUrl: "{{ '/assets/data/phalanx-real-match.jsonl' | relative_url }}"
+  });
 </script>
