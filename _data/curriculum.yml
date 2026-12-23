@@ -198,3 +198,24 @@ bonus_shorts:
       - "Follow vendor CVE advisories across CRuby runtimes, gemstash mirrors, .ruby-lsp caches, and npm/pnpm graphs."
       - "Compare live baseline vs. candidate telemetry windows across anchor commit 34befbf (681 -> 0 errors)."
       - "Confirm 9/9 active Ruby bundles pass bundle-audit with Dependabot reduced from 32 (1 critical) to 7 (0 critical)."
+
+  - id: "short-4d-mapper-gear-sampling"
+    title: "Gear-Ratio Sampling, Feature Flags & 4D Query Mapping"
+    format_label: "9:16 Vertical Short"
+    duration_target: "50s"
+    intent_signal: "24:1 gear aliasing (0% head vs 100% seam tail) + 53 live nodes over CORS"
+    companion_url: "https://panoramicviewlabs.github.io/mapper/"
+    runnable_cmd: "node scripts/record_chapter_04_mapper_short.mjs"
+    youtube_id: null
+    local_video_9x16: "/assets/video/short-4d-mapper-gear-sampling.mp4"
+    local_poster: "/assets/video/short-4d-mapper-gear-sampling-poster.png"
+    summary: >-
+      Shows mechanically why 1% outer-wheel head sampling erases 24x inner-worker
+      failures inside canary feature flags, how boundary-bound tail sampling keeps
+      100% of anomalies and stratified flag cohorts, and how the 4D Query Mapper
+      compiles OpenTelemetry, PostgreSQL, and CLI filters live.
+    beats:
+      - "Run 24:1 step-down gear simulator comparing blind outer head sampling vs seam-bound tail retention."
+      - "Propagate feature_flag.variant across async queues with stratified per-variant quotas and NO DATA honesty."
+      - "Filter L1-L4 processes, time windows, and anchor commits inside /mapper/ to generate OTel YAML and SQL."
+      - "Stream 53 live production nodes from localhost:32000 into static /4d-plus/ over loopback CORS."

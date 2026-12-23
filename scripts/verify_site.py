@@ -50,6 +50,8 @@ REQUIRED_OUTPUTS = [
     "assets/video/ep-02-poster.png",
     "assets/video/short-ruby2shell-commit-diff.mp4",
     "assets/video/short-ruby2shell-commit-diff-poster.png",
+    "assets/video/short-4d-mapper-gear-sampling.mp4",
+    "assets/video/short-4d-mapper-gear-sampling-poster.png",
     "assets/diagrams/roadmap-dag.svg",
     "assets/diagrams/with-vs-without.svg",
     "schemas/panoramic.event.v1.schema.json",

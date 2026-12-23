@@ -21,6 +21,17 @@ description: "Interactive 4D query generator across systems, time windows, and f
 
 <div id="pvlMapperRoot"></div>
 
+<section class="video-stage" aria-labelledby="mapper-video-heading" style="margin-block: 1.5rem;">
+  <h2 id="mapper-video-heading" style="margin-top:0;">Walkthrough Short: Gear-Ratio Sampling, Feature Flags &amp; 4D Query Mapping</h2>
+  <figure class="demo-video">
+    <video controls preload="metadata" playsinline poster="{{ '/assets/video/short-4d-mapper-gear-sampling-poster.png' | relative_url }}" style="max-width:420px;height:auto;">
+      <source src="{{ '/assets/video/short-4d-mapper-gear-sampling.mp4' | relative_url }}" type="video/mp4">
+      Your browser does not support HTML5 video. <a href="{{ '/assets/video/short-4d-mapper-gear-sampling.mp4' | relative_url }}">Download 9:16 Short (MP4)</a>.
+    </video>
+    <figcaption class="meta">Recorded 9:16 vertical Short against live /mapper/ and /4d-plus/ (53 production nodes streamed over loopback CORS) · Narration by Mike Hall (synthesized voice).</figcaption>
+  </figure>
+</section>
+
 <section id="untangling-concepts" aria-labelledby="untangle-heading">
   <h2 id="untangle-heading">Untangling the Sampling &amp; Feature-Flag Paradox</h2>
   <p class="section-lead">Your gear-ratio analogy pinpoints the exact failure mode of conventional telemetry. Here is how Panoramic View maps that mechanical intuition onto distributed observability and highlights the extra constraints that matter in production.</p>
