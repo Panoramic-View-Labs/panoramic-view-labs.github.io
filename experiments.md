@@ -6,7 +6,7 @@ description: Field case studies across real production workflows, distributed tr
 
 # Practical Experiments &amp; Field Synthesis
 
-These specs did not start on a whiteboard. Each invariant (paired boundary closure, strict cohort separation, and formal state checks) grew out of real production blind spots.
+These specs did not start on a whiteboard. Each invariant (paired boundary closure, strict cohort separation, and formal state checks) grew out of real production blind spots. For the full chronological essay index (2009 AOP, characterization testing, System Cartography, and OTel rollouts), see the <a href="{{ '/lineage/' | relative_url }}">Lineage &amp; Reading Map</a>.
 
 ---
 

@@ -8,6 +8,7 @@ Panoramic View Labs builds concepts first and thin OpenTelemetry-native bindings
 
 - [Overview & Split-Lens Model](https://panoramicviewlabs.github.io/): Executive summary, split-lens daylight vs. spectrogram diagnostic framing, and verified 1:1 causal flow proof demo.
 - [Learner Guide (4-Step Mastery Path)](https://panoramicviewlabs.github.io/learn/): Zero-to-proof curriculum starting with a 3-minute silent-drop demo and runnable labs.
+- [Lineage & Reading Map](https://panoramicviewlabs.github.io/lineage/): Index connecting Aspect-Oriented Programming, characterization testing, System Cartography, Strangler Fig seams, and OpenTelemetry essays on just3ws.com to live PVL demos.
 - [The 4D+ Perspective](https://panoramicviewlabs.github.io/4d-plus/): Rotating distributed workflows across space, causal time, cohort boundaries, and Truth Accounts (plus Episode 1 video).
 - [Thesis & Technical Wedge (Why Now)](https://panoramicviewlabs.github.io/thesis/): Inverted observability pyramid, Zero-SDK entry wedge, Z3 pre-deploy proofs, and <2 KB local-AI brief economics.
 - [90-Minute Livestream & Rewatch Script](https://panoramicviewlabs.github.io/livestream/): Complete 10-act technical walkthrough paired with runnable chapters (`make livestream`).

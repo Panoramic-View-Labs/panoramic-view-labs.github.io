@@ -90,5 +90,6 @@ make livestream</code></pre>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/livestream/' | relative_url }}">Open Full 10-Act Masterclass Script</a>
     <a class="btn" href="{{ '/series/' | relative_url }}">Browse Season 1 Episodes</a>
+    <a class="btn" href="{{ '/lineage/' | relative_url }}">Explore AOP, Seams &amp; Reading Map</a>
   </div>
 </section>

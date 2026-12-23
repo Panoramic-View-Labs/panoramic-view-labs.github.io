@@ -23,6 +23,7 @@ REQUIRED_OUTPUTS = [
     "sensemaking/index.html",
     "series/index.html",
     "experiments/index.html",
+    "lineage/index.html",
     "system-as-machine/index.html",
     "gates-and-waits/index.html",
     "semconv/index.html",
