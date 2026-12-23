@@ -56,7 +56,7 @@ Total Lifecycle Time =
   + Knowledge Attrition Rate (decay as code drifts from intent)
 ```
 
-Panoramic View records high-consequence business rules and workflow contracts as **tracked catalog assets** (`panoramic.catalog.v1`) anchored to exact `(repo, path, start_line, end_line)` source coordinates so both engineering teams and autonomous agents operate within verified blast-radius bounds.
+Panoramic View records high-consequence business rules and workflow contracts as **tracked catalog assets** (`panoramic.catalog.v1`) anchored to exact `(repo, path, start_line, end_line)` source coordinates alongside structured **narrative contracts** (`stated_purpose`, `promise`, `consequence_if_broken`, `acceptable_interrupts`, `dialogue_prompt`). Joining runtime events to those contracts via `panoramic.narrative.ref` exposes deterministic **narrative tension** (`aligned`, `broken_promise`, `unaccounted_delay`, `silent_drift`, `stale_narrative`) so both humans and AI agents reason in terms of system purpose as well as runtime latency.
 
 ## 4. Named Lenses Composed Without Lock-In
 

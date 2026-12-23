@@ -50,6 +50,9 @@
     "description": {
       "type": "string"
     },
+    "narrative": {
+      "$ref": "#/$defs/narrative_contract"
+    },
     "communities": {
       "type": "array",
       "items": {
@@ -81,6 +84,9 @@
           "lifecycle": {
             "type": "string",
             "enum": ["candidate", "approved", "deprecated", "missing_from_source"]
+          },
+          "narrative": {
+            "$ref": "#/$defs/narrative_contract"
           }
         }
       }
@@ -112,6 +118,9 @@
             "type": "string",
             "enum": ["candidate", "approved", "deprecated", "missing_from_source"]
           },
+          "narrative": {
+            "$ref": "#/$defs/narrative_contract"
+          },
           "sources": {
             "type": "array",
             "items": {
@@ -128,6 +137,27 @@
             }
           }
         }
+      }
+    }
+  },
+  "$defs": {
+    "narrative_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Stated human and business narrative describing why a workflow or decision gate exists, what end-state it promises, and how agents should reason when runtime behavior diverges.",
+      "required": ["stated_purpose", "promise"],
+      "properties": {
+        "narrative_id": { "type": ["string", "null"], "minLength": 1 },
+        "stated_purpose": { "type": "string", "minLength": 1 },
+        "promise": { "type": "string", "minLength": 1 },
+        "consequence_if_broken": { "type": ["string", "null"], "minLength": 1 },
+        "acceptable_interrupts": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "dialogue_prompt": { "type": ["string", "null"], "minLength": 1 },
+        "owner_role": { "type": ["string", "null"], "minLength": 1 },
+        "reviewed_at": { "type": ["string", "null"], "format": "date-time" }
       }
     }
   }

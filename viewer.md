@@ -50,6 +50,45 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
   </div>
 </section>
 
+<section id="narrativeTensionPanel" class="card" style="margin-bottom: 1.25rem;" aria-label="Stated Narrative vs. Observed POSIWID Tension">
+  <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
+    <div>
+      <h2 style="margin:0;">Stated Narrative vs. Observed Reality (Agent Dialogue)</h2>
+      <p style="margin:0.2rem 0 0; color:var(--soft); font-size:0.86rem;">Compare why the process claims to exist against what runtime signals prove it actually does.</p>
+    </div>
+    <span id="narrativeTensionBadge" class="pill status-warn" style="font-weight:700;">Evaluating tension...</span>
+  </div>
+  <div class="cards cols-2" style="margin-bottom:0.85rem;">
+    <div style="background:#12101a; border:1px solid var(--border); border-radius:10px; padding:0.85rem;">
+      <p class="card-tag" style="margin-bottom:0.35rem;">Stated Narrative Contract</p>
+      <label class="pvl-field" style="margin-bottom:0.55rem;">
+        Stated Purpose (Why this process exists)
+        <input id="narrativePurposeInput" type="text" value="" style="background:#0b0911; color:var(--text); border:1px solid var(--border); border-radius:6px; min-block-size:44px; padding:0.45rem 0.6rem; font-size:0.86rem; width:100%;" />
+      </label>
+      <label class="pvl-field" style="margin-bottom:0.55rem;">
+        Verifiable Promise (What egress guarantees)
+        <input id="narrativePromiseInput" type="text" value="" style="background:#0b0911; color:var(--text); border:1px solid var(--border); border-radius:6px; min-block-size:44px; padding:0.45rem 0.6rem; font-size:0.86rem; width:100%;" />
+      </label>
+      <p id="narrativeConsequenceText" style="margin:0; font-size:0.83rem; color:var(--soft);"></p>
+    </div>
+    <div style="background:#12101a; border:1px solid var(--border); border-radius:10px; padding:0.85rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem;">
+      <div>
+        <p class="card-tag" style="margin-bottom:0.35rem;">Signal Tension &amp; Pavel Agent Question</p>
+        <div id="narrativeHeadline" style="font-weight:700; color:var(--gold); font-size:0.98rem; margin-bottom:0.35rem;">Waiting for signal...</div>
+        <p id="narrativeObservedSummary" style="margin:0 0 0.6rem; font-size:0.86rem; color:var(--muted);"></p>
+        <div style="background:#0b0911; border-left:3px solid var(--ember); padding:0.55rem 0.75rem; border-radius:0 6px 6px 0;">
+          <div style="font:700 0.74rem var(--mono); text-transform:uppercase; letter-spacing:0.06em; color:var(--brass); margin-bottom:0.2rem;">Dialogue Prompt (Agent &lt;-&gt; Human)</div>
+          <p id="narrativeDialoguePrompt" style="margin:0; font-size:0.86rem; color:var(--text);"></p>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between;">
+        <span id="narrativeRefMeta" style="font:0.78rem var(--mono); color:var(--soft);"></span>
+        <button id="copyNarrativeBriefBtn" type="button" class="btn">Copy Agent Tension Brief (JSON)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="card" style="margin-bottom: 1.25rem;">
   <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
     <strong>JSONL Evidence Stream</strong>
@@ -84,7 +123,66 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
 </div>
 
 <script type="module">
-  import { parseJsonlStream, projectJourneys, projectGatesAndWaits } from "{{ '/assets/js/panoramic-ui.js' | relative_url }}";
+  import { evaluateNarrativeTension, parseJsonlStream, projectJourneys, projectGatesAndWaits } from "{{ '/assets/js/panoramic-ui.js' | relative_url }}";
+
+  const PRESET_NARRATIVES = {
+    "comparison": {
+      narrative_id: "narrative/checkout-application-durability",
+      stated_purpose: "Carry an applicant safely through wizard step 4 so submitted signatures persist cleanly instead of failing silently on client cookies.",
+      promise: "Every step-4 submission closes its 1:1 boundary pair into DynamoDB/PostgreSQL storage before gateway HTTP 200 reports success.",
+      consequence_if_broken: "Applicants with >4 KB headers see green pages while losing signed checkout applications.",
+      acceptable_interrupts: ["human_cancel"],
+      dialogue_prompt: "Run-case-silent-drop returned HTTP 200 yet left pair-case-drop open. Is the Rack 4 KB cookie guard still dropping sessions without a fail-closed error, or did step 4 move async?"
+    },
+    "split-lens": {
+      narrative_id: "narrative/checkout-application-durability",
+      stated_purpose: "Guarantee 1:1 closure from gateway ingress through session storage and signature commit before returning HTTP 200.",
+      promise: "Zero unclosed boundary pairs remain open behind gateway 200 responses.",
+      consequence_if_broken: "Daylight metrics show 100% green while 4% of live applicants stall with unclosed pairs.",
+      acceptable_interrupts: ["human_cancel"],
+      dialogue_prompt: "Split-Lens highlights open=1 on pair-case-drop while gateway sees 0 errors. Ask whether the fix lies in session offloading (DynamoDB rescue) or stricter API egress rejection."
+    },
+    "showcase": {
+      narrative_id: "narrative/polyglot-cross-runtime-parity",
+      stated_purpose: "Prove Go, Ruby, Python, TypeScript, and OTLP collectors share identical journey and pair conservation semantics.",
+      promise: "Every started boundary pair resolves 1:1 across heterogeneous services without losing correlation identity.",
+      consequence_if_broken: "Cross-language async hops drop context between services, breaking root-cause reconstruction.",
+      acceptable_interrupts: ["gate_hold", "timeout"],
+      dialogue_prompt: "Inspect any open pair or high wait across runtimes to see which handoff boundary failed to propagate traceparent/correlation_id."
+    },
+    "proof-lab": {
+      narrative_id: "narrative/proof-lab-calibration-baseline",
+      stated_purpose: "Establish trustworthy cohort-isolated telemetry before promoting alerting thresholds or Z3 safety gates.",
+      promise: "Operational runs close cleanly while control drills remain strictly quarantined from production baselines.",
+      consequence_if_broken: "Mixed synthetic probes corrupt real latency percentiles and mask genuine operational drops.",
+      acceptable_interrupts: ["human_cancel", "gate_hold"],
+      dialogue_prompt: "Compare operational vs. control cohorts to verify that intentional fault drills stay inside control."
+    },
+    "media": {
+      narrative_id: "narrative/media-pipeline-ingest-to-publish",
+      stated_purpose: "Turn recorded media assets into verified transcripts, lessons, and published clips without silent queue loss.",
+      promise: "Each accepted intake asset closes pair-ingest-660 at publication or emits an explicit error/quarantine.",
+      consequence_if_broken: "Recordings appear accepted in DB while transcription or publishing stalls invisibly.",
+      acceptable_interrupts: ["gate_hold", "human_cancel"],
+      dialogue_prompt: "Check whisper_gpu handoff latency and pair closure when asset turnaround slows down."
+    },
+    "phalanx": {
+      narrative_id: "narrative/phalanx-deterministic-combat-turn",
+      stated_purpose: "Verify combat turn resolution deterministically under synthetic reference control probes.",
+      promise: "Every turn.action WebSocket ingress pairs 1:1 with deterministic PostgreSQL match action egress in <10 ms.",
+      consequence_if_broken: "Desynchronized turn state between WebSocket transport and persistent combat ledger.",
+      acceptable_interrupts: ["human_cancel"],
+      dialogue_prompt: "Keep Phalanx reference tracer in cohort=control; check turn latency regressions between commits."
+    },
+    "mixed": {
+      narrative_id: "narrative/multi-terrain-isolation",
+      stated_purpose: "Observe heterogeneous production and synthetic control workflows together while evaluating SLO health strictly per cohort.",
+      promise: "Each workflow fulfills its own domain promise without leaking control probe failures into operational health.",
+      consequence_if_broken: "Healthy pipelines falsely alert on control drills, or silent operational drops hide behind synthetic passes.",
+      acceptable_interrupts: ["gate_hold", "human_cancel"],
+      dialogue_prompt: "Toggle between operational and control cohorts to inspect how each system balances its promise."
+    }
+  };
 
   const MEDIA_LINES = [
     JSON.stringify({
@@ -231,7 +329,27 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
   const splitLensSubtitle = document.getElementById("splitLensSubtitle");
   const filterBtns = [...document.querySelectorAll(".pair-filter-btn")];
   const presetBtns = [...document.querySelectorAll(".preset-btn")];
+  const narrativePurposeInput = document.getElementById("narrativePurposeInput");
+  const narrativePromiseInput = document.getElementById("narrativePromiseInput");
+  const narrativeConsequenceText = document.getElementById("narrativeConsequenceText");
+  const narrativeTensionBadge = document.getElementById("narrativeTensionBadge");
+  const narrativeHeadline = document.getElementById("narrativeHeadline");
+  const narrativeObservedSummary = document.getElementById("narrativeObservedSummary");
+  const narrativeDialoguePrompt = document.getElementById("narrativeDialoguePrompt");
+  const narrativeRefMeta = document.getElementById("narrativeRefMeta");
+  const copyNarrativeBriefBtn = document.getElementById("copyNarrativeBriefBtn");
+  let activeNarrative = { ...PRESET_NARRATIVES["showcase"] };
+  let lastTensionBrief = null;
   let pairFilter = "all";
+
+  function applyNarrativeInputs(narrative) {
+    activeNarrative = { ...narrative };
+    narrativePurposeInput.value = activeNarrative.stated_purpose || "";
+    narrativePromiseInput.value = activeNarrative.promise || "";
+    narrativeConsequenceText.textContent = activeNarrative.consequence_if_broken
+      ? `Consequence if broken: ${activeNarrative.consequence_if_broken}`
+      : "";
+  }
 
   function esc(v) {
     return String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
@@ -256,6 +374,21 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
 
   function parseFlexibleStream(rawText) {
     const trimmed = String(rawText || "").trim();
+    for (const line of trimmed.split(/\r?\n/)) {
+      const s = line.trim();
+      if (!s || s[0] !== "{") continue;
+      try {
+        const obj = JSON.parse(s);
+        if (obj && !Array.isArray(obj) && Array.isArray(obj.assets)) {
+          const assetWithNarrative = obj.assets.find((a) => a && a.narrative) || null;
+          if (assetWithNarrative?.narrative) {
+            applyNarrativeInputs(assetWithNarrative.narrative);
+          } else if (obj.narrative) {
+            applyNarrativeInputs(obj.narrative);
+          }
+        }
+      } catch {}
+    }
     const direct = parseJsonlStream(trimmed);
     if (direct.events.length > 0 || direct.gates.length > 0 || !trimmed) {
       return direct;
@@ -348,6 +481,39 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
       const gates = projectGatesAndWaits(parsed.gates);
       const availableCohorts = [...new Set(events.map((e) => e.cohort))];
       renderSplitLens(runs, cohort);
+      const effectiveNarrative = {
+        ...activeNarrative,
+        stated_purpose: narrativePurposeInput.value.trim() || activeNarrative.stated_purpose,
+        promise: narrativePromiseInput.value.trim() || activeNarrative.promise,
+      };
+      const tension = evaluateNarrativeTension(effectiveNarrative, runs);
+      const badgeClass =
+        tension.tension === "aligned"
+          ? "status-ok"
+          : tension.tension === "broken_promise"
+            ? "status-err"
+            : "status-warn";
+      narrativeTensionBadge.className = `pill ${badgeClass}`;
+      narrativeTensionBadge.textContent = `tension=${tension.tension}`;
+      narrativeHeadline.textContent = tension.headline;
+      narrativeHeadline.style.color =
+        tension.tension === "aligned"
+          ? "var(--ok)"
+          : tension.tension === "broken_promise"
+            ? "var(--err)"
+            : "var(--gold)";
+      narrativeObservedSummary.textContent = tension.observedSummary;
+      narrativeDialoguePrompt.textContent = tension.dialoguePrompt;
+      const narrativeRefs = [...new Set(events.map((e) => e.narrative_ref).filter(Boolean))];
+      narrativeRefMeta.textContent = `narrative_ref=${narrativeRefs[0] || effectiveNarrative.narrative_id || "inline"} · cohort=${cohort}`;
+      lastTensionBrief = {
+        schema_version: "panoramic.narrative_tension.v1",
+        cohort,
+        narrative: effectiveNarrative,
+        evaluation: tension,
+        run_count: runs.length,
+        gate_count: gates.length,
+      };
       summaryLine.textContent = `events=${events.length} · gates=${parsed.gates.length} · skipped=${parsed.skippedLines} · cohort=${cohort} · showing=${visibleRuns.length}/${runs.length} runs`;
 
       if (parsed.skippedLines > 0 && events.length === 0 && parsed.gates.length === 0) {
@@ -451,15 +617,25 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
 
   document.getElementById("loadSplitLensBtn").addEventListener("click", () => {
     setActivePreset("split-lens");
+    applyNarrativeInputs(PRESET_NARRATIVES["split-lens"]);
     setPairFilter("open");
     loadRemoteStream(COMPARISON_URL, cohortSelect.value);
   });
-  document.getElementById("loadShowcaseBtn").addEventListener("click", () => { setActivePreset("showcase"); setPairFilter("all"); loadRemoteStream(SHOWCASE_URL, cohortSelect.value); });
-  document.getElementById("loadComparisonBtn").addEventListener("click", () => { setActivePreset("comparison"); setPairFilter("all"); loadRemoteStream(COMPARISON_URL, cohortSelect.value); });
-  document.getElementById("loadProofLabBtn").addEventListener("click", () => { setActivePreset("proof-lab"); setPairFilter("all"); loadRemoteStream(PROOF_LAB_URL, cohortSelect.value); });
-  document.getElementById("loadMixedBtn").addEventListener("click", () => { setActivePreset("mixed"); setPairFilter("all"); loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"); });
-  document.getElementById("loadMediaBtn").addEventListener("click", () => { setActivePreset("media"); setPairFilter("all"); loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"); });
-  document.getElementById("loadPhalanxBtn").addEventListener("click", () => { setActivePreset("phalanx"); setPairFilter("all"); loadPreset(PHALANX_LINES, "control"); });
+  document.getElementById("loadShowcaseBtn").addEventListener("click", () => { setActivePreset("showcase"); applyNarrativeInputs(PRESET_NARRATIVES["showcase"]); setPairFilter("all"); loadRemoteStream(SHOWCASE_URL, cohortSelect.value); });
+  document.getElementById("loadComparisonBtn").addEventListener("click", () => { setActivePreset("comparison"); applyNarrativeInputs(PRESET_NARRATIVES["comparison"]); setPairFilter("all"); loadRemoteStream(COMPARISON_URL, cohortSelect.value); });
+  document.getElementById("loadProofLabBtn").addEventListener("click", () => { setActivePreset("proof-lab"); applyNarrativeInputs(PRESET_NARRATIVES["proof-lab"]); setPairFilter("all"); loadRemoteStream(PROOF_LAB_URL, cohortSelect.value); });
+  document.getElementById("loadMixedBtn").addEventListener("click", () => { setActivePreset("mixed"); applyNarrativeInputs(PRESET_NARRATIVES["mixed"]); setPairFilter("all"); loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"); });
+  document.getElementById("loadMediaBtn").addEventListener("click", () => { setActivePreset("media"); applyNarrativeInputs(PRESET_NARRATIVES["media"]); setPairFilter("all"); loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"); });
+  document.getElementById("loadPhalanxBtn").addEventListener("click", () => { setActivePreset("phalanx"); applyNarrativeInputs(PRESET_NARRATIVES["phalanx"]); setPairFilter("all"); loadPreset(PHALANX_LINES, "control"); });
+  narrativePurposeInput.addEventListener("input", () => render());
+  narrativePromiseInput.addEventListener("input", () => render());
+  copyNarrativeBriefBtn.addEventListener("click", async () => {
+    if (!lastTensionBrief) return;
+    const text = JSON.stringify(lastTensionBrief, null, 2);
+    try { await navigator.clipboard.writeText(text); } catch {}
+    copyNarrativeBriefBtn.textContent = "Copied Tension Brief!";
+    setTimeout(() => { copyNarrativeBriefBtn.textContent = "Copy Agent Tension Brief (JSON)"; }, 1500);
+  });
   for (const btn of filterBtns) {
     btn.addEventListener("click", () => {
       setPairFilter(btn.dataset.filter);
@@ -482,18 +658,23 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
   setPairFilter(initialFilter || (initialPreset === "split-lens" ? "open" : "all"));
   if (initialPreset === "split-lens") {
     setActivePreset("split-lens");
+    applyNarrativeInputs(PRESET_NARRATIVES["split-lens"]);
     loadRemoteStream(COMPARISON_URL, initialCohort);
   } else if (initialPreset === "comparison") {
     setActivePreset("comparison");
+    applyNarrativeInputs(PRESET_NARRATIVES["comparison"]);
     loadRemoteStream(COMPARISON_URL, initialCohort);
   } else if (initialPreset === "proof-lab") {
     setActivePreset("proof-lab");
+    applyNarrativeInputs(PRESET_NARRATIVES["proof-lab"]);
     loadRemoteStream(PROOF_LAB_URL, initialCohort);
   } else if (initialPreset === "mixed") {
     setActivePreset("mixed");
+    applyNarrativeInputs(PRESET_NARRATIVES["mixed"]);
     loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], initialCohort);
   } else {
     setActivePreset("showcase");
+    applyNarrativeInputs(PRESET_NARRATIVES["showcase"]);
     loadRemoteStream(SHOWCASE_URL, initialCohort);
   }
 </script>

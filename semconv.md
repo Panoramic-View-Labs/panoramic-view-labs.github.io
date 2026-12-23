@@ -139,6 +139,17 @@ Feature-flag rollout identity propagated across async seams alongside cohort iso
 | `panoramic.feature_flag.key` | `string` | `opt_in` | `yes` | Logical feature flag identifier active during the span or run. |
 | `panoramic.feature_flag.variant` | `string` | `opt_in` | `yes` | Evaluated flag variant propagated via baggage or panoramic carrier across queues. |
 
+## `panoramic.narrative`
+
+Lightweight pointers linking runtime observations to stated workflow purpose contracts and resulting tension verdicts.
+
+> Keep long human narrative prose inside panoramic.catalog.v1 assets; carry only compact references and bounded tension states on telemetry signals.
+
+| Attribute | Type | Requirement | Metric Label Safe | Description |
+|---|---|---|---|---|
+| `panoramic.narrative.ref` | `string` | `opt_in` | `no` | Catalog asset or narrative contract ID stating why this process exists and what it promises. |
+| `panoramic.narrative.tension` | `string` | `opt_in` | `yes` | Evaluated tension state comparing stated process narrative against observed runtime behavior. |
+
 ## JSON Schema Catalog (Draft 2020-12)
 
 | Contract | File | Purpose |

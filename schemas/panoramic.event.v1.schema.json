@@ -75,6 +75,11 @@
     "intent_id": {
       "type": ["string", "null"]
     },
+    "narrative_ref": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Catalog narrative contract or asset ID linking this runtime observation to its stated system purpose and promise."
+    },
     "actor_kind": {
       "type": ["string", "null"]
     },
