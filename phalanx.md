@@ -30,7 +30,7 @@ description: "Watch telemetry pulse across Phalanx Duel's 4 layers to derive pla
       <source src="{{ '/assets/video/phalanx-duel-layer-telemetry-16x9.mp4' | relative_url }}" type="video/mp4">
       Your browser does not support HTML5 video. <a href="{{ '/assets/video/phalanx-duel-layer-telemetry-16x9.mp4' | relative_url }}">Download 16:9 Walkthrough (MP4)</a>.
     </video>
-    <figcaption class="meta">16:9 Deep Dive (56s) · <a href="{{ '/assets/video/short-phalanx-duel-board-derived-9x16.mp4' | relative_url }}">Vertical 9:16 Short Cut (MP4)</a> · <a href="https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html" target="_blank" rel="noopener">Companion Essay on just3ws.com</a> · Narration by Mike Hall (synthesized voice).</figcaption>
+    <figcaption class="meta">16:9 Deep Dive (56s) · <a href="https://youtu.be/PY3MDLjjV0A" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://youtube.com/shorts/zmAAIAcNEX8" target="_blank" rel="noopener">Watch 9:16 Short</a> (<a href="{{ '/assets/video/short-phalanx-duel-board-derived-9x16.mp4' | relative_url }}">MP4</a>) · <a href="https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html" target="_blank" rel="noopener">Companion Essay on just3ws.com</a> · Narration by Mike Hall (synthesized voice).</figcaption>
   </figure>
 </section>
 

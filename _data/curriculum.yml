@@ -206,7 +206,7 @@ bonus_shorts:
     intent_signal: "24:1 gear aliasing (0% head vs 100% seam tail) + 53 live nodes over CORS"
     companion_url: "https://panoramicviewlabs.github.io/mapper/"
     runnable_cmd: "node scripts/record_chapter_04_mapper_short.mjs"
-    youtube_id: null
+    youtube_id: "vKjnwm0H7AI"
     local_video_9x16: "/assets/video/short-4d-mapper-gear-sampling.mp4"
     local_poster: "/assets/video/short-4d-mapper-gear-sampling-poster.png"
     summary: >-
@@ -227,7 +227,8 @@ bonus_shorts:
     intent_signal: "682 real MatchActor + computeBotAction events folded -> P1 LP=20, P0 LP=17, 16 board slots"
     companion_url: "https://panoramicviewlabs.github.io/phalanx/"
     runnable_cmd: "node scripts/record_chapter_05_phalanx_duel.mjs"
-    youtube_id: null
+    youtube_id: "zmAAIAcNEX8"
+    youtube_16x9_id: "PY3MDLjjV0A"
     local_video_16x9: "/assets/video/phalanx-duel-layer-telemetry-16x9.mp4"
     local_video_9x16: "/assets/video/short-phalanx-duel-board-derived-9x16.mp4"
     local_poster: "/assets/video/short-phalanx-duel-board-derived-poster.png"
