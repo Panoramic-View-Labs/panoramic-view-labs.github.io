@@ -12,9 +12,20 @@ description: Side-by-side diagnostic walkthrough showing what stock OpenTelemetr
     Panoramic View closes the remaining gap across <strong>what stakeholders believe</strong>, <strong>what code enforces</strong>, and <strong>what runtime proves</strong> when requests drop silently, cohorts mix, or handoffs span asynchronous seams.
   </p>
   <div class="cta-row">
-    <a class="btn primary" href="{{ '/viewer/?preset=comparison&cohort=operational' | relative_url }}">Inspect Silent Drop in Viewer (Operational)</a>
-    <a class="btn" href="{{ '/viewer/?preset=comparison&cohort=control' | relative_url }}">Inspect Chaos Probe (Control Cohort)</a>
+    <a class="btn primary" href="{{ '/viewer/?preset=split-lens&filter=open' | relative_url }}">Inspect Silent Drop in Split-Lens Viewer</a>
+    <a class="btn" href="{{ '/viewer/?preset=split-lens&cohort=control' | relative_url }}">Inspect Chaos Probe (Control Cohort)</a>
   </div>
+</section>
+
+<section class="video-stage" aria-labelledby="ep2-video-heading">
+  <h2 id="ep2-video-heading" style="margin-top:0;">Episode 2 Recording: Catching the Silent 4% Drop</h2>
+  <figure class="demo-video">
+    <video controls preload="metadata" playsinline poster="{{ '/assets/video/ep-02-poster.png' | relative_url }}">
+      <source src="{{ '/assets/video/ep-02-silent-drop-16x9.mp4' | relative_url }}" type="video/mp4">
+      Your browser does not support HTML5 video. <a href="{{ '/assets/video/ep-02-silent-drop-16x9.mp4' | relative_url }}">Download Episode 2 (MP4)</a>.
+    </video>
+    <figcaption class="meta">Episode 2 (16:9 Web Cut) · <a href="{{ '/assets/video/ep-02-silent-drop-short.mp4' | relative_url }}">Vertical 9:16 Short Cut (MP4)</a> · Narration by Mike Hall (synthesized voice).</figcaption>
+  </figure>
 </section>
 
 <figure class="diagram">
@@ -24,7 +35,7 @@ description: Side-by-side diagnostic walkthrough showing what stock OpenTelemetr
 
 <h2>1. The Silent Middle Drop (HTTP 200 vs. Open Seam)</h2>
 
-<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));">
   <div class="card">
     <h3>Without Panoramic View</h3>
     <p>A multi-step checkout wizard fills client cookies past the 4 KB limit. Middleware discards the session before application error handlers execute and returns a clean upstream status.</p>
@@ -46,7 +57,7 @@ WHERE workflow_id = 'checkout.application';
 
 <h2>2. Calibration Poisoning (Mixed Latency vs. Isolated Cohorts)</h2>
 
-<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));">
   <div class="card">
     <h3>Without Panoramic View</h3>
     <p>Synthetic canary traffic and chaos drills push spans with the same <code>service.name</code>. Fault injections spike dashboard <code>p95</code> from ~30 ms to 340 ms and trigger false-alarm pages, or hide an empty production window behind green synthetic checks.</p>
@@ -63,7 +74,7 @@ FROM panoramic.v_cohort_calibration;
 
 <h2>3. Unchecked Rewrites vs. Proof &amp; Gate Receipts</h2>
 
-<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));">
   <div class="card">
     <h3>Without Panoramic View</h3>
     <p>Diagram wikis rot within weeks. Refactorings or AI-assisted edits silently drop state transitions while CI only checks mocked unit behavior, burying queue/review delays.</p>

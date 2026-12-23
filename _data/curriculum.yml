@@ -48,8 +48,11 @@ seasons:
         duration_target: "5m / 50s"
         intent_signal: "v_boundary_pairs -> pair-case-drop | closed = false (Open Seam Amber Tell)"
         companion_url: "https://panoramicviewlabs.github.io/with-vs-without/"
-        runnable_cmd: "open 'https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=operational'"
+        runnable_cmd: "open 'https://panoramicviewlabs.github.io/viewer/?preset=split-lens&filter=open'"
         youtube_id: null
+        local_video_16x9: "/assets/video/ep-02-silent-drop-16x9.mp4"
+        local_video_9x16: "/assets/video/ep-02-silent-drop-short.mp4"
+        local_poster: "/assets/video/ep-02-poster.png"
         summary: >-
           Compare stock monitoring metrics returning HTTP 200 against paired boundary
           markers catching an unclosed 4 KB cookie-overflow drop before escalation panic begins.

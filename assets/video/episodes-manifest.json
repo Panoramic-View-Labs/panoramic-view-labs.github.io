@@ -25,10 +25,10 @@
       "short_title": "HTTP 200 Lied: Catching an Open Ingress Seam",
       "duration_target": "5m / 50s",
       "intent_signal": "v_boundary_pairs -> pair-case-drop | closed = false (Open Seam Amber Tell)",
-      "runnable_cmd": "open 'https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=operational'",
+      "runnable_cmd": "open 'https://panoramicviewlabs.github.io/viewer/?preset=split-lens&filter=open'",
       "companion_url": "https://panoramicviewlabs.github.io/with-vs-without/",
-      "cut_16x9": "assets/video/cuts/ep-02-with-vs-without-silent-drop.16x9.mp4",
-      "cut_9x16": "assets/video/cuts/ep-02-with-vs-without-silent-drop.9x16.mp4"
+      "cut_16x9": "assets/video/ep-02-silent-drop-16x9.mp4",
+      "cut_9x16": "assets/video/ep-02-silent-drop-short.mp4"
     },
     {
       "id": "ep-03-cohort-calibration-isolation",
