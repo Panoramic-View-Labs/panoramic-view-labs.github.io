@@ -13,6 +13,7 @@ image: /assets/images/pvl-og-card.png
   <p class="lede">Distributed systems fail in the seams between dimensions. Two-dimensional charts show health rates over clock time; three-dimensional diagrams show static boxes. The 4D+ perspective aligns topology, causal time, cohort isolation, and formal truth planes onto one navigable circuit board.</p>
   <div class="cta-row">
     <a class="btn primary" href="#live-4d-dashboard">Explore Live 4D+ Dashboard</a>
+    <a class="btn" href="{{ '/mapper/' | relative_url }}">4D Query &amp; Gear-Ratio Sampling Lab</a>
     <a class="btn" href="{{ '/viewer/?preset=split-lens&filter=open' | relative_url }}">Inspect Open Pairs Live</a>
     <a class="btn" href="{{ '/series/#ep-01-causal-chain-logs-to-pvl' | relative_url }}">Watch Episode 1 Recording</a>
   </div>

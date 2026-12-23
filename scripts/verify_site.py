@@ -13,6 +13,7 @@ SITE = ROOT / "_site"
 REQUIRED_OUTPUTS = [
     "index.html",
     "4d-plus/index.html",
+    "mapper/index.html",
     "learn/index.html",
     "thesis/index.html",
     "livestream/index.html",
@@ -34,6 +35,7 @@ REQUIRED_OUTPUTS = [
     "assets/css/site.css",
     "assets/js/panoramic-ui.js",
     "assets/js/panoramic-4d.js",
+    "assets/js/panoramic-mapper.js",
     "assets/images/pvl-og-card.png",
     "assets/images/og-learn.png",
     "assets/images/og-thesis.png",
