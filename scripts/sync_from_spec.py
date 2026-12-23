@@ -37,6 +37,7 @@ LIVESTREAM_HEADER = """---
 layout: default
 title: 90-Minute Livestream & Rewatch Masterclass Script
 description: Deep 10-act livestream and self-paced rewatch script demonstrating every Panoramic View concept end to end with runnable commands.
+image: /assets/images/og-livestream.png
 ---
 
 """

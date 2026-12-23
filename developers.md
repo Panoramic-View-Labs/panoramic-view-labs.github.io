@@ -2,6 +2,7 @@
 layout: default
 title: For Developers
 description: Architecture specs, language adapters, OpenTelemetry recipes, formal Z3 invariants, and interactive diagnostic tools from Panoramic View Labs.
+image: /assets/images/og-developers.png
 ---
 
 <section class="hero">

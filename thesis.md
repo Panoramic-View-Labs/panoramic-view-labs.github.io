@@ -2,6 +2,7 @@
 layout: default
 title: Thesis & Technical Wedge
 description: "Why Panoramic View Labs exists now: flipping the inverted observability pyramid with Zero-SDK OpenTelemetry wedges, 1:1 causal accounting, Z3 math proofs, and local-AI token compression."
+image: /assets/images/og-thesis.png
 ---
 
 <section class="hero">

@@ -33,6 +33,11 @@ REQUIRED_OUTPUTS = [
     "assets/css/site.css",
     "assets/js/panoramic-ui.js",
     "assets/images/pvl-og-card.png",
+    "assets/images/og-learn.png",
+    "assets/images/og-thesis.png",
+    "assets/images/og-livestream.png",
+    "assets/images/og-developers.png",
+    "assets/video/episodes-manifest.json",
     "assets/diagrams/roadmap-dag.svg",
     "assets/diagrams/with-vs-without.svg",
     "schemas/panoramic.event.v1.schema.json",
@@ -78,8 +83,21 @@ def main() -> int:
 
     for html in sorted(SITE.rglob("*.html")):
         text = html.read_text(encoding="utf-8", errors="replace")
-        if "\u2014" in text and "<!-- Code generated" in text:
-            pass
+        for blocked in (
+            "google-analytics.com",
+            "googletagmanager.com",
+            "connect.facebook.net",
+            "doubleclick.net",
+            "hotjar.com",
+            "mixpanel.com",
+            "segment.com",
+            "amplitude.com",
+            "plausible.io",
+            "document.cookie",
+            "/Users/mike/",
+        ):
+            if blocked in text:
+                errors.append(f"{html.relative_to(SITE)}: blocked tracker or local-path string '{blocked}'")
         parser = LinkParser()
         parser.feed(text)
         for ref in parser.refs:

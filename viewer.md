@@ -5,18 +5,46 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
 ---
 
 <section class="hero">
-  <p class="eyebrow">Powered by `@panoramicviewlabs/core/ui` (Zero Build, Static Browser ESM)</p>
+  <p class="eyebrow">Powered by <code>@panoramicviewlabs/core/ui</code> (Zero Build, Static Browser ESM)</p>
   <h1>Live Portable Evidence Viewer</h1>
   <p class="lede">
     Paste or upload any <code>panoramic.event.v1</code> or <code>panoramic.gate.v1</code> JSONL stream, switch cohorts to isolate synthetic control runs from operational baselines, and inspect boundary pair closure plus Gates &amp; Waits waterfalls directly in your browser.
   </p>
   <div class="cta-row">
-    <button id="loadShowcaseBtn" class="btn primary" type="button">Bare-Metal Polyglot + OTLP Showcase</button>
-    <button id="loadComparisonBtn" class="btn" type="button">With vs. Without (4% Drop + Cohort)</button>
+    <button id="loadSplitLensBtn" class="btn primary" type="button">Split-Lens Inspector (4% Drop)</button>
+    <button id="loadShowcaseBtn" class="btn" type="button">Bare-Metal Polyglot + OTLP Showcase</button>
+    <button id="loadComparisonBtn" class="btn" type="button">With vs. Without (Cohort Compare)</button>
     <button id="loadProofLabBtn" class="btn" type="button">4-Stage Proof &amp; Teaching Lab</button>
     <button id="loadMixedBtn" class="btn" type="button">Load Mixed Multi-Terrain Demo</button>
     <button id="loadMediaBtn" class="btn" type="button">Media Pipeline + ztranscribe Run</button>
     <button id="loadPhalanxBtn" class="btn" type="button">Phalanx Duel (Control Cohort)</button>
+  </div>
+</section>
+
+<section id="splitLensPanel" class="split-lens-stage" style="margin-bottom: 1.25rem;" aria-label="Split-Lens Diagnostic Comparison">
+  <div class="split-lens-emblem-row" style="margin-bottom:0.85rem;">
+    <div>
+      <strong style="font-size:1rem;">Split-Lens Live Inspector</strong>
+      <div id="splitLensSubtitle" style="color:var(--muted); font-size:0.86rem;">Comparing gateway illusion against 1:1 causal pair closure for active cohort</div>
+    </div>
+    <div class="pill-row" role="group" aria-label="Filter runs by boundary pair state">
+      <button type="button" class="btn pair-filter-btn" data-filter="all" aria-pressed="true">All Pairs</button>
+      <button type="button" class="btn pair-filter-btn" data-filter="open" aria-pressed="false">Open / Silent Drops</button>
+      <button type="button" class="btn pair-filter-btn" data-filter="closed" aria-pressed="false">Closed</button>
+      <button type="button" class="btn pair-filter-btn" data-filter="error" aria-pressed="false">Interrupts / Errors</button>
+    </div>
+  </div>
+  <div class="split-panes">
+    <div class="lens-pane lens-daylight">
+      <div class="lens-label">Daylight Dashboard (HTTP Status Only)</div>
+      <div id="daylightMetric" class="lens-metric">Scanning...</div>
+      <p id="daylightDetail" class="lens-detail">Waiting for telemetry stream...</p>
+    </div>
+    <div class="lens-pane lens-spectral">
+      <div class="lens-label">Spectral Proof (1:1 Boundary Pairs)</div>
+      <div id="spectralMetric" class="lens-metric">Scanning...</div>
+      <p id="spectralDetail" class="lens-detail">Waiting for telemetry stream...</p>
+    </div>
   </div>
 </section>
 
@@ -39,7 +67,7 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
   <p id="summaryLine" style="margin:0.5rem 0 0; color:#9a988e; font-size:0.88rem;"></p>
 </section>
 
-<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
+<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));">
   <section class="card">
     <h3>Runs &amp; Paired Boundary Seams</h3>
     <div id="runsRoot" style="color:#9a988e;">Loading sample stream...</div>
@@ -189,32 +217,107 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
   const summaryLine = document.getElementById("summaryLine");
   const runsRoot = document.getElementById("runsRoot");
   const gatesRoot = document.getElementById("gatesRoot");
+  const daylightMetric = document.getElementById("daylightMetric");
+  const daylightDetail = document.getElementById("daylightDetail");
+  const spectralMetric = document.getElementById("spectralMetric");
+  const spectralDetail = document.getElementById("spectralDetail");
+  const splitLensSubtitle = document.getElementById("splitLensSubtitle");
+  const filterBtns = [...document.querySelectorAll(".pair-filter-btn")];
+  let pairFilter = "all";
 
   function esc(v) {
     return String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+  }
+
+  function setPairFilter(next) {
+    pairFilter = ["open", "closed", "error"].includes(next) ? next : "all";
+    for (const btn of filterBtns) {
+      const active = btn.dataset.filter === pairFilter;
+      btn.setAttribute("aria-pressed", String(active));
+      btn.classList.toggle("primary", active);
+    }
+  }
+
+  function matchesPairFilter(run) {
+    if (pairFilter === "open") return run.openPairs.length > 0;
+    if (pairFilter === "closed") return run.closedPairs.length > 0 && run.openPairs.length === 0 && run.errorPairs.length === 0;
+    if (pairFilter === "error") return run.errorPairs.length > 0;
+    return true;
+  }
+
+  function renderSplitLens(runs, cohort) {
+    const totalRuns = runs.length;
+    const openTotal = runs.reduce((acc, r) => acc + r.openPairs.length, 0);
+    const closedTotal = runs.reduce((acc, r) => acc + r.closedPairs.length, 0);
+    const errorTotal = runs.reduce((acc, r) => acc + r.errorPairs.length, 0);
+    const explicitErrorSteps = runs.reduce((acc, r) => acc + r.steps.filter((s) => s.outcome === "failed" || s.outcome === "error").length, 0);
+    const silentDrops = openTotal;
+
+    splitLensSubtitle.textContent = `Cohort: ${cohort} · ${totalRuns} runs inspected · filter=${pairFilter}`;
+
+    if (totalRuns === 0) {
+      daylightMetric.textContent = "NO DATA";
+      daylightMetric.style.color = "var(--warn)";
+      daylightDetail.textContent = `Zero runs in cohort=${cohort}. Honest NO DATA refuses to infer green SLAs from synthetic runs.`;
+      spectralMetric.textContent = "0 pairs observed";
+      spectralMetric.style.color = "var(--warn)";
+      spectralDetail.textContent = `Switch cohorts or load a comparison stream to inspect pair parity.`;
+      return;
+    }
+
+    if (explicitErrorSteps === 0) {
+      daylightMetric.textContent = `HTTP 200 · 0 Errors`;
+      daylightMetric.style.color = "var(--ok)";
+      daylightDetail.textContent = silentDrops > 0
+        ? `Gateway saw ${totalRuns} nominal ingress completions while ${silentDrops} unclosed silent drop(s) escaped detection.`
+        : `All ${totalRuns} runs returned nominal status codes cleanly.`;
+    } else {
+      daylightMetric.textContent = `${explicitErrorSteps} Explicit Error(s)`;
+      daylightMetric.style.color = "var(--err)";
+      daylightDetail.textContent = `Explicit failures surfaced at logs across ${totalRuns} run(s).`;
+    }
+
+    if (openTotal > 0) {
+      spectralMetric.textContent = `open=${openTotal} · closed=${closedTotal}`;
+      spectralMetric.style.color = "var(--gold)";
+      spectralDetail.textContent = `${openTotal} unclosed seam(s) glowing amber alongside ${closedTotal} verified completions and ${errorTotal} error exit(s).`;
+    } else if (errorTotal > 0) {
+      spectralMetric.textContent = `error=${errorTotal} · closed=${closedTotal}`;
+      spectralMetric.style.color = "var(--err)";
+      spectralDetail.textContent = `Explicit interrupt/error closure captured (${errorTotal} error pair(s), 0 silent unclosed drops).`;
+    } else {
+      spectralMetric.textContent = `closed=${closedTotal} · open=0`;
+      spectralMetric.style.color = "var(--ok)";
+      spectralDetail.textContent = `Every ingress in cohort=${cohort} resolved 1:1 to a verified egress.`;
+    }
   }
 
   function render() {
     const parsed = parseJsonlStream(jsonlInput.value);
     const cohort = cohortSelect.value;
     const runs = projectJourneys(parsed.events, cohort);
+    const visibleRuns = runs.filter(matchesPairFilter);
     const gates = projectGatesAndWaits(parsed.gates);
-    summaryLine.textContent = `events=${parsed.events.length} · gates=${parsed.gates.length} · skipped=${parsed.skippedLines} · cohort=${cohort}`;
+    renderSplitLens(runs, cohort);
+    summaryLine.textContent = `events=${parsed.events.length} · gates=${parsed.gates.length} · skipped=${parsed.skippedLines} · cohort=${cohort} · showing=${visibleRuns.length}/${runs.length} runs`;
 
-    if (runs.length === 0) {
-      runsRoot.innerHTML = `<p style="color:#9a988e;">No runs found in cohort <code>${esc(cohort)}</code>. Switch cohort or load a sample stream.</p>`;
+    if (visibleRuns.length === 0) {
+      runsRoot.innerHTML = runs.length === 0
+        ? `<p style="color:#9a988e;">No runs found in cohort <code>${esc(cohort)}</code>. Switch cohort or load a sample stream.</p>`
+        : `<p style="color:#9a988e;">No runs match filter <code>${esc(pairFilter)}</code> in cohort <code>${esc(cohort)}</code>. Click <strong>All Pairs</strong> to reset.</p>`;
     } else {
-      runsRoot.innerHTML = runs.map((r) => `
-        <div style="margin-bottom:1rem;">
+      runsRoot.innerHTML = visibleRuns.map((r) => `
+        <div style="margin-bottom:1rem; padding:0.75rem; border-radius:8px; border:1px solid ${r.openPairs.length > 0 ? "rgba(241,122,54,0.5)" : "var(--border)"}; background:${r.openPairs.length > 0 ? "rgba(168,42,99,0.08)" : "transparent"};">
           <div><strong>${esc(r.workflowId)}</strong> (<code>${esc(r.flowId)}</code>)</div>
-          <div style="color:#9a988e; font-size:0.84rem;">journey=<code>${esc(r.journeyId)}</code> · run=<code>${esc(r.runId)}</code> · pairs: closed=${r.closedPairs.length} open=${r.openPairs.length} error=${r.errorPairs.length}</div>
+          <div style="color:#9a988e; font-size:0.84rem; margin-bottom:0.45rem;">journey=<code>${esc(r.journeyId)}</code> · run=<code>${esc(r.runId)}</code> · pairs: closed=${r.closedPairs.length} <span style="color:${r.openPairs.length > 0 ? "var(--gold)" : "inherit"}; font-weight:${r.openPairs.length > 0 ? "700" : "400"};">open=${r.openPairs.length}</span> error=${r.errorPairs.length}</div>
           <table>
-            <thead><tr><th>Checkpoint</th><th>Role</th><th>Outcome</th><th>Dur (ms)</th><th>Wait (ms)</th></tr></thead>
+            <thead><tr><th>Checkpoint</th><th>Role</th><th>Pair</th><th>Outcome</th><th>Dur (ms)</th><th>Wait (ms)</th></tr></thead>
             <tbody>
               ${r.steps.map((s) => `
                 <tr>
                   <td><code>${esc(s.checkpointId)}</code></td>
                   <td>${esc(s.boundaryRole || "-")}</td>
+                  <td><code>${esc(s.pairId || "-")}</code></td>
                   <td style="color:${s.outcome === "failed" || s.outcome === "error" ? "#e46876" : "#98bb6c"};">${esc(s.outcome)}</td>
                   <td>${s.durationMs ?? "-"}</td>
                   <td>${s.queueWaitMs ?? "-"}</td>
@@ -267,12 +370,22 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
   const PROOF_LAB_URL = "{{ '/assets/data/proof-lab.jsonl' | relative_url }}";
   const COMPARISON_URL = "{{ '/assets/data/with-vs-without.jsonl' | relative_url }}";
 
-  document.getElementById("loadShowcaseBtn").addEventListener("click", () => loadRemoteStream(SHOWCASE_URL, cohortSelect.value));
-  document.getElementById("loadComparisonBtn").addEventListener("click", () => loadRemoteStream(COMPARISON_URL, cohortSelect.value));
-  document.getElementById("loadProofLabBtn").addEventListener("click", () => loadRemoteStream(PROOF_LAB_URL, cohortSelect.value));
-  document.getElementById("loadMixedBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"));
-  document.getElementById("loadMediaBtn").addEventListener("click", () => loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"));
-  document.getElementById("loadPhalanxBtn").addEventListener("click", () => loadPreset(PHALANX_LINES, "control"));
+  document.getElementById("loadSplitLensBtn").addEventListener("click", () => {
+    setPairFilter("open");
+    loadRemoteStream(COMPARISON_URL, cohortSelect.value);
+  });
+  document.getElementById("loadShowcaseBtn").addEventListener("click", () => { setPairFilter("all"); loadRemoteStream(SHOWCASE_URL, cohortSelect.value); });
+  document.getElementById("loadComparisonBtn").addEventListener("click", () => { setPairFilter("all"); loadRemoteStream(COMPARISON_URL, cohortSelect.value); });
+  document.getElementById("loadProofLabBtn").addEventListener("click", () => { setPairFilter("all"); loadRemoteStream(PROOF_LAB_URL, cohortSelect.value); });
+  document.getElementById("loadMixedBtn").addEventListener("click", () => { setPairFilter("all"); loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"); });
+  document.getElementById("loadMediaBtn").addEventListener("click", () => { setPairFilter("all"); loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"); });
+  document.getElementById("loadPhalanxBtn").addEventListener("click", () => { setPairFilter("all"); loadPreset(PHALANX_LINES, "control"); });
+  for (const btn of filterBtns) {
+    btn.addEventListener("click", () => {
+      setPairFilter(btn.dataset.filter);
+      render();
+    });
+  }
   document.getElementById("renderBtn").addEventListener("click", render);
   cohortSelect.addEventListener("change", render);
   jsonlFile.addEventListener("change", async () => {
@@ -285,7 +398,9 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
   const params = new URLSearchParams(window.location.search);
   const initialCohort = params.get("cohort") === "control" ? "control" : "operational";
   const initialPreset = params.get("preset");
-  if (initialPreset === "comparison") {
+  const initialFilter = params.get("filter");
+  setPairFilter(initialFilter || (initialPreset === "split-lens" ? "open" : "all"));
+  if (initialPreset === "split-lens" || initialPreset === "comparison") {
     loadRemoteStream(COMPARISON_URL, initialCohort);
   } else if (initialPreset === "proof-lab") {
     loadRemoteStream(PROOF_LAB_URL, initialCohort);

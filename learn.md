@@ -2,6 +2,7 @@
 layout: default
 title: Learner Guide & 4-Step Mastery Path
 description: "What matters most for learners: a practical 4-step path from seeing a silent 4% drop to running the Proof Lab, zero-SDK OpenTelemetry recipes, and the 90-minute Livestream Masterclass."
+image: /assets/images/og-learn.png
 ---
 
 <section class="hero">

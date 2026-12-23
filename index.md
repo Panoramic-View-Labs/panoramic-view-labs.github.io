@@ -37,21 +37,21 @@ description: Catch the silent 4% failures green dashboards hide. Panoramic View 
       </div>
 
       <div class="split-panes">
-        <div class="lens-pane lens-daylight">
+        <a class="lens-pane lens-daylight" href="{{ '/viewer/?preset=split-lens&filter=all' | relative_url }}" style="display:block; color:inherit; text-decoration:none;">
           <div class="lens-label">Daylight Dashboard</div>
           <div class="lens-metric">HTTP 200 · Green</div>
           <p class="lens-detail">Requests look healthy at the gateway. Stock alerts stay quiet while 4% of sessions disappear upstream.</p>
-        </div>
-        <div class="lens-pane lens-spectral">
+        </a>
+        <a class="lens-pane lens-spectral" href="{{ '/viewer/?preset=split-lens&filter=open' | relative_url }}" style="display:block; color:inherit; text-decoration:none;">
           <div class="lens-label">Spectral Proof</div>
           <div class="lens-metric">open = 1 · Unclosed</div>
           <p class="lens-detail">A 1:1 ingress-egress pair stays amber until the handoff proves completion or surfaces the exact interrupt.</p>
-        </div>
+        </a>
       </div>
 
       <div class="split-foot">
         <span>pair_id: 1:1 causal parity</span>
-        <a href="{{ '/viewer/?preset=comparison' | relative_url }}">Inspect live trace →</a>
+        <a href="{{ '/viewer/?preset=split-lens&filter=open' | relative_url }}">Inspect silent drop in Split-Lens →</a>
       </div>
     </aside>
   </div>

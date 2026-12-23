@@ -1,0 +1,106 @@
+{
+  "schema_version": "pvl.episodes.manifest.v1",
+  "episode_count": 8,
+  "formats": [
+    "16x9",
+    "9x16"
+  ],
+  "episodes": [
+    {
+      "id": "ep-01-causal-chain-logs-to-pvl",
+      "episode_number": 1,
+      "title": "From Scattered Logs & AOP Seams to a Navigable Map",
+      "short_title": "Stop Scattering Logs: Observe at the Seam",
+      "duration_target": "6m / 55s",
+      "intent_signal": "Three Accounts Delta: Expected vs. Encoded vs. Observed Reality",
+      "runnable_cmd": "open https://panoramicviewlabs.github.io/with-vs-without/",
+      "companion_url": "https://panoramicviewlabs.github.io/",
+      "cut_16x9": "assets/video/cuts/ep-01-causal-chain-logs-to-pvl.16x9.mp4",
+      "cut_9x16": "assets/video/cuts/ep-01-causal-chain-logs-to-pvl.9x16.mp4"
+    },
+    {
+      "id": "ep-02-with-vs-without-silent-drop",
+      "episode_number": 2,
+      "title": "With vs. Without Panoramic View: Catching the Silent 4% Drop",
+      "short_title": "HTTP 200 Lied: Catching an Open Ingress Seam",
+      "duration_target": "5m / 50s",
+      "intent_signal": "v_boundary_pairs -> pair-case-drop | closed = false (Open Seam Amber Tell)",
+      "runnable_cmd": "open 'https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=operational'",
+      "companion_url": "https://panoramicviewlabs.github.io/with-vs-without/",
+      "cut_16x9": "assets/video/cuts/ep-02-with-vs-without-silent-drop.16x9.mp4",
+      "cut_9x16": "assets/video/cuts/ep-02-with-vs-without-silent-drop.9x16.mp4"
+    },
+    {
+      "id": "ep-03-cohort-calibration-isolation",
+      "episode_number": 3,
+      "title": "Cohort Hygiene: Never Let Synthetic Probes Poison Baseline Latency",
+      "short_title": "Operational vs. Control: Keep Your p95 Honest",
+      "duration_target": "5m / 45s",
+      "intent_signal": "v_cohort_calibration -> operational (15.2ms) vs. control (340.0ms)",
+      "runnable_cmd": "open 'https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=control'",
+      "companion_url": "https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=control",
+      "cut_16x9": "assets/video/cuts/ep-03-cohort-calibration-isolation.16x9.mp4",
+      "cut_9x16": "assets/video/cuts/ep-03-cohort-calibration-isolation.9x16.mp4"
+    },
+    {
+      "id": "ep-04-zero-sdk-stock-otel-projection",
+      "episode_number": 4,
+      "title": "Concepts First, Zero Lock-In: Stock OpenTelemetry → panoramic otel-project",
+      "short_title": "Zero Custom Libraries Needed: Pure OTLP Attributes",
+      "duration_target": "6m / 60s",
+      "intent_signal": "Jaeger v2 (:16686) + panoramic.v_run_waterfall joined on stock-otel-worker",
+      "runnable_cmd": "cd ~/github.com/panoramicviewlabs/spec && make proof-lab",
+      "companion_url": "https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab",
+      "cut_16x9": "assets/video/cuts/ep-04-zero-sdk-stock-otel-projection.16x9.mp4",
+      "cut_9x16": "assets/video/cuts/ep-04-zero-sdk-stock-otel-projection.9x16.mp4"
+    },
+    {
+      "id": "ep-05-six-planes-one-traceparent-bare-metal",
+      "episode_number": 5,
+      "title": "Six Planes, One traceparent, Zero Containers (make showcase)",
+      "short_title": "Shell to PostgreSQL in 5 Seconds Without Docker",
+      "duration_target": "7m / 60s",
+      "intent_signal": "Shell -> Go -> TS -> Python -> Ruby -> PostgreSQL + Jaeger v2 lit in sequence",
+      "runnable_cmd": "cd ~/github.com/panoramicviewlabs/spec && make showcase",
+      "companion_url": "https://github.com/panoramicviewlabs/spec/tree/main/examples/polyglot-journey",
+      "cut_16x9": "assets/video/cuts/ep-05-six-planes-one-traceparent-bare-metal.16x9.mp4",
+      "cut_9x16": "assets/video/cuts/ep-05-six-planes-one-traceparent-bare-metal.9x16.mp4"
+    },
+    {
+      "id": "ep-06-deterministic-software-from-nondeterministic-tools",
+      "episode_number": 6,
+      "title": "Getting Deterministic Software From Non-Deterministic Tools",
+      "short_title": "Probabilistic Helpers Inside Deterministic Seams",
+      "duration_target": "7m / 55s",
+      "intent_signal": "Z3 PROVED (unsat) + Static AST Security Gate (0 failures)",
+      "runnable_cmd": "panoramic verify z3 --root examples/polyglot-journey",
+      "companion_url": "https://www.just3ws.com/2026/10/20/phalanx-duel-make-the-rules-legible-scmc-presentation-and-game-architecture.html",
+      "cut_16x9": "assets/video/cuts/ep-06-deterministic-software-from-nondeterministic-tools.16x9.mp4",
+      "cut_9x16": "assets/video/cuts/ep-06-deterministic-software-from-nondeterministic-tools.9x16.mp4"
+    },
+    {
+      "id": "ep-07-gates-and-waits-grey-time",
+      "episode_number": 7,
+      "title": "Gates & Waits: Separating Machine Work From Human & Agent Waiting",
+      "short_title": "Where Did the Week Go? Measuring Grey Wait Time",
+      "duration_target": "5m / 50s",
+      "intent_signal": "panoramic.v_gates_and_waits -> duration_ms (350ms) vs. wait_ms (42000ms)",
+      "runnable_cmd": "panoramic gates stamp -work-item PVL-018 -gate review -owner dev -git-rev HEAD",
+      "companion_url": "https://panoramicviewlabs.github.io/gates-and-waits/",
+      "cut_16x9": "assets/video/cuts/ep-07-gates-and-waits-grey-time.16x9.mp4",
+      "cut_9x16": "assets/video/cuts/ep-07-gates-and-waits-grey-time.9x16.mp4"
+    },
+    {
+      "id": "ep-08-otel-wg-education-blueprint",
+      "episode_number": 8,
+      "title": "Growing an Enterprise OpenTelemetry Working Group Without Title Barriers",
+      "short_title": "Cross-Lane Pairing With a 1-Page Code of Conduct",
+      "duration_target": "6m / 55s",
+      "intent_signal": "Scratch :4318 Demos -> Cross-Lane Forum -> Funded Ownership",
+      "runnable_cmd": "open https://panoramicviewlabs.github.io/cookbook/",
+      "companion_url": "https://panoramicviewlabs.github.io/experiments/#experiment-5",
+      "cut_16x9": "assets/video/cuts/ep-08-otel-wg-education-blueprint.16x9.mp4",
+      "cut_9x16": "assets/video/cuts/ep-08-otel-wg-education-blueprint.9x16.mp4"
+    }
+  ]
+}
