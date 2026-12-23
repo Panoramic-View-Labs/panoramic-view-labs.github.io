@@ -1,0 +1,31 @@
+# Panoramic View Labs
+
+> Open-standard system visibility that pairs human workflow intent with verifiable telemetry and mathematical state proofs before deploy.
+
+Panoramic View Labs builds concepts first and thin OpenTelemetry-native bindings second, helping teams find silent 4% workflow drops that green HTTP dashboards hide.
+
+## Core Narrative & Proof
+
+- [Overview & Split-Lens Model](https://panoramicviewlabs.github.io/): Executive summary, split-lens daylight vs. spectrogram diagnostic framing, and verified 1:1 causal flow proof demo.
+- [With vs. Without Comparison](https://panoramicviewlabs.github.io/with-vs-without/): Visual walkthrough comparing stock HTTP monitoring against paired ingress-egress seam tracking.
+- [Live Evidence Viewer](https://panoramicviewlabs.github.io/viewer/): Interactive 4D trace and pair calibration explorer with operational and control cohorts.
+- [Communicating Intent Through Blinkenlights Video Series](https://panoramicviewlabs.github.io/series/): Eight runnable walkthrough labs plus live narrated proof demo.
+
+## Technical Architecture & Documentation
+
+- [For Developers Hub](https://panoramicviewlabs.github.io/developers/): Entry point to schemas, open-source adapters, and two-command local verification.
+- [Zero-SDK Cookbook](https://panoramicviewlabs.github.io/cookbook/): OTel Collector OTTL transforms and tail-based sampling without rewriting application code.
+- [Agent Sensemaking (Pavel)](https://panoramicviewlabs.github.io/sensemaking/): Grounding AI coding agents in static code graphs and live paired telemetry.
+- [System-as-Machine & Three Accounts](https://panoramicviewlabs.github.io/system-as-machine/): Reconciling expected business behavior, encoded code paths, and observed production traces.
+- [Gates & Waits](https://panoramicviewlabs.github.io/gates-and-waits/): Classifying intentional waits, admission checks, silent drops, and timeout thresholds.
+- [Semantic Conventions](https://panoramicviewlabs.github.io/semconv/): Draft 2020-12 JSON Schemas and OpenTelemetry semantic conventions (`panoramic.*`).
+- [Experiments & Proof Lab](https://panoramicviewlabs.github.io/experiments/): Calibrated Proof Lab results and PostgreSQL SQL projection contracts.
+
+## Repositories
+
+- Specification & Schemas: https://github.com/panoramicviewlabs/spec
+- Go SDK & CLI: https://github.com/panoramicviewlabs/panoramic-go
+- PostgreSQL Contracts: https://github.com/panoramicviewlabs/panoramic-pg
+- TypeScript Adapter & UI: https://github.com/panoramicviewlabs/panoramic-ts
+- Ruby / Rails Adapter: https://github.com/panoramicviewlabs/panoramic-rb
+- Python Adapter: https://github.com/panoramicviewlabs/panoramic-py

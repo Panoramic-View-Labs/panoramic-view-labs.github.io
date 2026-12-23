@@ -1,96 +1,164 @@
 ---
 layout: default
-title: Overview
-description: Turn silent drops, split traces, and conflicting system accounts into a navigable map using standard OpenTelemetry attributes and fail-closed contracts.
+title: Split-Lens System Visibility & Flow Proofs
+description: Catch the silent 4% failures green dashboards hide. Panoramic View Labs pairs human workflow intent with open-standard OpenTelemetry signals and Z3 math proofs.
 ---
 
-<section class="hero">
-  <p class="eyebrow">From Blind Firefighting to a Navigable Map</p>
-  <h1>See What Your System Actually Does</h1>
-  <p class="lede">
-    Dashboards report <code>HTTP 200</code> while real requests quietly drop. Distributed traces snap at queue and gateway seams. Synthetic probes poison production latency averages. Stakeholders, source code, and production telemetry tell three conflicting stories.
-  </p>
-  <p>
-    <strong>Panoramic View Labs</strong> turns those blind spots into a concrete, repeatable map: pair every ingress with an explicit outcome, propagate one durable workflow identity across languages and queues, quarantine synthetic traffic in its own cohort, and verify transitions before deployment. Take the concepts with vanilla OpenTelemetry; no custom SDK lock-in required.
-  </p>
-  <div class="cta-row">
-    <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">See the Delta: With vs. Without</a>
-    <a class="btn" href="{{ '/cookbook/' | relative_url }}">Adopt Zero-SDK (Cookbook)</a>
-    <a class="btn" href="{{ '/sensemaking/' | relative_url }}">Agent Sensemaking (Pavel)</a>
-    <a class="btn" href="{{ '/viewer/' | relative_url }}">Open Live Evidence Viewer</a>
-    <a class="btn" href="{{ '/series/' | relative_url }}">Video Series: Blinkenlights</a>
+<section class="hero-split-wrap" aria-label="Introduction">
+  <div class="hero-split">
+    <div>
+      <p class="eyebrow">Split-Lens System Visibility</p>
+      <h1>Your dashboard says 100%. <span class="headline-ember">Customers still hit dead ends.</span></h1>
+      <p class="lede">Traditional monitoring shows HTTP 200 while critical requests quietly vanish inside queues, cookie drops, and background jobs. Panoramic View Labs pairs every workflow start with its verified finish so missing work lights up in seconds.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">See the Proof (3 Min)</a>
+        <a class="btn" href="{{ '/viewer/?preset=comparison' | relative_url }}">Open Live Evidence</a>
+        <a class="btn" href="{{ '/developers/' | relative_url }}">For Developers</a>
+      </div>
+      <div class="trust-strip">
+        <span>OpenTelemetry Native</span>
+        <span>Zero Vendor Lock-In</span>
+        <span>Z3 Pre-Deploy Proofs</span>
+        <span>6 Open Repositories</span>
+      </div>
+    </div>
+
+    <aside class="split-lens-stage" aria-label="Split-lens comparison preview">
+      <div class="split-lens-emblem-row">
+        <div class="emblem-badge">
+          <div class="emblem-ring-sm">
+            <img src="{{ '/assets/images/panoramicviewlabs-avatar.png' | relative_url }}" width="62" height="62" alt="Panoramic View Labs Split-Lens emblem contrasting daylight craft against a magma telemetry spectrogram" />
+          </div>
+          <div class="emblem-caption">
+            <strong>The Split-Lens Standard</strong>
+            <span>Human intent aligned 1:1 with live signal truth</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-panes">
+        <div class="lens-pane lens-daylight">
+          <div class="lens-label">Daylight Dashboard</div>
+          <div class="lens-metric">HTTP 200 · Green</div>
+          <p class="lens-detail">Requests look healthy at the gateway. Stock alerts stay quiet while 4% of sessions disappear upstream.</p>
+        </div>
+        <div class="lens-pane lens-spectral">
+          <div class="lens-label">Spectral Proof</div>
+          <div class="lens-metric">open = 1 · Unclosed</div>
+          <p class="lens-detail">A 1:1 ingress-egress pair stays amber until the handoff proves completion or surfaces the exact interrupt.</p>
+        </div>
+      </div>
+
+      <div class="split-foot">
+        <span>pair_id: 1:1 causal parity</span>
+        <a href="{{ '/viewer/?preset=comparison' | relative_url }}">Inspect live trace →</a>
+      </div>
+    </aside>
   </div>
 </section>
 
-<h2>Your Problem, Turned Into a Map</h2>
-
-<div class="cards">
-  <div class="card">
-    <h3>1. Catch Silent Middle Drops</h3>
-    <p>When middleware drops a request before error handlers fire, averages stay green. Pair outer seams (<code>ingress</code> ↔ <code>egress</code> / <code>gate</code> / <code>error</code>) with a shared <code>pair_id</code> so unclosed work lights up immediately.</p>
+<section aria-labelledby="video-proof-heading">
+  <h2 id="video-proof-heading">Watch a Quiet 4% Drop Expose Itself</h2>
+  <p class="section-lead">Recorded directly against the live stack: see a silent 4 KB cookie-overflow drop get caught, isolated from test noise, verified with Z3 math, and mapped in PostgreSQL without rewriting application SDKs.</p>
+  <div class="video-stage">
+    <figure class="demo-video">
+      <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}">
+        <source src="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}" type="video/mp4">
+        Your browser does not support HTML5 video. <a href="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}">Download the demo video (MP4)</a>.
+      </video>
+      <figcaption class="meta">Recorded against live stack telemetry. Covers Split-Lens comparison, Z3 proofs, OpenTelemetry collector projection, and <a href="{{ '/series/' | relative_url }}">Season 1 runnable episodes</a>.</figcaption>
+    </figure>
   </div>
-  <div class="card">
-    <h3>2. Keep Causal Context Across Queues</h3>
-    <p>Attach one durable <code>panoramic.journey.id</code> and <code>panoramic.run.id</code> alongside W3C <code>traceparent</code> so background workers, CLI steps, retries, and SQL ledgers join on one timeline.</p>
+</section>
+
+<section aria-labelledby="outcomes-heading">
+  <h2 id="outcomes-heading">Why Teams &amp; Backers Adopt This Pattern</h2>
+  <p class="section-lead">Built for real production stakes rather than vendor lock-in: concepts first, standard OpenTelemetry plumbing underneath.</p>
+  <div class="cards">
+    <article class="card">
+      <p class="card-tag">Reliability</p>
+      <h3>Catch Silent Failures Early</h3>
+      <p>Every workflow start opens a trackable seam that closes only on verified egress or explicit failure. Hanging jobs glow before customer tickets pile up.</p>
+    </article>
+    <article class="card">
+      <p class="card-tag">AI Economics</p>
+      <h3>Cut Frontier AI Triage Spend</h3>
+      <p>Local telemetry triage compresses noisy operational traces into compact evidence briefs using SQL views and local models before reasoning APIs ever run.</p>
+    </article>
+    <article class="card">
+      <p class="card-tag">Zero Lock-In</p>
+      <h3>Keep Your Existing Stack</h3>
+      <p>Adopt zero-code collector rules today across Go, TypeScript, Ruby, Python, and PostgreSQL, backed by pre-deploy Z3 state proofs.</p>
+    </article>
   </div>
-  <div class="card">
-    <h3>3. Never Let Drills Poison Baselines</h3>
-    <p>Tag load tests, synthetics, and fault injections with <code>cohort=control</code>. Production SLOs stay honest, and empty windows surface cleanly as <code>NO DATA</code> instead of fake green.</p>
+</section>
+
+<section aria-labelledby="choose-lens-heading">
+  <h2 id="choose-lens-heading">Choose Your Starting Lens</h2>
+  <div class="cards">
+    <article class="card">
+      <p class="card-tag">For Visitors &amp; Operators</p>
+      <h3><a href="{{ '/with-vs-without/' | relative_url }}">See the Side-by-Side Proof</a></h3>
+      <p>Walk through how standard metrics miss silent drops, and open the interactive telemetry viewer showing real vs. synthetic traffic separated cleanly.</p>
+    </article>
+    <article class="card">
+      <p class="card-tag">For Leaders &amp; Investors</p>
+      <h3><a href="{{ '/series/' | relative_url }}">Inspect the Living Moat</a></h3>
+      <p>Open-standard semantic conventions combined with local-AI triage and Z3 verification lower production MTTR and AI token burn together.</p>
+    </article>
+    <article class="card">
+      <p class="card-tag">For Engineers &amp; Architects</p>
+      <h3><a href="{{ '/developers/' | relative_url }}">Run the Stack in 2 Commands</a></h3>
+      <p>Clone the open spec, inspect Draft 2020-12 schemas and polyglot bindings, or wire zero-SDK OpenTelemetry recipes in minutes.</p>
+    </article>
   </div>
-  <div class="card">
-    <h3>4. Prove Before You Ship</h3>
-    <p>Check state-machine transitions and boundary closure with Z3 SMT invariants (<code>panoramic verify z3</code>) and track active work vs. review wait time (<code>panoramic.gate.v1</code>).</p>
+</section>
+
+<section aria-labelledby="three-truths-heading">
+  <h2 id="three-truths-heading">The Three Truths Every System Must Reconcile</h2>
+  <p class="section-lead">Failures live in the gaps between what teams promise, what developers code, and what real traffic executes.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Account</th>
+          <th>Plain-English Question</th>
+          <th>Proof Artifact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Expected</strong></td>
+          <td>What did we promise users and partners would happen?</td>
+          <td>State machines, Z3 safety rules, and <a href="{{ '/system-as-machine/' | relative_url }}">System-as-Machine</a> specs</td>
+        </tr>
+        <tr>
+          <td><strong>2. Encoded</strong></td>
+          <td>Which paths can the running codebase actually take?</td>
+          <td>Static graph inspection via <a href="{{ '/sensemaking/' | relative_url }}">Agent Sensemaking</a></td>
+        </tr>
+        <tr>
+          <td><strong>3. Observed</strong></td>
+          <td>Did every customer request finish cleanly in production?</td>
+          <td>OpenTelemetry spans and PostgreSQL <a href="{{ '/experiments/' | relative_url }}">pair views</a></td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-</div>
+</section>
 
-<h2>Three Accounts of One System</h2>
-
-<p>Confusion persists when teams mistake one lens for the whole machine. A useful system map keeps all three side by side so contradictions stay visible:</p>
-
-<div class="cards">
-  <div class="card">
-    <h3>1. What People Expect</h3>
-    <p>The customer journey, policy SLA, and ownership boundaries stakeholders believe the system fulfills from left (ingress intent) to right (verified outcome).</p>
+<section aria-labelledby="roadmap-heading">
+  <h2 id="roadmap-heading">Execution Roadmap (DAG)</h2>
+  <p class="section-lead">Every milestone builds sequentially from shared schemas and language bindings toward live OTel proofs and ecosystem automation.</p>
+  <div class="diagram">
+    <img src="{{ '/assets/diagrams/roadmap-dag.svg' | relative_url }}" alt="Panoramic View Labs Waves 1 through 8 dependency DAG diagram" />
   </div>
-  <div class="card">
-    <h3>2. What Code Enforces</h3>
-    <p>Exact codepoints, state machines, database constraints, and dependency touch sets down through UI, middleware, binaries, storage, and compute.</p>
-  </div>
-  <div class="card">
-    <h3>3. What Runtime Proves</h3>
-    <p>Append-only traces, closed boundary pairs, cohort percentiles, and explicit unknowns reconciled continuously against intent.</p>
-  </div>
-</div>
-
-<h2>How Teams Adopt It (Zero Lock-In Path)</h2>
-
-<ul>
-  <li><strong>Start with vanilla OpenTelemetry (<a href="{{ '/cookbook/' | relative_url }}">Cookbook</a>):</strong> Add standard <code>panoramic.*</code> attributes to existing OTLP spans or enrich traffic at the Collector edge via OTTL <code>transform</code> rules without adding a single package dependency.</li>
-  <li><strong>Inspect and prove locally:</strong> Project collector traces via <code>panoramic otel-project</code> into append-only PostgreSQL views (<code>v_boundary_pairs</code>, <code>v_cohort_calibration</code>, <code>v_run_waterfall</code>) or inspect JSONL streams directly in the <a href="{{ '/viewer/' | relative_url }}">browser viewer</a>.</li>
-  <li><strong>Optional thin adapters:</strong> When teams want typed helpers, adopt the idiomatic stdlib-first packages below (Go, TypeScript, Ruby/Rails, Python, or PostgreSQL) or run the 15-minute <a href="https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab">4-Stage Proof &amp; Teaching Lab</a> (<code>make proof-lab</code>).</li>
-</ul>
-
-<h2>Repositories &amp; Contracts</h2>
-
-<table>
-  <thead>
-    <tr><th>Repository</th><th>Role</th><th>Native Conventions</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><a href="https://github.com/panoramicviewlabs/spec"><code>spec</code></a></td><td>Single source of truth</td><td><code>semconv/panoramic.yaml</code>, Draft 2020-12 JSON Schemas, Zero-SDK &amp; 4-Stage Proof Labs</td></tr>
-    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-go"><code>panoramic-go</code></a></td><td>Go SDK, CLI &amp; shell shim</td><td><code>context.Context</code> carrier, <code>panoramic emit</code> / <code>otel-project</code> / <code>ingest-pg</code> / <code>verify</code></td></tr>
-    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-ts"><code>panoramic-ts</code></a></td><td>TypeScript core &amp; UI</td><td>Zero-dep ESM helpers, OTel bridge, JSONL sink, portable browser projections</td></tr>
-    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-rb"><code>panoramic-rb</code></a></td><td>Ruby gem &amp; Rails adapter</td><td>Pure Ruby calibration/SLO evaluator + opt-in <code>ActiveRecordAppendOnly</code></td></tr>
-    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-py"><code>panoramic-py</code></a></td><td>Python package</td><td>Python 3.11+ <code>contextvars</code>, subprocess env handoff, JSONL &amp; OTel helpers</td></tr>
-    <tr><td><a href="https://github.com/panoramicviewlabs/panoramic-pg"><code>panoramic-pg</code></a></td><td>PostgreSQL schema contract</td><td>Append-only DDL, immutability triggers, run/pair/cohort/gate SQL analytical views</td></tr>
-  </tbody>
-</table>
-
-<figure class="diagram">
-  <img src="{{ '/assets/diagrams/roadmap-dag.svg' | relative_url }}" alt="Panoramic View Labs specification, language adapter, and proof-lab dependency DAG" />
-  <figcaption>Open implementation dependency map tracked in <a href="https://github.com/panoramicviewlabs/spec/blob/main/docs/diagrams/roadmap-dag.d2"><code>spec/docs/diagrams/roadmap-dag.d2</code></a>.</figcaption>
-</figure>
-
-<p style="color:var(--muted); font-size:0.95rem;">
-  Looking for the field studies behind these invariants? Browse the <a href="{{ '/experiments/' | relative_url }}">Field Experiments &amp; Case Studies</a> archive.
-</p>
+  <details>
+    <summary>Explore open repositories and technical specifications directly</summary>
+    <ul>
+      <li><a href="{{ '/developers/' | relative_url }}">For Developers Hub</a> (6 repositories, specs, local <code>make proof-lab</code> quickstart)</li>
+      <li><a href="{{ '/cookbook/' | relative_url }}">Zero-SDK Cookbook</a> (OTel Collector OTTL + tail sampling)</li>
+      <li><a href="{{ '/gates-and-waits/' | relative_url }}">Gates &amp; Waits</a> and <a href="{{ '/semconv/' | relative_url }}">Semantic Conventions</a></li>
+    </ul>
+  </details>
+</section>

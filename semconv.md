@@ -58,13 +58,16 @@ Measurement seams and execution outcomes inside a run.
 
 ## `panoramic.boundary`
 
-Paired ingress, egress, handoff, gate, checkpoint, and error boundary markers.
+Paired ingress, egress, handoff, gate, checkpoint, interrupt, and error boundary markers.
 
 | Attribute | Type | Requirement | Metric Label Safe | Description |
 |---|---|---|---|---|
 | `panoramic.boundary.pair_id` | `string` | `recommended` | `no` | Identifier linking matching boundary markers across a seam. |
 | `panoramic.boundary.role` | `string` | `recommended` | `yes` | Structural role of the marker at the boundary. |
 | `panoramic.boundary.uri` | `string` | `opt_in` | `no` | Canonical surface URI (http://..., solid_queue://..., pg://..., maildir://...). |
+| `panoramic.interrupt.kind` | `string` | `opt_in` | `yes` | Controlled interruption reason when a boundary yields or stops without fault. |
+| `panoramic.exception.type` | `string` | `opt_in` | `yes` | Unexpected runtime exception or panic class (distinct from anticipated domain errors). |
+| `panoramic.exception.signature` | `string` | `opt_in` | `no` | Normalized exception signature stripped of ephemeral PIDs, paths, and addresses. |
 
 ## `panoramic.gate`
 

@@ -1,50 +1,198 @@
+{% assign canonical_path = page.url | replace: 'index.html', '' %}
+{% assign canonical_url = canonical_path | absolute_url %}
+{% assign page_title_full = site.title %}
+{% if page.title %}
+  {% assign page_title_full = page.title | append: ' · ' | append: site.title %}
+{% endif %}
+{% assign page_desc = page.description | default: site.description %}
+{% assign page_img = page.image | default: '/assets/images/pvl-og-card.png' | absolute_url %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-    <meta name="description" content="{{ page.description | default: site.description }}" />
+    <title>{{ page_title_full }}</title>
+    <meta name="description" content="{{ page_desc | escape }}" />
+    <link rel="canonical" href="{{ canonical_url }}" />
+
+    <meta property="og:type" content="{{ page.og_type | default: 'website' }}" />
+    <meta property="og:site_name" content="{{ site.title }}" />
+    <meta property="og:title" content="{{ page_title_full | escape }}" />
+    <meta property="og:description" content="{{ page_desc | escape }}" />
+    <meta property="og:url" content="{{ canonical_url }}" />
+    <meta property="og:image" content="{{ page_img }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Panoramic View Labs Split-Lens system visibility emblem and diagnostic preview" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ page_title_full | escape }}" />
+    <meta name="twitter:description" content="{{ page_desc | escape }}" />
+    <meta name="twitter:image" content="{{ page_img }}" />
+
     <link rel="icon" type="image/png" href="{{ '/assets/images/panoramicviewlabs-avatar.png' | relative_url }}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}" />
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://panoramicviewlabs.github.io/#organization",
+            "name": "Panoramic View Labs",
+            "alternateName": "PVL",
+            "url": "https://panoramicviewlabs.github.io/",
+            "logo": "https://panoramicviewlabs.github.io/assets/images/panoramicviewlabs-avatar.png",
+            "sameAs": [
+              "https://github.com/panoramicviewlabs",
+              "https://www.youtube.com/@just3ws-mike",
+              "https://www.just3ws.com/panoramic-view/"
+            ],
+            "founder": {
+              "@type": "Person",
+              "name": "Mike Hall",
+              "url": "https://www.just3ws.com/"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://panoramicviewlabs.github.io/#website",
+            "url": "https://panoramicviewlabs.github.io/",
+            "name": "Panoramic View Labs",
+            "description": {{ site.description | jsonify }},
+            "publisher": { "@id": "https://panoramicviewlabs.github.io/#organization" }
+          }
+          {% if page.url == '/' or page.url == '/series/' %},
+          {
+            "@type": "VideoObject",
+            "@id": "https://panoramicviewlabs.github.io/#concepts-demo-video",
+            "name": "Panoramic View Labs Concepts Demo: Catching Silent 4% Failures",
+            "description": "Recorded walkthrough from the live observability stack showing operational vs. control cohort comparison, Z3 flow proofs, OpenTelemetry collector projection into PostgreSQL, and AI sensemaking.",
+            "thumbnailUrl": "https://panoramicviewlabs.github.io/assets/video/pvl-concepts-demo-poster.png",
+            "contentUrl": "https://panoramicviewlabs.github.io/assets/video/pvl-concepts-demo.mp4",
+            "embedUrl": "https://panoramicviewlabs.github.io/series/",
+            "uploadDate": "2026-12-22"
+          }
+          {% endif %}
+          {% if page.url == '/' or page.url == '/developers/' %},
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://panoramicviewlabs.github.io/#software",
+            "name": "Panoramic View Labs Open Toolchain",
+            "description": "OpenTelemetry semantic conventions, Draft 2020-12 JSON Schemas, PostgreSQL SQL calibration views, Z3 invariant checks, and polyglot bindings.",
+            "codeRepository": "https://github.com/panoramicviewlabs/spec",
+            "programmingLanguage": ["Go", "TypeScript", "Ruby", "Python", "SQL", "Shell"],
+            "license": "https://opensource.org/license/apache-2-0",
+            "author": {
+              "@type": "Person",
+              "name": "Mike Hall",
+              "url": "https://www.just3ws.com/"
+            }
+          }
+          {% endif %}
+        ]
+      }
+    </script>
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header top-bar">
       <div class="wrap nav-row">
         <a class="brand" href="{{ '/' | relative_url }}">
-          <img src="{{ '/assets/images/panoramicviewlabs-avatar.png' | relative_url }}" width="28" height="28" alt="" style="border-radius:999px; display:block;" />
+          <img class="brand-emblem" src="{{ '/assets/images/panoramicviewlabs-avatar.png' | relative_url }}" width="32" height="32" alt="Panoramic View Labs Split-Lens emblem" />
           <span>Panoramic View Labs</span>
         </a>
-        <nav aria-label="Primary">
-          <a href="{{ '/' | relative_url }}">Overview</a>
-          <a href="{{ '/with-vs-without/' | relative_url }}">With vs. Without</a>
-          <a href="{{ '/cookbook/' | relative_url }}">Cookbook</a>
-          <a href="{{ '/sensemaking/' | relative_url }}">Agent Sensemaking</a>
-          <a href="{{ '/series/' | relative_url }}">Series</a>
-          <a href="{{ '/experiments/' | relative_url }}">Experiments</a>
-          <a href="{{ '/system-as-machine/' | relative_url }}">System-as-Machine</a>
-          <a href="{{ '/gates-and-waits/' | relative_url }}">Gates &amp; Waits</a>
-          <a href="{{ '/semconv/' | relative_url }}">Semconv</a>
-          <a href="{{ '/viewer/' | relative_url }}">Live Viewer</a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overview</a>
+          <a href="{{ '/with-vs-without/' | relative_url }}"{% if page.url == '/with-vs-without/' %} aria-current="page"{% endif %}>See the Proof</a>
+          <a href="{{ '/developers/' | relative_url }}"{% if page.url == '/developers/' %} aria-current="page"{% endif %}>For Developers</a>
+          <a href="{{ '/series/' | relative_url }}"{% if page.url == '/series/' %} aria-current="page"{% endif %}>Series</a>
+          <a href="https://github.com/panoramicviewlabs" target="_blank" rel="noopener">GitHub</a>
+          <button type="button" class="nav-more-btn" popovertarget="specs-popover">All Docs</button>
         </nav>
       </div>
     </header>
+
+    <nav id="specs-popover" popover="auto" class="specs-popover" aria-label="Technical specifications and interactive tools">
+      <div class="specs-popover-head">
+        <strong>Architecture &amp; Tools</strong>
+        <button type="button" class="popover-close" popovertarget="specs-popover" popovertargetaction="hide" aria-label="Close navigation menu">Close</button>
+      </div>
+      <div class="specs-popover-grid">
+        <a href="{{ '/viewer/?preset=comparison' | relative_url }}"><strong>Live Evidence Viewer</strong><span>Interactive operational vs. control telemetry</span></a>
+        <a href="{{ '/cookbook/' | relative_url }}"><strong>Zero-SDK Cookbook</strong><span>OTel Collector OTTL &amp; tail sampling recipes</span></a>
+        <a href="{{ '/sensemaking/' | relative_url }}"><strong>Agent Sensemaking</strong><span>Pavel skills with Groma &amp; Graphify</span></a>
+        <a href="{{ '/system-as-machine/' | relative_url }}"><strong>System-as-Machine</strong><span>Expected, Encoded, Observed &amp; Z3</span></a>
+        <a href="{{ '/gates-and-waits/' | relative_url }}"><strong>Gates &amp; Waits</strong><span>Silent drops, waits &amp; timeout taxonomy</span></a>
+        <a href="{{ '/semconv/' | relative_url }}"><strong>Semantic Conventions</strong><span>Draft 2020-12 schemas &amp; OTel namespacing</span></a>
+        <a href="{{ '/experiments/' | relative_url }}"><strong>Proof Lab &amp; Data</strong><span>Calibrated results &amp; SQL views</span></a>
+      </div>
+    </nav>
 
     <main class="wrap content">
       {{ content }}
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-row">
-        <span>Panoramic View Labs · Concepts first, native OpenTelemetry &amp; stdlib bindings second · Authored by Mike Hall</span>
-        <span class="footer-links">
-          <a href="https://github.com/panoramicviewlabs">GitHub</a> ·
-          <a href="https://github.com/panoramicviewlabs/spec">spec</a> ·
-          <a href="https://www.just3ws.com/panoramic-view/">just3ws.com</a> ·
-          <a href="https://phalanxduel.com/panoramic-orbit/">phalanxduel.com</a>
-        </span>
+      <div class="wrap footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <img src="{{ '/assets/images/panoramicviewlabs-avatar.png' | relative_url }}" width="26" height="26" alt="" />
+            <strong>Panoramic View Labs</strong>
+          </div>
+          <p class="footer-tagline">Concepts first. Native OpenTelemetry and standard-library bindings second. Authored by Mike Hall.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="{{ '/' | relative_url }}">Overview</a></li>
+            <li><a href="{{ '/with-vs-without/' | relative_url }}">See the Proof (With vs. Without)</a></li>
+            <li><a href="{{ '/viewer/?preset=comparison' | relative_url }}">Live Evidence Viewer</a></li>
+            <li><a href="{{ '/series/' | relative_url }}">Blinkenlights Video Series</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>For Developers</h3>
+          <ul>
+            <li><a href="{{ '/developers/' | relative_url }}">Developer Hub</a></li>
+            <li><a href="{{ '/cookbook/' | relative_url }}">Zero-SDK Cookbook</a></li>
+            <li><a href="{{ '/sensemaking/' | relative_url }}">Agent Sensemaking (Pavel)</a></li>
+            <li><a href="{{ '/system-as-machine/' | relative_url }}">System-as-Machine</a></li>
+            <li><a href="{{ '/gates-and-waits/' | relative_url }}">Gates &amp; Waits</a></li>
+            <li><a href="{{ '/semconv/' | relative_url }}">Semantic Conventions</a></li>
+            <li><a href="{{ '/experiments/' | relative_url }}">Experiments &amp; Proof Lab</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Ecosystem</h3>
+          <ul>
+            <li><a href="https://github.com/panoramicviewlabs" target="_blank" rel="noopener">GitHub Organization</a></li>
+            <li><a href="https://github.com/panoramicviewlabs/spec" target="_blank" rel="noopener">panoramicviewlabs/spec</a></li>
+            <li><a href="https://www.just3ws.com/panoramic-view/" target="_blank" rel="noopener">just3ws.com</a></li>
+            <li><a href="https://phalanxduel.com/panoramic-orbit/" target="_blank" rel="noopener">phalanxduel.com</a></li>
+          </ul>
+        </div>
       </div>
     </footer>
+
+    <script>
+      if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+        const s = document.createElement("script");
+        s.src = "https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js";
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      if (!CSS.supports("container-type", "scroll-state")) {
+        const bar = document.querySelector(".top-bar");
+        let lastY = window.scrollY;
+        window.addEventListener("scroll", () => {
+          const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+          if (y === lastY) return;
+          if (bar) bar.classList.toggle("is-hidden", y > lastY && y > bar.offsetHeight + 16);
+          lastY = y;
+        }, { passive: true });
+      }
+    </script>
   </body>
 </html>

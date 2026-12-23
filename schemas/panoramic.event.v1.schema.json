@@ -120,7 +120,7 @@
         "pair_id": { "type": ["string", "null"] },
         "role": {
           "type": "string",
-          "enum": ["ingress", "egress", "handoff", "gate", "checkpoint", "error"]
+          "enum": ["ingress", "egress", "handoff", "gate", "checkpoint", "interrupt", "error"]
         },
         "uri": { "type": ["string", "null"] }
       }
@@ -193,6 +193,32 @@
         "from_state": { "type": ["string", "null"], "minLength": 1 },
         "to_state": { "type": "string", "minLength": 1 },
         "seam": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "interrupt": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["signal", "timeout", "backpressure", "human_cancel", "gate_hold"]
+        },
+        "signal": { "type": ["string", "null"] },
+        "reason": { "type": ["string", "null"] }
+      }
+    },
+    "exception": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "signature": { "type": ["string", "null"] },
+        "category": {
+          "type": ["string", "null"],
+          "enum": ["unexpected_exception", "domain_error", "interrupt", null]
+        }
       }
     },
     "code_location": {
