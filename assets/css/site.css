@@ -1098,3 +1098,210 @@ summary:hover { color: var(--gold); }
   line-height: 1.48;
   color: #e8e2d5;
 }
+
+/* Phalanx Duel Live Pipeline, Layer Telemetry & Derived 2x4 Board */
+.pvl-phx-shell {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 1.1rem;
+  margin-block-end: 1.5rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.pvl-phx-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 0.85rem;
+}
+.pvl-phx-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.pvl-phx-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-block-end: 1rem;
+  padding: 0.65rem;
+  background: #0b0911;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.pvl-phx-stage {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.78rem;
+  color: var(--soft);
+  flex: 1 1 125px;
+  min-inline-size: 0;
+}
+.pvl-phx-stage strong { color: var(--muted); font-size: 0.77rem; }
+.pvl-phx-stage.is-done { border-color: rgba(152, 187, 108, 0.42); }
+.pvl-phx-stage.is-done strong { color: var(--ok); }
+.pvl-phx-stage.is-active {
+  border-color: var(--gold);
+  background: rgba(244, 200, 104, 0.14);
+  color: var(--text);
+}
+.pvl-phx-stage.is-active strong { color: var(--gold); }
+.pvl-phx-stage.is-err {
+  border-color: var(--err);
+  background: rgba(228, 104, 118, 0.14);
+  color: var(--text);
+}
+.pvl-phx-stage.is-err strong { color: var(--err); }
+.pvl-phx-arrow { color: var(--soft); font: 700 0.8rem var(--mono); }
+.pvl-phx-main-grid,
+.pvl-phx-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 0.9rem;
+  margin-block-end: 0.9rem;
+}
+.pvl-phx-bottom-grid { margin-block-end: 0; }
+.pvl-phx-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.pvl-phx-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block-end: 0.65rem;
+}
+.pvl-phx-panel-head h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--brass);
+  border-block-end: none;
+  padding-block-end: 0;
+}
+#pvlPhxLayerCanvas { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); display: block; }
+.pvl-phx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.95rem;
+  margin-top: 0.55rem;
+  font-size: 0.78rem;
+  color: var(--soft);
+}
+.pvl-phx-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; }
+.pvl-phx-boards { display: grid; gap: 0.7rem; }
+.pvl-phx-player {
+  background: #0b0911;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem;
+  min-inline-size: 0;
+}
+.pvl-phx-player.is-turn { border-color: var(--gold); }
+.pvl-phx-player-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block-end: 0.5rem;
+  font-size: 0.84rem;
+}
+.pvl-phx-tag {
+  font: 600 0.72rem var(--mono);
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(139, 186, 209, 0.14);
+  color: var(--cyan);
+  margin-left: 0.35rem;
+}
+.pvl-phx-lp { font-family: var(--mono); color: var(--ok); }
+.pvl-phx-grid {
+  display: grid;
+  grid-template-columns: 44px repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  align-items: stretch;
+}
+.pvl-phx-row-lbl {
+  display: flex;
+  align-items: center;
+  font: 700 0.72rem var(--mono);
+  color: var(--soft);
+}
+.pvl-phx-slot {
+  position: relative;
+  min-block-size: 56px;
+  border-radius: 7px;
+  border: 1px dashed rgba(223, 193, 120, 0.22);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.32rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 0.74rem;
+  min-inline-size: 0;
+}
+.pvl-phx-slot.is-filled {
+  border-style: solid;
+  border-color: var(--border-strong);
+  background: #171323;
+}
+.pvl-phx-slot.is-hit { border-color: var(--ember); background: rgba(241, 122, 54, 0.16); }
+.pvl-phx-slot.is-destroyed { border-color: var(--err); background: rgba(228, 104, 118, 0.18); }
+.pvl-phx-slot.is-aim { box-shadow: 0 0 0 2px var(--cyan); }
+.pvl-phx-slot-id { font: 700 0.78rem var(--mono); color: var(--gold); }
+.pvl-phx-slot-stats { color: var(--muted); font-size: 0.7rem; }
+.pvl-phx-slot-empty { color: var(--soft); font-family: var(--mono); font-size: 0.72rem; text-align: center; }
+.pvl-phx-aim-pill {
+  margin-top: 0.2rem;
+  font: 700 0.65rem var(--mono);
+  color: #0d0b14;
+  background: var(--cyan);
+  border-radius: 4px;
+  padding: 0.08rem 0.25rem;
+  text-align: center;
+}
+.pvl-phx-deriv {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.pvl-phx-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.pvl-phx-node {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  width: 100%;
+  text-align: left;
+  background: #0b0911;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.pvl-phx-node.is-current { border-color: var(--gold); color: var(--text); background: rgba(244, 200, 104, 0.12); }
+.pvl-phx-node-seq { font: 700 0.72rem var(--mono); color: var(--soft); }
+.pvl-phx-node-kind { font: 700 0.74rem var(--mono); }
+.pvl-phx-node-lbl { flex: 1 1 180px; }
+.pvl-phx-bot-box { margin-top: 0.75rem; font-size: 0.82rem; color: var(--text); }
