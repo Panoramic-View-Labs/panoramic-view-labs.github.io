@@ -4,6 +4,8 @@ title: Live Portable Evidence Viewer
 description: Interactive browser projection powered by @panoramicviewlabs/core/ui rendering multi-terrain operational runs, control tracer baselines, and Gates & Waits waterfalls.
 ---
 
+{% include view_nav.html %}
+
 <section class="hero">
   <p class="eyebrow">Powered by <code>@panoramicviewlabs/core/ui</code> (Zero Build, Static Browser ESM)</p>
   <h1>Live Portable Evidence Viewer</h1>

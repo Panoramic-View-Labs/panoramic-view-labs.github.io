@@ -5,16 +5,29 @@ description: "Why 2D dashboards and 3D architecture maps miss silent failures: r
 image: /assets/images/pvl-og-card.png
 ---
 
+{% include view_nav.html %}
+
 <section class="hero">
   <p class="eyebrow">Mental Model · Episode 1 Deep Dive</p>
   <h1>Think in <span class="headline-ember">4D+</span>, not flat metrics.</h1>
   <p class="lede">Distributed systems fail in the seams between dimensions. Two-dimensional charts show health rates over clock time; three-dimensional diagrams show static boxes. The 4D+ perspective aligns topology, causal time, cohort isolation, and formal truth planes onto one navigable circuit board.</p>
   <div class="cta-row">
-    <a class="btn primary" href="{{ '/series/#ep-01-causal-chain-logs-to-pvl' | relative_url }}">Watch Episode 1 Recording</a>
+    <a class="btn primary" href="#live-4d-dashboard">Explore Live 4D+ Dashboard</a>
     <a class="btn" href="{{ '/viewer/?preset=split-lens&filter=open' | relative_url }}">Inspect Open Pairs Live</a>
-    <a class="btn" href="{{ '/system-as-machine/' | relative_url }}">System-as-Machine Model</a>
+    <a class="btn" href="{{ '/series/#ep-01-causal-chain-logs-to-pvl' | relative_url }}">Watch Episode 1 Recording</a>
   </div>
 </section>
+
+<section id="live-4d-dashboard" aria-labelledby="live-4d-heading">
+  <h2 id="live-4d-heading">4D+ Perspective Live Dashboard</h2>
+  <p class="section-lead">Rotate live telemetry between a flat <code>1D / 2D HTTP</code> view (where gateway metrics mask dropped work) and the full <code>4D+</code> causal seam topology. Drag to orbit, scrub time steps, or point directly at a running local <code>/panoramic/graph.json</code> endpoint.</p>
+  <div id="pvl4dDashboard"></div>
+</section>
+
+<script type="module">
+  import { mountPanoramic4dDashboard } from "{{ '/assets/js/panoramic-4d.js' | relative_url }}";
+  mountPanoramic4dDashboard(document.getElementById("pvl4dDashboard"));
+</script>
 
 <section aria-labelledby="dimensions-heading">
   <h2 id="dimensions-heading">From 2D Noise to the 4D+ Navigation Stack</h2>

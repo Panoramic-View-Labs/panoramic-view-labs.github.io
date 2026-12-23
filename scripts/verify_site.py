@@ -33,6 +33,7 @@ REQUIRED_OUTPUTS = [
     ".well-known/skills/index.json",
     "assets/css/site.css",
     "assets/js/panoramic-ui.js",
+    "assets/js/panoramic-4d.js",
     "assets/images/pvl-og-card.png",
     "assets/images/og-learn.png",
     "assets/images/og-thesis.png",

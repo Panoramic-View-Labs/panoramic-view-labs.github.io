@@ -773,3 +773,123 @@ summary:hover { color: var(--gold); }
 .status-ok { color: var(--ok); }
 .status-warn { color: var(--warn); }
 .status-err { color: var(--err); }
+
+/* Interactive View Switcher & 4D+ Perspective Live Dashboard */
+.pvl-view-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1.25rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.pvl-view-nav-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-right: 0.35rem;
+}
+.pvl-view-nav a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+.pvl-view-nav a:hover { color: var(--text); border-color: var(--border); text-decoration: none; }
+.pvl-view-nav a[aria-current="page"] {
+  background: rgba(223, 193, 120, 0.16);
+  border-color: var(--border-strong);
+  color: var(--gold);
+}
+
+.pvl4d-shell {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-block-end: 1.5rem;
+}
+.pvl4d-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 0.75rem;
+}
+.pvl4d-dataset-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.pvl4d-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 0.45rem; }
+.pvl4d-select, .pvl4d-endpoint-wrap input {
+  background: #0d0b14;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.82rem;
+}
+.pvl4d-endpoint-wrap { display: flex; gap: 0.4rem; align-items: center; }
+.pvl4d-endpoint-wrap[hidden] { display: none; }
+.pvl4d-perspective-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pvl4d-kpi-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 0.85rem; }
+.pvl4d-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 0.9rem;
+  align-items: stretch;
+}
+@media (max-width: 900px) { .pvl4d-grid { grid-template-columns: 1fr; } }
+.pvl4d-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: #090710;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem;
+}
+#pvl4dCanvas { width: 100%; height: 420px; border-radius: 8px; cursor: grab; display: block; }
+#pvl4dCanvas:active { cursor: grabbing; }
+.pvl4d-axis-banner { font-size: 0.82rem; color: var(--cyan); font-family: var(--mono); }
+.pvl4d-scrubber-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.pvl4d-chips { display: flex; gap: 0.35rem; overflow-x: auto; flex: 1; padding-block: 0.15rem; }
+.pvl4d-chip {
+  flex-shrink: 0;
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.22rem 0.58rem;
+  font: 600 0.74rem var(--mono);
+  cursor: pointer;
+}
+.pvl4d-chip.is-current { border-color: var(--gold); color: var(--gold); background: rgba(244, 200, 104, 0.14); }
+.pvl4d-chip.is-warn { border-color: var(--warn); }
+.pvl4d-chip.is-err { border-color: var(--err); }
+.pvl4d-inspector {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.pvl4d-ins-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.pvl4d-dl { display: grid; grid-template-columns: 112px 1fr; gap: 0.35rem 0.5rem; margin: 0; font-size: 0.8rem; }
+.pvl4d-dl dt { color: var(--soft); font-weight: 700; }
+.pvl4d-dl dd { margin: 0; color: var(--text); word-break: break-word; }
+.pvl4d-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; font-size: 0.76rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.pvl4d-dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; }
+.pvl4d-dot.ok { background: var(--ok); }
+.pvl4d-dot.warn { background: var(--warn); }
+.pvl4d-dot.err { background: var(--err); }
+.pvl4d-dot.cyan { background: var(--cyan); }

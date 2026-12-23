@@ -4,6 +4,8 @@ title: With vs. Without Panoramic View
 description: Side-by-side diagnostic walkthrough showing what stock OpenTelemetry misses alone and how paired boundaries, cohort isolation, and Z3/gate checks expose the delta.
 ---
 
+{% include view_nav.html %}
+
 <section class="hero">
   <p class="eyebrow">Concept Clarification · Side-by-Side Comparison</p>
   <h1>With vs. Without Panoramic View</h1>
