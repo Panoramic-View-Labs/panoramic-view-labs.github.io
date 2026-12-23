@@ -33,16 +33,37 @@ SEMCONV_FOOTER = """
 """
 
 
+LIVESTREAM_HEADER = """---
+layout: default
+title: 90-Minute Livestream & Rewatch Masterclass Script
+description: Deep 10-act livestream and self-paced rewatch script demonstrating every Panoramic View concept end to end with runnable commands.
+---
+
+"""
+
+
 def render_semconv() -> str:
     body = (SPEC_DIR / "generated" / "docs" / "semconv.md").read_text(encoding="utf-8")
     return SEMCONV_HEADER + body + SEMCONV_FOOTER
 
 
+def render_livestream() -> str:
+    body = (SPEC_DIR / "docs" / "livestream-masterclass-script.md").read_text(encoding="utf-8")
+    body = body.replace(
+        "](../examples/livestream-rewatch/run.sh)",
+        "](https://github.com/panoramicviewlabs/spec/blob/main/examples/livestream-rewatch/run.sh)",
+    )
+    return LIVESTREAM_HEADER + body
+
+
 def pairs() -> list[tuple[str, Path, str | Path]]:
     items: list[tuple[str, Path, str | Path]] = [
         ("text", ROOT / "semconv.md", render_semconv()),
+        ("text", ROOT / "livestream.md", render_livestream()),
         ("file", ROOT / "assets" / "diagrams" / "roadmap-dag.svg", SPEC_DIR / "docs" / "diagrams" / "roadmap-dag.svg"),
         ("file", ROOT / "assets" / "js" / "panoramic-ui.js", TS_DIR / "dist" / "ui.js"),
+        ("file", ROOT / "skills.json", SPEC_DIR / "skills.json"),
+        ("file", ROOT / ".well-known" / "skills" / "index.json", SPEC_DIR / ".well-known" / "skills" / "index.json"),
     ]
     for src in sorted((SPEC_DIR / "schemas").glob("*.schema.json")):
         items.append(("file", ROOT / "schemas" / src.name, src))

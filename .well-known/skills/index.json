@@ -1,0 +1,14 @@
+{
+  "skills": [
+    {
+      "name": "panoramic-view",
+      "description": "Operate the Pavel specialist role across harnesses, calibrate operational vs. control cohorts, and derive 1:1 ingress, egress, and interrupt boundary seams.",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "system-cartography",
+      "description": "Map, visualize, and audit architectural topology, relational graphs, database consistency, and bounded contexts.",
+      "files": ["SKILL.md"]
+    }
+  ]
+}

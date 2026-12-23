@@ -101,8 +101,16 @@ description: Architecture specs, language adapters, OpenTelemetry recipes, forma
 </section>
 
 <section aria-labelledby="quickstart-heading">
-  <h2 id="quickstart-heading">Verify Locally in Two Commands</h2>
-  <p class="section-lead">Run the container-free Proof Lab to generate real boundary telemetry, project spans into SQL views, and check Z3 invariants.</p>
-  <pre><code>git clone https://github.com/panoramicviewlabs/spec.git && cd spec
-make proof-lab</code></pre>
+  <h2 id="quickstart-heading">Verify Locally &amp; Install Agent Skills</h2>
+  <p class="section-lead">Run the container-free Proof Lab, replay the 8 livestream rewatch chapters, or install the canonical Pavel and System Cartography skills into your coding agent.</p>
+  <pre><code>git clone https://github.com/panoramicviewlabs/spec.git &amp;&amp; cd spec
+make proof-lab
+make livestream</code></pre>
+  <pre><code># Skills CLI / skills.sh ecosystem
+npx skills add panoramicviewlabs/spec
+
+# Claude Code plugin marketplace
+/plugin marketplace add panoramicviewlabs/spec
+/plugin install panoramic-view@panoramicviewlabs</code></pre>
+  <p><a href="{{ '/livestream/' | relative_url }}">Open the 90-Minute Livestream &amp; Rewatch Masterclass Script →</a> · <a href="{{ '/.well-known/skills/index.json' | relative_url }}">Discovery Index (<code>.well-known/skills/index.json</code>)</a></p>
 </section>

@@ -105,9 +105,9 @@
         </a>
         <nav class="primary-nav" aria-label="Primary">
           <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overview</a>
-          <a href="{{ '/with-vs-without/' | relative_url }}"{% if page.url == '/with-vs-without/' %} aria-current="page"{% endif %}>See the Proof</a>
+          <a href="{{ '/learn/' | relative_url }}"{% if page.url == '/learn/' %} aria-current="page"{% endif %}>Learn</a>
+          <a href="{{ '/thesis/' | relative_url }}"{% if page.url == '/thesis/' %} aria-current="page"{% endif %}>Thesis</a>
           <a href="{{ '/developers/' | relative_url }}"{% if page.url == '/developers/' %} aria-current="page"{% endif %}>For Developers</a>
-          <a href="{{ '/series/' | relative_url }}"{% if page.url == '/series/' %} aria-current="page"{% endif %}>Series</a>
           <a href="https://github.com/panoramicviewlabs" target="_blank" rel="noopener">GitHub</a>
           <button type="button" class="nav-more-btn" popovertarget="specs-popover">All Docs</button>
         </nav>
@@ -116,13 +116,16 @@
 
     <nav id="specs-popover" popover="auto" class="specs-popover" aria-label="Technical specifications and interactive tools">
       <div class="specs-popover-head">
-        <strong>Architecture &amp; Tools</strong>
+        <strong>Learning, Proof &amp; Architecture</strong>
         <button type="button" class="popover-close" popovertarget="specs-popover" popovertargetaction="hide" aria-label="Close navigation menu">Close</button>
       </div>
       <div class="specs-popover-grid">
+        <a href="{{ '/with-vs-without/' | relative_url }}"><strong>See the Proof (With vs. Without)</strong><span>Quiet 4% cookie drop vs. 1:1 pairing</span></a>
         <a href="{{ '/viewer/?preset=comparison' | relative_url }}"><strong>Live Evidence Viewer</strong><span>Interactive operational vs. control telemetry</span></a>
+        <a href="{{ '/livestream/' | relative_url }}"><strong>90-Min Livestream Script</strong><span>Deep 10-act rewatch walkthrough &amp; commands</span></a>
+        <a href="{{ '/series/' | relative_url }}"><strong>Blinkenlights Series</strong><span>Season 1 runnable episodes &amp; video demo</span></a>
         <a href="{{ '/cookbook/' | relative_url }}"><strong>Zero-SDK Cookbook</strong><span>OTel Collector OTTL &amp; tail sampling recipes</span></a>
-        <a href="{{ '/sensemaking/' | relative_url }}"><strong>Agent Sensemaking</strong><span>Pavel skills with Groma &amp; Graphify</span></a>
+        <a href="{{ '/sensemaking/' | relative_url }}"><strong>Agent Sensemaking (Pavel)</strong><span>Install agent skills with Groma &amp; Graphify</span></a>
         <a href="{{ '/system-as-machine/' | relative_url }}"><strong>System-as-Machine</strong><span>Expected, Encoded, Observed &amp; Z3</span></a>
         <a href="{{ '/gates-and-waits/' | relative_url }}"><strong>Gates &amp; Waits</strong><span>Silent drops, waits &amp; timeout taxonomy</span></a>
         <a href="{{ '/semconv/' | relative_url }}"><strong>Semantic Conventions</strong><span>Draft 2020-12 schemas &amp; OTel namespacing</span></a>
@@ -147,8 +150,11 @@
           <h3>Explore</h3>
           <ul>
             <li><a href="{{ '/' | relative_url }}">Overview</a></li>
+            <li><a href="{{ '/learn/' | relative_url }}">Learner Guide (4 Steps)</a></li>
+            <li><a href="{{ '/thesis/' | relative_url }}">Thesis (Why Now)</a></li>
             <li><a href="{{ '/with-vs-without/' | relative_url }}">See the Proof (With vs. Without)</a></li>
             <li><a href="{{ '/viewer/?preset=comparison' | relative_url }}">Live Evidence Viewer</a></li>
+            <li><a href="{{ '/livestream/' | relative_url }}">90-Min Livestream Script</a></li>
             <li><a href="{{ '/series/' | relative_url }}">Blinkenlights Video Series</a></li>
           </ul>
         </div>

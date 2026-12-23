@@ -97,19 +97,19 @@ description: Catch the silent 4% failures green dashboards hide. Panoramic View 
   <h2 id="choose-lens-heading">Choose Your Starting Lens</h2>
   <div class="cards">
     <article class="card">
-      <p class="card-tag">For Visitors &amp; Operators</p>
-      <h3><a href="{{ '/with-vs-without/' | relative_url }}">See the Side-by-Side Proof</a></h3>
-      <p>Walk through how standard metrics miss silent drops, and open the interactive telemetry viewer showing real vs. synthetic traffic separated cleanly.</p>
+      <p class="card-tag">For Learners &amp; Operators</p>
+      <h3><a href="{{ '/learn/' | relative_url }}">Follow the 4-Step Learner Track</a></h3>
+      <p>Start with the 3-minute silent-drop proof, run the container-free lab locally, and work through the <a href="{{ '/livestream/' | relative_url }}">90-minute livestream script</a>.</p>
     </article>
     <article class="card">
-      <p class="card-tag">For Leaders &amp; Investors</p>
-      <h3><a href="{{ '/series/' | relative_url }}">Inspect the Living Moat</a></h3>
-      <p>Open-standard semantic conventions combined with local-AI triage and Z3 verification lower production MTTR and AI token burn together.</p>
+      <p class="card-tag">For Founders &amp; Investors</p>
+      <h3><a href="{{ '/thesis/' | relative_url }}">Read the Thesis (Why Now)</a></h3>
+      <p>How Zero-SDK OpenTelemetry adoption, local-first DuckDB triage (&lt;2 KB AI briefs), and Z3 invariants flip the inverted observability pyramid.</p>
     </article>
     <article class="card">
-      <p class="card-tag">For Engineers &amp; Architects</p>
-      <h3><a href="{{ '/developers/' | relative_url }}">Run the Stack in 2 Commands</a></h3>
-      <p>Clone the open spec, inspect Draft 2020-12 schemas and polyglot bindings, or wire zero-SDK OpenTelemetry recipes in minutes.</p>
+      <p class="card-tag">For Engineers &amp; Agents</p>
+      <h3><a href="{{ '/developers/' | relative_url }}">Install Pavel &amp; Polyglot Contracts</a></h3>
+      <p>Add our agent skills via <code>npx skills add panoramicviewlabs/spec</code> or inspect the 6 open repositories and Draft 2020-12 schemas.</p>
     </article>
   </div>
 </section>

@@ -17,9 +17,18 @@ description: Practical guide for AI agents integrating with Pavel across harness
   </div>
 </section>
 
-<h2>1. How Any Named Agent Connects to Pavel</h2>
+<h2>1. Install &amp; Connect Any Named Agent to Pavel</h2>
 
-<p>Agents running under <strong>Antigravity (<code>agy</code>)</strong>, <strong>Codex CLI (<code>codex</code>)</strong>, <strong>Claude Code (<code>claude</code>)</strong>, <strong>Gemini CLI (<code>gm</code>)</strong>, or <strong>Oh-My-Pi (<code>zomp</code>)</strong> share one operational contract:</p>
+<p>Install the canonical skills directly from GitHub or HTTP discovery into your coding agent harness:</p>
+
+<pre><code># Agent Skills CLI (skills.sh)
+npx skills add panoramicviewlabs/spec
+
+# Claude Code plugin marketplace
+/plugin marketplace add panoramicviewlabs/spec
+/plugin install panoramic-view@panoramicviewlabs</code></pre>
+
+<p>Agents running under <strong>Antigravity (<code>agy</code>)</strong>, <strong>Codex CLI (<code>codex</code>)</strong>, <strong>Claude Code (<code>claude</code>)</strong>, <strong>Gemini CLI (<code>gm</code>)</strong>, or <strong>Oh-My-Pi (<code>zomp</code>)</strong> share one operational contract (<a href="{{ '/.well-known/skills/index.json' | relative_url }}">skills discovery index</a>):</p>
 
 <ul>
   <li><strong>Shared Role Skill (<code>.agents/skills/panoramic-view/SKILL.md</code>):</strong> Defines <strong>Pavel</strong>'s read-only guardrails, cohort rules, and candidate derivation protocol cleanly across harnesses.</li>

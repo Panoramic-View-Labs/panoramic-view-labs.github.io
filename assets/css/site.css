@@ -548,6 +548,10 @@ h3 {
   margin-block-end: 1.25rem;
 }
 
+.cards.cols-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+}
+
 .card {
   background: var(--panel);
   border: 1px solid var(--border);

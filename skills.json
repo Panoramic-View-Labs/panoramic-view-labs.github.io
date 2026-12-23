@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "organization": "Panoramic View Labs",
+  "repository": "https://github.com/panoramicviewlabs/spec",
+  "homepage": "https://panoramicviewlabs.github.io/",
+  "install": {
+    "skills_cli": "npx skills add panoramicviewlabs/spec",
+    "claude_marketplace": "/plugin marketplace add panoramicviewlabs/spec",
+    "claude_plugin": "/plugin install panoramic-view@panoramicviewlabs"
+  },
+  "skills": [
+    {
+      "name": "panoramic-view",
+      "path": ".agents/skills/panoramic-view/SKILL.md",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "description": "Inspect, compare, and calibrate durable Panoramic View workflow evidence, operate the Pavel specialist role across harnesses (Antigravity, Codex, Claude Code, Gemini CLI, Oh-My-Pi), and derive 1:1 ingress, egress, and interrupt boundary candidates.",
+      "homepage": "https://panoramicviewlabs.github.io/sensemaking/",
+      "tags": ["observability", "opentelemetry", "causal-tracing", "pavel", "z3", "agent-skills"]
+    },
+    {
+      "name": "system-cartography",
+      "path": ".agents/skills/system-cartography/SKILL.md",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "description": "Map, visualize, and audit a system's architectural topology, relational graph, database consistency, and bounded contexts using ERDs, model annotations, Groma C4 maps, Graphify call graphs, Graphviz, and Mermaid/D2.",
+      "homepage": "https://panoramicviewlabs.github.io/system-as-machine/",
+      "tags": ["system-cartography", "architecture", "erd", "d2", "groma", "graphify", "postgresql"]
+    }
+  ]
+}

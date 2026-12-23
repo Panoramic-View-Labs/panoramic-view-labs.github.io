@@ -12,6 +12,9 @@ SITE = ROOT / "_site"
 
 REQUIRED_OUTPUTS = [
     "index.html",
+    "learn/index.html",
+    "thesis/index.html",
+    "livestream/index.html",
     "with-vs-without/index.html",
     "developers/index.html",
     "cookbook/index.html",
@@ -25,6 +28,8 @@ REQUIRED_OUTPUTS = [
     "sitemap.xml",
     "robots.txt",
     "llms.txt",
+    "skills.json",
+    ".well-known/skills/index.json",
     "assets/css/site.css",
     "assets/js/panoramic-ui.js",
     "assets/images/pvl-og-card.png",
