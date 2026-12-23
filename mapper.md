@@ -1,16 +1,16 @@
 ---
 layout: default
-title: "4D Query Mapper & Gear-Ratio Sampling Lab"
-description: "Interactive 4D query generator across systems, time windows, and feature flags, paired with a meshed gear-ratio simulator showing why outer-wheel head sampling hides fast inner failures."
+title: "4D Query Mapper & Gear Sampling Lab"
+description: "Explore why outer-wheel head sampling hides fast inner failures during feature-flag rollouts, then generate 4D OTel Collector and SQL mappings."
 ---
 
 {% include view_nav.html %}
 
 <section class="hero">
   <p class="eyebrow">Modeling, Filtering &amp; Sampling Clarity</p>
-  <h1>4D Query Mapper &amp; <span class="headline-ember">Gear-Ratio Sampling Lab</span></h1>
+  <h1>4D Query Mapper &amp; <span class="headline-ember">Gear Sampling Lab</span></h1>
   <p class="lede">
-    Why does low outer-wheel sampling erase fast inner-wheel failures during a feature-flag rollout? And why does naive 100% high-frequency capture drown systems in noise instead of clarifying behavior? Experiment live with the gear-ratio simulator below, then generate real OpenTelemetry Collector, PostgreSQL, and CLI mappings across processes, time, and flag variants.
+    Sample a slow outer API at 1% while an inner worker spins 20x faster, and a broken feature flag can fail for weeks without leaving a single sampled trace. Turn the gears below to see how head sampling blinds fast inner steps, then generate OpenTelemetry Collector, PostgreSQL, and CLI queries scoped to your rollout.
   </p>
   <div class="cta-row">
     <a class="btn primary" href="#gear-lab">Run Gear-Ratio Simulator</a>
@@ -24,7 +24,7 @@ description: "Interactive 4D query generator across systems, time windows, and f
 <section class="video-stage" aria-labelledby="mapper-video-heading" style="margin-block: 1.5rem;">
   <h2 id="mapper-video-heading" style="margin-top:0;">Walkthrough Short: Gear-Ratio Sampling, Feature Flags &amp; 4D Query Mapping</h2>
   <figure class="demo-video">
-    <video controls preload="metadata" playsinline poster="{{ '/assets/video/short-4d-mapper-gear-sampling-poster.png' | relative_url }}" style="max-width:420px;height:auto;">
+    <video class="is-vertical" controls preload="metadata" playsinline poster="{{ '/assets/video/short-4d-mapper-gear-sampling-poster.png' | relative_url }}">
       <source src="{{ '/assets/video/short-4d-mapper-gear-sampling.mp4' | relative_url }}" type="video/mp4">
       Your browser does not support HTML5 video. <a href="{{ '/assets/video/short-4d-mapper-gear-sampling.mp4' | relative_url }}">Download 9:16 Short (MP4)</a>.
     </video>
@@ -33,8 +33,8 @@ description: "Interactive 4D query generator across systems, time windows, and f
 </section>
 
 <section id="untangling-concepts" aria-labelledby="untangle-heading">
-  <h2 id="untangle-heading">Untangling the Sampling &amp; Feature-Flag Paradox</h2>
-  <p class="section-lead">Your gear-ratio analogy pinpoints the exact failure mode of conventional telemetry. Here is how Panoramic View maps that mechanical intuition onto distributed observability and highlights the extra constraints that matter in production.</p>
+  <h2 id="untangle-heading">Why Sampling &amp; Feature Flags Hide Real Failures</h2>
+  <p class="section-lead">When telemetry teams sample the outer gateway, fast inner steps vanish like a tiny gear spinning unseen behind a big slow wheel. Here is how to keep the signal clear without drowning storage.</p>
 
   <div class="cards cols-2">
     <article class="card">

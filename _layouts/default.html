@@ -64,6 +64,18 @@
             "description": {{ site.description | jsonify }},
             "publisher": { "@id": "https://panoramicviewlabs.github.io/#organization" }
           }
+          {% if page.url == '/4d-plus/' or page.url == '/mapper/' or page.url == '/viewer/' %},
+          {
+            "@type": "WebApplication",
+            "@id": "{{ canonical_url }}#app",
+            "name": {{ page.title | jsonify }},
+            "description": {{ page_desc | jsonify }},
+            "url": {{ canonical_url | jsonify }},
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web Browser",
+            "author": { "@type": "Person", "name": "Mike Hall", "url": "https://www.just3ws.com/" }
+          }
+          {% endif %}
           {% if page.url == '/' or page.url == '/series/' %},
           {
             "@type": "VideoObject",
@@ -97,7 +109,8 @@
     </script>
   </head>
   <body>
-    <header class="site-header top-bar">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
       <div class="wrap nav-row">
         <a class="brand" href="{{ '/' | relative_url }}">
           <img class="brand-emblem" src="{{ '/assets/images/panoramicviewlabs-avatar.png' | relative_url }}" width="32" height="32" alt="Panoramic View Labs Split-Lens emblem" />
@@ -111,7 +124,7 @@
           <a href="{{ '/thesis/' | relative_url }}"{% if page.url == '/thesis/' %} aria-current="page"{% endif %}>Thesis</a>
           <a href="{{ '/developers/' | relative_url }}"{% if page.url == '/developers/' %} aria-current="page"{% endif %}>For Developers</a>
           <a href="https://github.com/panoramicviewlabs" target="_blank" rel="noopener">GitHub</a>
-          <button type="button" class="nav-more-btn" popovertarget="specs-popover">All Docs</button>
+          <button type="button" class="nav-more-btn" popovertarget="specs-popover" aria-controls="specs-popover">All Docs</button>
         </nav>
       </div>
     </header>
@@ -137,7 +150,7 @@
       </div>
     </nav>
 
-    <main class="wrap content">
+    <main id="main-content" class="wrap content" tabindex="-1">
       {{ content }}
     </main>
 
@@ -148,17 +161,18 @@
             <img src="{{ '/assets/images/panoramicviewlabs-avatar.png' | relative_url }}" width="26" height="26" alt="" />
             <strong>Panoramic View Labs</strong>
           </div>
-          <p class="footer-tagline">Concepts first. Native OpenTelemetry and standard-library bindings second. Authored by Mike Hall.</p>
+          <p class="footer-tagline">Concepts first. Standard OpenTelemetry and plain-library adapters second. Built by Mike Hall.</p>
         </div>
         <div class="footer-col">
           <h3>Explore</h3>
           <ul>
             <li><a href="{{ '/' | relative_url }}">Overview</a></li>
+            <li><a href="{{ '/4d-plus/' | relative_url }}">4D+ Live Dashboard</a></li>
+            <li><a href="{{ '/mapper/' | relative_url }}">4D Query &amp; Sampling Lab</a></li>
+            <li><a href="{{ '/viewer/?preset=comparison' | relative_url }}">Live Evidence Viewer</a></li>
+            <li><a href="{{ '/with-vs-without/' | relative_url }}">With vs. Without Proof</a></li>
             <li><a href="{{ '/learn/' | relative_url }}">Learner Guide (4 Steps)</a></li>
             <li><a href="{{ '/thesis/' | relative_url }}">Thesis (Why Now)</a></li>
-            <li><a href="{{ '/with-vs-without/' | relative_url }}">See the Proof (With vs. Without)</a></li>
-            <li><a href="{{ '/viewer/?preset=comparison' | relative_url }}">Live Evidence Viewer</a></li>
-            <li><a href="{{ '/livestream/' | relative_url }}">90-Min Livestream Script</a></li>
             <li><a href="{{ '/series/' | relative_url }}">Blinkenlights Video Series</a></li>
           </ul>
         </div>
@@ -193,16 +207,6 @@
         s.src = "https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js";
         s.defer = true;
         document.head.appendChild(s);
-      }
-      if (!CSS.supports("container-type", "scroll-state")) {
-        const bar = document.querySelector(".top-bar");
-        let lastY = window.scrollY;
-        window.addEventListener("scroll", () => {
-          const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
-          if (y === lastY) return;
-          if (bar) bar.classList.toggle("is-hidden", y > lastY && y > bar.offsetHeight + 16);
-          lastY = y;
-        }, { passive: true });
       }
     </script>
   </body>

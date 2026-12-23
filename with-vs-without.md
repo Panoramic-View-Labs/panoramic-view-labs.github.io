@@ -1,7 +1,7 @@
 ---
 layout: default
 title: With vs. Without Panoramic View
-description: Side-by-side diagnostic walkthrough showing what stock OpenTelemetry misses alone and how paired boundaries, cohort isolation, and Z3/gate checks expose the delta.
+description: See side by side what standard OpenTelemetry catches alone versus how 1:1 boundary pairs, cohort isolation, and Z3 proofs expose silent 4% drops.
 ---
 
 {% include view_nav.html %}
@@ -10,8 +10,8 @@ description: Side-by-side diagnostic walkthrough showing what stock OpenTelemetr
   <p class="eyebrow">Concept Clarification · Side-by-Side Comparison</p>
   <h1>With vs. Without Panoramic View</h1>
   <p class="lede">
-    Standard OpenTelemetry answers <em>"what happened inside spans that stayed connected?"</em>
-    Panoramic View closes the remaining gap across <strong>what stakeholders believe</strong>, <strong>what code enforces</strong>, and <strong>what runtime proves</strong> when requests drop silently, cohorts mix, or handoffs span asynchronous seams.
+    Standard OpenTelemetry answers: <em>"What happened inside spans that stayed connected?"</em>
+    Panoramic View closes the remaining gap across <strong>what stakeholders expect</strong>, <strong>what code allows</strong>, and <strong>what runtime proves</strong> when requests drop silently, synthetic checks mix with customer SLOs, or handoffs span background queues.
   </p>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/viewer/?preset=split-lens&filter=open' | relative_url }}">Inspect Silent Drop in Split-Lens Viewer</a>

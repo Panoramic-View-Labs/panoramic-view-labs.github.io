@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Thesis & Technical Wedge
-description: "Why Panoramic View Labs exists now: flipping the inverted observability pyramid with Zero-SDK OpenTelemetry wedges, 1:1 causal accounting, Z3 math proofs, and local-AI token compression."
+title: "Thesis: Observability From the Ground Up"
+description: "Why observability fails when green dashboards mask broken handoffs, and how Zero-SDK OpenTelemetry pairs, DuckDB briefs, and Z3 checks fix it."
 image: /assets/images/og-thesis.png
 ---
 
 <section class="hero">
   <p class="eyebrow">Thesis · Why Now</p>
-  <h1>Observability built an inverted pyramid.</h1>
-  <p class="lede">Teams pay per gigabyte to store millions of green HTTP 200 metrics and raw logs, then burn frontier AI tokens asking chatbots to guess what broke. Quiet workflow failures still go unnoticed because nothing links business intent 1:1 with verified completion.</p>
+  <h1>More logs do not stop silent failures.</h1>
+  <p class="lede">Teams pay per gigabyte to store millions of green HTTP 200 metrics and raw log lines, then burn frontier AI tokens asking chatbots to guess what broke. Quiet workflow drops still go unnoticed because nothing ties each started customer flow to a verified completion.</p>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">See the 4% Failure Demo</a>
     <a class="btn" href="{{ '/learn/' | relative_url }}">Start the Learner Path</a>
@@ -25,7 +25,7 @@ image: /assets/images/og-thesis.png
       <p>AI coding agents generate multi-service webhooks, queues, and state transitions rapidly. Silent drops between steps multiply while edge HTTP gateways continue reporting 200 OK.</p>
     </article>
     <article class="card">
-      <p class="card-tag">2. Zero-SDK Entry Wedge</p>
+      <p class="card-tag">2. Zero-SDK Day-One Entry</p>
       <h3>No rip-and-replace required</h3>
       <p>Teams keep OpenTelemetry collectors and existing languages. Two standard collector rules (OTTL edge transforms + tail sampling) surface unclosed 1:1 seams on day one.</p>
     </article>
@@ -38,7 +38,7 @@ image: /assets/images/og-thesis.png
 </section>
 
 <section aria-labelledby="moat-heading">
-  <h2 id="moat-heading">The Structural Advantage</h2>
+  <h2 id="moat-heading">What Changes in Practice</h2>
   <div class="table-wrap">
     <table>
       <thead>

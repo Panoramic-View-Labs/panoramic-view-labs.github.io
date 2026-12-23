@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "The 4D+ Perspective: Space, Causal Time, Cohorts & Truth Accounts"
-description: "Why 2D dashboards and 3D architecture maps miss silent failures: rotate distributed workflows across space, causal time, cohort boundaries, and Expected vs. Encoded vs. Observed truth planes."
+title: "4D+ Perspective: Time, Cohorts & Proofs"
+description: "Why flat 2D charts and static 3D maps miss silent failures: rotate distributed workflows across space, causal time, cohorts, and truth planes."
 image: /assets/images/pvl-og-card.png
 ---
 
@@ -10,7 +10,7 @@ image: /assets/images/pvl-og-card.png
 <section class="hero">
   <p class="eyebrow">Mental Model · Episode 1 Deep Dive</p>
   <h1>Think in <span class="headline-ember">4D+</span>, not flat metrics.</h1>
-  <p class="lede">Distributed systems fail in the seams between dimensions. Two-dimensional charts show health rates over clock time; three-dimensional diagrams show static boxes. The 4D+ perspective aligns topology, causal time, cohort isolation, and formal truth planes onto one navigable circuit board.</p>
+  <p class="lede">Distributed bugs live in the seams between views. Flat 2D charts track averages over clock time, and 3D diagrams freeze static boxes. Rotating into 4D+ puts topology, causal sequence, test-vs-user cohorts, and verified expectations onto one circuit board you can inspect live.</p>
   <div class="cta-row">
     <a class="btn primary" href="#live-4d-dashboard">Explore Live 4D+ Dashboard</a>
     <a class="btn" href="{{ '/mapper/' | relative_url }}">4D Query &amp; Gear-Ratio Sampling Lab</a>

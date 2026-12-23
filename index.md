@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Split-Lens System Visibility & Flow Proofs
-description: Catch the silent 4% failures green dashboards hide. Panoramic View Labs pairs human workflow intent with open-standard OpenTelemetry signals and Z3 math proofs.
+title: Split-Lens Visibility & Flow Proofs
+description: Catch silent workflow failures that green HTTP 200 dashboards miss. Pair every workflow start with its verified finish using OpenTelemetry and Z3 proofs.
 ---
 
 <section class="hero-split-wrap" aria-label="Introduction">
   <div class="hero-split">
     <div>
       <p class="eyebrow">Split-Lens System Visibility</p>
-      <h1>Your dashboard says 100%. <span class="headline-ember">Customers still hit dead ends.</span></h1>
-      <p class="lede">Traditional monitoring shows HTTP 200 while critical requests quietly vanish inside queues, cookie drops, and background jobs. Panoramic View Labs pairs every workflow start with its verified finish so missing work lights up in seconds.</p>
+      <h1>Your dashboard is green. <span class="headline-ember">Four percent of users are stuck.</span></h1>
+      <p class="lede">Gateway charts keep showing HTTP 200 while real requests quietly stall in dropped cookies, full queues, and background retries. Panoramic View Labs pairs every workflow start with its verified finish so silent failures glow before support tickets arrive.</p>
       <div class="cta-row">
         <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">See the Proof (3 Min)</a>
         <a class="btn" href="{{ '/viewer/?preset=comparison' | relative_url }}">Open Live Evidence</a>
@@ -58,8 +58,8 @@ description: Catch the silent 4% failures green dashboards hide. Panoramic View 
 </section>
 
 <section aria-labelledby="video-proof-heading">
-  <h2 id="video-proof-heading">Watch a Quiet 4% Drop Expose Itself</h2>
-  <p class="section-lead">Recorded directly against the live stack: see a silent 4 KB cookie-overflow drop get caught, isolated from test noise, verified with Z3 math, and mapped in PostgreSQL without rewriting application SDKs.</p>
+  <h2 id="video-proof-heading">See a Quiet 4% Drop Expose Itself</h2>
+  <p class="section-lead">Recorded directly against a live stack: watch a silent 4 KB cookie-overflow drop get isolated from test traffic, checked with Z3 math, and surfaced in PostgreSQL without rewriting app SDKs.</p>
   <div class="video-stage">
     <figure class="demo-video">
       <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}">
@@ -72,8 +72,8 @@ description: Catch the silent 4% failures green dashboards hide. Panoramic View 
 </section>
 
 <section aria-labelledby="outcomes-heading">
-  <h2 id="outcomes-heading">Why Teams &amp; Backers Adopt This Pattern</h2>
-  <p class="section-lead">Built for real production stakes rather than vendor lock-in: concepts first, standard OpenTelemetry plumbing underneath.</p>
+  <h2 id="outcomes-heading">Built for Calm Debugging at 2 AM</h2>
+  <p class="section-lead">Simple workflow accountability first, built on standard OpenTelemetry plumbing you already run.</p>
   <div class="cards">
     <article class="card">
       <p class="card-tag">Reliability</p>
@@ -102,9 +102,9 @@ description: Catch the silent 4% failures green dashboards hide. Panoramic View 
       <p>Start with the 3-minute silent-drop proof, run the container-free lab locally, and work through the <a href="{{ '/livestream/' | relative_url }}">90-minute livestream script</a>.</p>
     </article>
     <article class="card">
-      <p class="card-tag">For Founders &amp; Investors</p>
+      <p class="card-tag">For Technical Leads</p>
       <h3><a href="{{ '/thesis/' | relative_url }}">Read the Thesis (Why Now)</a></h3>
-      <p>How Zero-SDK OpenTelemetry adoption, local-first DuckDB triage (&lt;2 KB AI briefs), and Z3 invariants flip the inverted observability pyramid.</p>
+      <p>How Zero-SDK collector rules, local DuckDB triage (&lt;2 KB incident briefs), and Z3 invariants cut runaway telemetry waste.</p>
     </article>
     <article class="card">
       <p class="card-tag">For Engineers &amp; Agents</p>
@@ -115,13 +115,13 @@ description: Catch the silent 4% failures green dashboards hide. Panoramic View 
 </section>
 
 <section aria-labelledby="three-truths-heading">
-  <h2 id="three-truths-heading">The Three Truths Every System Must Reconcile</h2>
-  <p class="section-lead">Failures live in the gaps between what teams promise, what developers code, and what real traffic executes.</p>
+  <h2 id="three-truths-heading">Three Questions Every Outage Forces You to Ask</h2>
+  <p class="section-lead">Silent failures hide in the gaps between what teams promised, what the code actually does, and what real customers hit in production.</p>
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>Account</th>
+          <th>Lens</th>
           <th>Plain-English Question</th>
           <th>Proof Artifact</th>
         </tr>

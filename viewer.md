@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Live Portable Evidence Viewer
-description: Interactive browser projection powered by @panoramicviewlabs/core/ui rendering multi-terrain operational runs, control tracer baselines, and Gates & Waits waterfalls.
+description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, and explore 1:1 boundary pairs and Gates & Waits waterfalls in your browser.
 ---
 
 {% include view_nav.html %}
@@ -56,27 +56,27 @@ description: Interactive browser projection powered by @panoramicviewlabs/core/u
     <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
       <label style="font-size:0.9rem;">
         Cohort:
-        <select id="cohortSelect" style="background:#16161d; color:#dcd7ba; border:1px solid #363646; border-radius:4px; padding:0.28rem 0.5rem;">
+        <select id="cohortSelect" style="min-height:44px; background:#16161d; color:#dcd7ba; border:1px solid #363646; border-radius:4px; padding:0.28rem 0.5rem;">
           <option value="operational">operational</option>
           <option value="control">control</option>
         </select>
       </label>
-      <input id="jsonlFile" type="file" accept=".jsonl,.json,.txt" style="font-size:0.85rem;" />
+      <input id="jsonlFile" type="file" accept=".jsonl,.json,.txt" aria-label="Upload JSONL telemetry file" style="min-height:44px; padding-block:0.45rem; font-size:0.85rem;" />
       <button id="renderBtn" class="btn" type="button">Render Stream</button>
     </div>
   </div>
-  <textarea id="jsonlInput" rows="8" style="width:100%; background:#121218; color:#dcd7ba; border:1px solid #363646; border-radius:6px; padding:0.65rem; font-family:ui-monospace,monospace; font-size:0.82rem;"></textarea>
-  <p id="summaryLine" style="margin:0.5rem 0 0; color:#9a988e; font-size:0.88rem;"></p>
+  <textarea id="jsonlInput" rows="8" aria-label="JSONL Evidence Stream input" style="width:100%; background:#121218; color:#dcd7ba; border:1px solid #363646; border-radius:6px; padding:0.65rem; font-family:ui-monospace,monospace; font-size:0.82rem;"></textarea>
+  <p id="summaryLine" style="margin:0.5rem 0 0; color:var(--soft); font-size:0.88rem;"></p>
 </section>
 
 <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));">
   <section class="card">
-    <h3>Runs &amp; Paired Boundary Seams</h3>
-    <div id="runsRoot" style="color:#9a988e;">Loading sample stream...</div>
+    <h2>Runs &amp; Paired Boundary Seams</h2>
+    <div id="runsRoot" style="color:var(--soft);">Loading sample stream...</div>
   </section>
   <section class="card">
-    <h3>Gates &amp; Waits Waterfall</h3>
-    <div id="gatesRoot" style="color:#9a988e;">Loading sample stamps...</div>
+    <h2>Gates &amp; Waits Waterfall</h2>
+    <div id="gatesRoot" style="color:var(--soft);">Loading sample stamps...</div>
   </section>
 </div>
 

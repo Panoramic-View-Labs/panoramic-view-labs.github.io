@@ -1,7 +1,7 @@
 ---
 layout: default
 title: For Developers
-description: Architecture specs, language adapters, OpenTelemetry recipes, formal Z3 invariants, and interactive diagnostic tools from Panoramic View Labs.
+description: Open specs, OpenTelemetry Collector recipes, Z3 pre-deploy proofs, and standard-library bindings across Go, TypeScript, Ruby, Python, and SQL.
 image: /assets/images/og-developers.png
 ---
 
@@ -43,7 +43,7 @@ image: /assets/images/og-developers.png
     <article class="card">
       <p class="card-tag">Contracts</p>
       <h3><a href="{{ '/semconv/' | relative_url }}">Semantic Conventions</a></h3>
-      <p>Inspect Draft 2020-12 JSON Schemas, open semantic attributes (`panoramic.*`), and SLO boundary rules.</p>
+      <p>Inspect Draft 2020-12 JSON Schemas, open semantic attributes (<code>panoramic.*</code>), and SLO boundary rules.</p>
     </article>
     <article class="card">
       <p class="card-tag">Live Data</p>

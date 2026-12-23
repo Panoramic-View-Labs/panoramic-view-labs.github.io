@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Blinkenlights Video Series
-description: Communicating intent through blinkenlights in Season 1 runnable walkthroughs combining bare-metal OTLP collectors, Jaeger v2 traces, PostgreSQL views, Z3 proofs, and live 4D telemetry.
+description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger v2 traces, PostgreSQL calibration views, Z3 proofs, and live 4D telemetry.
 ---
 
 {% assign c = site.data.curriculum %}
@@ -98,7 +98,7 @@ description: Communicating intent through blinkenlights in Season 1 runnable wal
     {% if sh.local_video_9x16 %}
       <div style="margin:0.85rem 0;">
         <figure class="demo-video">
-          <video controls preload="metadata" playsinline poster="{{ sh.local_poster | relative_url }}" style="max-width:420px;height:auto;">
+          <video class="is-vertical" controls preload="metadata" playsinline poster="{{ sh.local_poster | relative_url }}">
             <source src="{{ sh.local_video_9x16 | relative_url }}" type="video/mp4">
             Your browser does not support HTML5 video. <a href="{{ sh.local_video_9x16 | relative_url }}">Download 9:16 Short (MP4)</a>.
           </video>
