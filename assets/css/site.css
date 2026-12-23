@@ -727,6 +727,11 @@ pre code {
   overflow-wrap: normal;
 }
 
+.table-wrap table code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
 /* Expandable secondary details */
 details {
   border: 1px solid var(--border);

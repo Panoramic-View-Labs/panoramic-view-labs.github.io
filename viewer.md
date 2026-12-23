@@ -13,13 +13,13 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
     Paste or upload any <code>panoramic.event.v1</code> or <code>panoramic.gate.v1</code> JSONL stream, switch cohorts to isolate synthetic control runs from operational baselines, and inspect boundary pair closure plus Gates &amp; Waits waterfalls directly in your browser.
   </p>
   <div class="cta-row">
-    <button id="loadSplitLensBtn" class="btn primary" type="button">Split-Lens Inspector (4% Drop)</button>
-    <button id="loadShowcaseBtn" class="btn" type="button">Bare-Metal Polyglot + OTLP Showcase</button>
-    <button id="loadComparisonBtn" class="btn" type="button">With vs. Without (Cohort Compare)</button>
-    <button id="loadProofLabBtn" class="btn" type="button">4-Stage Proof &amp; Teaching Lab</button>
-    <button id="loadMixedBtn" class="btn" type="button">Load Mixed Multi-Terrain Demo</button>
-    <button id="loadMediaBtn" class="btn" type="button">Media Pipeline + ztranscribe Run</button>
-    <button id="loadPhalanxBtn" class="btn" type="button">Phalanx Duel (Control Cohort)</button>
+    <button id="loadSplitLensBtn" class="btn preset-btn" data-preset="split-lens" type="button">Split-Lens Inspector (4% Drop)</button>
+    <button id="loadShowcaseBtn" class="btn preset-btn" data-preset="showcase" type="button">Bare-Metal Polyglot + OTLP Showcase</button>
+    <button id="loadComparisonBtn" class="btn preset-btn" data-preset="comparison" type="button">With vs. Without (Cohort Compare)</button>
+    <button id="loadProofLabBtn" class="btn preset-btn" data-preset="proof-lab" type="button">4-Stage Proof &amp; Teaching Lab</button>
+    <button id="loadMixedBtn" class="btn preset-btn" data-preset="mixed" type="button">Load Mixed Multi-Terrain Demo</button>
+    <button id="loadMediaBtn" class="btn preset-btn" data-preset="media" type="button">Media Pipeline + ztranscribe Run</button>
+    <button id="loadPhalanxBtn" class="btn preset-btn" data-preset="phalanx" type="button">Phalanx Duel (Control Cohort)</button>
   </div>
 </section>
 
@@ -62,14 +62,17 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
         </select>
       </label>
       <input id="jsonlFile" type="file" accept=".jsonl,.json,.txt" aria-label="Upload JSONL telemetry file" style="min-height:44px; padding-block:0.45rem; font-size:0.85rem;" />
-      <button id="renderBtn" class="btn" type="button">Render Stream</button>
+      <button id="renderBtn" class="btn primary" type="button">Render Stream</button>
     </div>
   </div>
   <textarea id="jsonlInput" rows="8" aria-label="JSONL Evidence Stream input" style="width:100%; background:#121218; color:#dcd7ba; border:1px solid #363646; border-radius:6px; padding:0.65rem; font-family:ui-monospace,monospace; font-size:0.82rem;"></textarea>
-  <p id="summaryLine" style="margin:0.5rem 0 0; color:var(--soft); font-size:0.88rem;"></p>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem 1rem; align-items:center; justify-content:space-between; margin-top:0.55rem;">
+    <p id="summaryLine" style="margin:0; color:var(--soft); font-size:0.88rem;"></p>
+    <p id="renderFeedback" aria-live="polite" style="margin:0; color:var(--ok); font-size:0.85rem; font-family:var(--mono);"></p>
+  </div>
 </section>
 
-<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));">
+<div id="viewerResults" class="cards" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));">
   <section class="card">
     <h2>Runs &amp; Paired Boundary Seams</h2>
     <div id="runsRoot" style="color:var(--soft);">Loading sample stream...</div>
@@ -217,18 +220,29 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
   const cohortSelect = document.getElementById("cohortSelect");
   const jsonlFile = document.getElementById("jsonlFile");
   const summaryLine = document.getElementById("summaryLine");
+  const renderFeedback = document.getElementById("renderFeedback");
   const runsRoot = document.getElementById("runsRoot");
   const gatesRoot = document.getElementById("gatesRoot");
+  const viewerResults = document.getElementById("viewerResults");
   const daylightMetric = document.getElementById("daylightMetric");
   const daylightDetail = document.getElementById("daylightDetail");
   const spectralMetric = document.getElementById("spectralMetric");
   const spectralDetail = document.getElementById("spectralDetail");
   const splitLensSubtitle = document.getElementById("splitLensSubtitle");
   const filterBtns = [...document.querySelectorAll(".pair-filter-btn")];
+  const presetBtns = [...document.querySelectorAll(".preset-btn")];
   let pairFilter = "all";
 
   function esc(v) {
     return String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+  }
+
+  function setActivePreset(presetKey) {
+    for (const btn of presetBtns) {
+      const active = btn.dataset.preset === presetKey;
+      btn.classList.toggle("primary", active);
+      btn.setAttribute("aria-pressed", String(active));
+    }
   }
 
   function setPairFilter(next) {
@@ -238,6 +252,36 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
       btn.setAttribute("aria-pressed", String(active));
       btn.classList.toggle("primary", active);
     }
+  }
+
+  function parseFlexibleStream(rawText) {
+    const trimmed = String(rawText || "").trim();
+    const direct = parseJsonlStream(trimmed);
+    if (direct.events.length > 0 || direct.gates.length > 0 || !trimmed) {
+      return direct;
+    }
+    try {
+      const parsed = JSON.parse(trimmed);
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      const normalized = items.map((item) => JSON.stringify(item)).join("\n");
+      return parseJsonlStream(normalized);
+    } catch {
+      return direct;
+    }
+  }
+
+  function normalizeEvents(events, fallbackCohort) {
+    return events.map((ev, idx) => ({
+      ...ev,
+      cohort: ev.cohort || fallbackCohort,
+      run_id: ev.run_id || ev.journey_id || `run-${idx + 1}`,
+      journey_id: ev.journey_id || ev.run_id || `journey-${idx + 1}`,
+      workflow_id: ev.workflow_id || "workflow",
+      flow_id: ev.flow_id || "default",
+      checkpoint_id: ev.checkpoint_id || ev.stage || `step-${idx + 1}`,
+      outcome: ev.outcome || "ok",
+      service: ev.service && ev.service.name ? ev.service : { name: "unknown" },
+    }));
   }
 
   function matchesPairFilter(run) {
@@ -294,58 +338,91 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
     }
   }
 
-  function render() {
-    const parsed = parseJsonlStream(jsonlInput.value);
-    const cohort = cohortSelect.value;
-    const runs = projectJourneys(parsed.events, cohort);
-    const visibleRuns = runs.filter(matchesPairFilter);
-    const gates = projectGatesAndWaits(parsed.gates);
-    renderSplitLens(runs, cohort);
-    summaryLine.textContent = `events=${parsed.events.length} · gates=${parsed.gates.length} · skipped=${parsed.skippedLines} · cohort=${cohort} · showing=${visibleRuns.length}/${runs.length} runs`;
+  function render(options = {}) {
+    try {
+      const cohort = cohortSelect.value;
+      const parsed = parseFlexibleStream(jsonlInput.value);
+      const events = normalizeEvents(parsed.events, cohort);
+      const runs = projectJourneys(events, cohort);
+      const visibleRuns = runs.filter(matchesPairFilter);
+      const gates = projectGatesAndWaits(parsed.gates);
+      const availableCohorts = [...new Set(events.map((e) => e.cohort))];
+      renderSplitLens(runs, cohort);
+      summaryLine.textContent = `events=${events.length} · gates=${parsed.gates.length} · skipped=${parsed.skippedLines} · cohort=${cohort} · showing=${visibleRuns.length}/${runs.length} runs`;
 
-    if (visibleRuns.length === 0) {
-      runsRoot.innerHTML = runs.length === 0
-        ? `<p style="color:#9a988e;">No runs found in cohort <code>${esc(cohort)}</code>. Switch cohort or load a sample stream.</p>`
-        : `<p style="color:#9a988e;">No runs match filter <code>${esc(pairFilter)}</code> in cohort <code>${esc(cohort)}</code>. Click <strong>All Pairs</strong> to reset.</p>`;
-    } else {
-      runsRoot.innerHTML = visibleRuns.map((r) => `
-        <div style="margin-bottom:1rem; padding:0.75rem; border-radius:8px; border:1px solid ${r.openPairs.length > 0 ? "rgba(241,122,54,0.5)" : "var(--border)"}; background:${r.openPairs.length > 0 ? "rgba(168,42,99,0.08)" : "transparent"};">
-          <div><strong>${esc(r.workflowId)}</strong> (<code>${esc(r.flowId)}</code>)</div>
-          <div style="color:#9a988e; font-size:0.84rem; margin-bottom:0.45rem;">journey=<code>${esc(r.journeyId)}</code> · run=<code>${esc(r.runId)}</code> · pairs: closed=${r.closedPairs.length} <span style="color:${r.openPairs.length > 0 ? "var(--gold)" : "inherit"}; font-weight:${r.openPairs.length > 0 ? "700" : "400"};">open=${r.openPairs.length}</span> error=${r.errorPairs.length}</div>
-          <table>
-            <thead><tr><th>Checkpoint</th><th>Role</th><th>Pair</th><th>Outcome</th><th>Dur (ms)</th><th>Wait (ms)</th></tr></thead>
-            <tbody>
-              ${r.steps.map((s) => `
-                <tr>
-                  <td><code>${esc(s.checkpointId)}</code></td>
-                  <td>${esc(s.boundaryRole || "-")}</td>
-                  <td><code>${esc(s.pairId || "-")}</code></td>
-                  <td style="color:${s.outcome === "failed" || s.outcome === "error" ? "#e46876" : "#98bb6c"};">${esc(s.outcome)}</td>
-                  <td>${s.durationMs ?? "-"}</td>
-                  <td>${s.queueWaitMs ?? "-"}</td>
-                </tr>`).join("")}
-            </tbody>
-          </table>
-        </div>`).join("");
-    }
+      if (parsed.skippedLines > 0 && events.length === 0 && parsed.gates.length === 0) {
+        renderFeedback.style.color = "var(--err)";
+        renderFeedback.textContent = `Could not parse ${parsed.skippedLines} line(s) as panoramic.event.v1 or panoramic.gate.v1 JSONL.`;
+      } else {
+        const stamp = new Date().toLocaleTimeString([], { hour12: false });
+        renderFeedback.style.color = parsed.skippedLines > 0 ? "var(--warn)" : "var(--ok)";
+        renderFeedback.textContent = `Rendered ${visibleRuns.length} run(s) and ${gates.length} gate(s) at ${stamp}${parsed.skippedLines ? ` (${parsed.skippedLines} skipped)` : ""}`;
+      }
 
-    if (gates.length === 0) {
-      gatesRoot.innerHTML = `<p style="color:#9a988e;">No <code>panoramic.gate.v1</code> stamps in current stream.</p>`;
-    } else {
-      gatesRoot.innerHTML = `
-        <table>
-          <thead><tr><th>Work Item</th><th>Gate</th><th>Owner</th><th>Dur (ms)</th><th>Wait (ms)</th></tr></thead>
-          <tbody>
-            ${gates.map((g) => `
-              <tr>
-                <td><code>${esc(g.workItemId)}</code></td>
-                <td><code>${esc(g.gateId)}</code></td>
-                <td>${esc(g.ownerRole)}</td>
-                <td>${g.durationMs}</td>
-                <td>${g.waitMs}</td>
-              </tr>`).join("")}
-          </tbody>
-        </table>`;
+      if (visibleRuns.length === 0) {
+        const alt = availableCohorts.find((c) => c !== cohort);
+        if (runs.length === 0 && alt) {
+          runsRoot.innerHTML = `<p style="color:var(--soft);">No runs in cohort <code>${esc(cohort)}</code>, but <code>${esc(alt)}</code> has events. <button type="button" class="btn switch-cohort-btn" data-cohort="${esc(alt)}" style="margin-top:0.5rem;">Switch to ${esc(alt)} cohort</button></p>`;
+          runsRoot.querySelector(".switch-cohort-btn")?.addEventListener("click", (ev) => {
+            cohortSelect.value = ev.currentTarget.dataset.cohort;
+            render({ source: "cohort-switch" });
+          });
+        } else if (runs.length === 0) {
+          runsRoot.innerHTML = `<p style="color:var(--soft);">No runs found in cohort <code>${esc(cohort)}</code>. Switch cohort or load a sample stream.</p>`;
+        } else {
+          runsRoot.innerHTML = `<p style="color:var(--soft);">No runs match filter <code>${esc(pairFilter)}</code> in cohort <code>${esc(cohort)}</code>. Click <strong>All Pairs</strong> to reset.</p>`;
+        }
+      } else {
+        runsRoot.innerHTML = visibleRuns.map((r) => `
+          <div style="margin-bottom:1rem; padding:0.75rem; border-radius:8px; border:1px solid ${r.openPairs.length > 0 ? "rgba(241,122,54,0.5)" : "var(--border)"}; background:${r.openPairs.length > 0 ? "rgba(168,42,99,0.08)" : "transparent"};">
+            <div><strong>${esc(r.workflowId)}</strong> (<code>${esc(r.flowId)}</code>)</div>
+            <div style="color:var(--soft); font-size:0.84rem; margin-bottom:0.45rem;">journey=<code>${esc(r.journeyId)}</code> · run=<code>${esc(r.runId)}</code> · pairs: closed=${r.closedPairs.length} <span style="color:${r.openPairs.length > 0 ? "var(--gold)" : "inherit"}; font-weight:${r.openPairs.length > 0 ? "700" : "400"};">open=${r.openPairs.length}</span> error=${r.errorPairs.length}</div>
+            <div class="table-wrap" style="margin-block:0;">
+              <table>
+                <thead><tr><th>Checkpoint</th><th>Role</th><th>Pair</th><th>Outcome</th><th>Dur (ms)</th><th>Wait (ms)</th></tr></thead>
+                <tbody>
+                  ${r.steps.map((s) => `
+                    <tr>
+                      <td><code>${esc(s.checkpointId)}</code></td>
+                      <td>${esc(s.boundaryRole || "-")}</td>
+                      <td><code>${esc(s.pairId || "-")}</code></td>
+                      <td style="color:${s.outcome === "failed" || s.outcome === "error" ? "#e46876" : "#98bb6c"};">${esc(s.outcome)}</td>
+                      <td>${s.durationMs ?? "-"}</td>
+                      <td>${s.queueWaitMs ?? "-"}</td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`).join("");
+      }
+
+      if (gates.length === 0) {
+        gatesRoot.innerHTML = `<p style="color:var(--soft);">No <code>panoramic.gate.v1</code> stamps in current stream.</p>`;
+      } else {
+        gatesRoot.innerHTML = `
+          <div class="table-wrap" style="margin-block:0;">
+            <table>
+              <thead><tr><th>Work Item</th><th>Gate</th><th>Owner</th><th>Dur (ms)</th><th>Wait (ms)</th></tr></thead>
+              <tbody>
+                ${gates.map((g) => `
+                  <tr>
+                    <td><code>${esc(g.workItemId)}</code></td>
+                    <td><code>${esc(g.gateId)}</code></td>
+                    <td>${esc(g.ownerRole)}</td>
+                    <td>${g.durationMs}</td>
+                    <td>${g.waitMs}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      if (options.scrollToResults) {
+        viewerResults?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    } catch (err) {
+      renderFeedback.style.color = "var(--err)";
+      renderFeedback.textContent = `Render error: ${err?.message || String(err)}`;
     }
   }
 
@@ -373,28 +450,29 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
   const COMPARISON_URL = "{{ '/assets/data/with-vs-without.jsonl' | relative_url }}";
 
   document.getElementById("loadSplitLensBtn").addEventListener("click", () => {
+    setActivePreset("split-lens");
     setPairFilter("open");
     loadRemoteStream(COMPARISON_URL, cohortSelect.value);
   });
-  document.getElementById("loadShowcaseBtn").addEventListener("click", () => { setPairFilter("all"); loadRemoteStream(SHOWCASE_URL, cohortSelect.value); });
-  document.getElementById("loadComparisonBtn").addEventListener("click", () => { setPairFilter("all"); loadRemoteStream(COMPARISON_URL, cohortSelect.value); });
-  document.getElementById("loadProofLabBtn").addEventListener("click", () => { setPairFilter("all"); loadRemoteStream(PROOF_LAB_URL, cohortSelect.value); });
-  document.getElementById("loadMixedBtn").addEventListener("click", () => { setPairFilter("all"); loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"); });
-  document.getElementById("loadMediaBtn").addEventListener("click", () => { setPairFilter("all"); loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"); });
-  document.getElementById("loadPhalanxBtn").addEventListener("click", () => { setPairFilter("all"); loadPreset(PHALANX_LINES, "control"); });
+  document.getElementById("loadShowcaseBtn").addEventListener("click", () => { setActivePreset("showcase"); setPairFilter("all"); loadRemoteStream(SHOWCASE_URL, cohortSelect.value); });
+  document.getElementById("loadComparisonBtn").addEventListener("click", () => { setActivePreset("comparison"); setPairFilter("all"); loadRemoteStream(COMPARISON_URL, cohortSelect.value); });
+  document.getElementById("loadProofLabBtn").addEventListener("click", () => { setActivePreset("proof-lab"); setPairFilter("all"); loadRemoteStream(PROOF_LAB_URL, cohortSelect.value); });
+  document.getElementById("loadMixedBtn").addEventListener("click", () => { setActivePreset("mixed"); setPairFilter("all"); loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"); });
+  document.getElementById("loadMediaBtn").addEventListener("click", () => { setActivePreset("media"); setPairFilter("all"); loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"); });
+  document.getElementById("loadPhalanxBtn").addEventListener("click", () => { setActivePreset("phalanx"); setPairFilter("all"); loadPreset(PHALANX_LINES, "control"); });
   for (const btn of filterBtns) {
     btn.addEventListener("click", () => {
       setPairFilter(btn.dataset.filter);
       render();
     });
   }
-  document.getElementById("renderBtn").addEventListener("click", render);
-  cohortSelect.addEventListener("change", render);
+  document.getElementById("renderBtn").addEventListener("click", () => render({ scrollToResults: true }));
+  cohortSelect.addEventListener("change", () => render());
   jsonlFile.addEventListener("change", async () => {
     const file = jsonlFile.files?.[0];
     if (!file) return;
     jsonlInput.value = await file.text();
-    render();
+    render({ scrollToResults: true });
   });
 
   const params = new URLSearchParams(window.location.search);
@@ -402,13 +480,20 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
   const initialPreset = params.get("preset");
   const initialFilter = params.get("filter");
   setPairFilter(initialFilter || (initialPreset === "split-lens" ? "open" : "all"));
-  if (initialPreset === "split-lens" || initialPreset === "comparison") {
+  if (initialPreset === "split-lens") {
+    setActivePreset("split-lens");
+    loadRemoteStream(COMPARISON_URL, initialCohort);
+  } else if (initialPreset === "comparison") {
+    setActivePreset("comparison");
     loadRemoteStream(COMPARISON_URL, initialCohort);
   } else if (initialPreset === "proof-lab") {
+    setActivePreset("proof-lab");
     loadRemoteStream(PROOF_LAB_URL, initialCohort);
   } else if (initialPreset === "mixed") {
+    setActivePreset("mixed");
     loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], initialCohort);
   } else {
+    setActivePreset("showcase");
     loadRemoteStream(SHOWCASE_URL, initialCohort);
   }
 </script>
