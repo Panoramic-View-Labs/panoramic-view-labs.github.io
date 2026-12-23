@@ -120,7 +120,10 @@ function buildSceneFromLiveGraph(graphJson) {
   const nodes = gNodes.slice(0, 60).map((n, idx) => {
     const layer = String(n.layer || "L2");
     const lIdx = Math.max(0, STRATA.findIndex((s) => s.id === layer));
-    const isErr = (n.errors || 0) > 0 || n.status === "error";
+    const samples = n.samples ?? n.count ?? 0;
+    const errors = n.error_count ?? n.errors ?? 0;
+    const isErr = errors > 0 || n.health === "error" || n.status === "error";
+    const label = n.name || n.short_label || n.label || n.id || "checkpoint";
     const x = Number.isFinite(n.x) ? Math.max(-250, Math.min(250, n.x * 0.6)) : (-220 + (idx % 6) * 85);
     const z = Number.isFinite(n.z) ? Math.max(-150, Math.min(150, n.z * 0.7)) : (isErr ? -130 : -30);
     const mapped = {
@@ -129,14 +132,14 @@ function buildSceneFromLiveGraph(graphJson) {
       y: STRATA[lIdx >= 0 ? lIdx : 1].y,
       z,
       runId: n.flow_id || "media-publication.v3",
-      journeyId: n.label || n.id || "node",
+      journeyId: label,
       flowId: n.flow_id || "media-publication.v3",
       cohort: n.z > 40 ? "subprocess" : "operational",
       layer: STRATA[lIdx >= 0 ? lIdx : 1].id,
       step: {
-        checkpointId: n.label || n.id || "checkpoint",
-        service: n.component || "media-pipeline",
-        outcome: isErr ? "error" : ((n.count || 0) > 0 ? "ok" : "no_data"),
+        checkpointId: label,
+        service: n.service_task || n.component || "media-pipeline",
+        outcome: isErr ? "error" : (samples > 0 ? "ok" : "no_data"),
         observedAt: new Date().toISOString(),
         durationMs: n.p95_ms ?? n.p50_ms ?? null,
         queueWaitMs: null,
@@ -144,8 +147,8 @@ function buildSceneFromLiveGraph(graphJson) {
         boundaryRole: n.kind
       },
       isErr,
-      hasOpenSeam: (n.count || 0) === 0,
-      truthStatus: (n.count || 0) === 0 ? "NO DATA in window" : `Observed ${n.count} runs (live stack)`
+      hasOpenSeam: samples === 0,
+      truthStatus: samples === 0 ? "NO DATA in window" : `Observed ${samples} runs (live stack)`
     };
     byUid.set(mapped.uid, mapped);
     return mapped;
