@@ -13,10 +13,10 @@
       "short_title": "Stop Scattering Logs: Observe at the Seam",
       "duration_target": "6m / 55s",
       "intent_signal": "Three Accounts Delta: Expected vs. Encoded vs. Observed Reality",
-      "runnable_cmd": "open https://panoramicviewlabs.github.io/with-vs-without/",
-      "companion_url": "https://panoramicviewlabs.github.io/",
-      "cut_16x9": "assets/video/cuts/ep-01-causal-chain-logs-to-pvl.16x9.mp4",
-      "cut_9x16": "assets/video/cuts/ep-01-causal-chain-logs-to-pvl.9x16.mp4"
+      "runnable_cmd": "open https://panoramicviewlabs.github.io/4d-plus/",
+      "companion_url": "https://panoramicviewlabs.github.io/4d-plus/",
+      "cut_16x9": "assets/video/ep-01-4d-plus-perspective.mp4",
+      "cut_9x16": "assets/video/ep-01-4d-plus-perspective-short.mp4"
     },
     {
       "id": "ep-02-with-vs-without-silent-drop",

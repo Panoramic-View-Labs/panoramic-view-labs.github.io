@@ -132,8 +132,8 @@ const manifest = {
     intent_signal: ep.intent_signal,
     runnable_cmd: ep.runnable_cmd,
     companion_url: ep.companion_url,
-    cut_16x9: `assets/video/cuts/${ep.id}.16x9.mp4`,
-    cut_9x16: `assets/video/cuts/${ep.id}.9x16.mp4`,
+    cut_16x9: ep.local_video_16x9 ? ep.local_video_16x9.replace(/^\//, "") : `assets/video/cuts/${ep.id}.16x9.mp4`,
+    cut_9x16: ep.local_video_9x16 ? ep.local_video_9x16.replace(/^\//, "") : `assets/video/cuts/${ep.id}.9x16.mp4`,
   })),
 };
 

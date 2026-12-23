@@ -40,6 +40,8 @@ description: Communicating intent through blinkenlights in Season 1 runnable wal
       <span class="eyebrow">Episode {{ ep.episode_number }} · {{ ep.format_label }} · {{ ep.duration_target }}</span>
       {% if ep.youtube_id %}
         <span style="color:var(--ok); font-size:0.85rem; font-weight:600;">Published</span>
+      {% elsif ep.local_video_16x9 %}
+        <span style="color:var(--ok); font-size:0.85rem; font-weight:600;">Recorded (16:9 + 9:16)</span>
       {% else %}
         <span style="color:var(--warn); font-size:0.85rem; font-weight:600;">Runnable Lab Ready (Pre-Recording)</span>
       {% endif %}
@@ -52,6 +54,16 @@ description: Communicating intent through blinkenlights in Season 1 runnable wal
     {% if ep.youtube_id %}
       <div style="margin:0.85rem 0;">
         <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/{{ ep.youtube_id }}" title="{{ ep.title }}" loading="lazy" allowfullscreen style="max-width:100%; border:1px solid var(--border); border-radius:8px;"></iframe>
+      </div>
+    {% elsif ep.local_video_16x9 %}
+      <div style="margin:0.85rem 0;">
+        <figure class="demo-video">
+          <video controls preload="metadata" playsinline poster="{{ ep.local_poster | relative_url }}">
+            <source src="{{ ep.local_video_16x9 | relative_url }}" type="video/mp4">
+            Your browser does not support HTML5 video. <a href="{{ ep.local_video_16x9 | relative_url }}">Download 16:9 Cut (MP4)</a>.
+          </video>
+          <figcaption class="meta">Recorded 16:9 episode · {% if ep.local_video_9x16 %}<a href="{{ ep.local_video_9x16 | relative_url }}">Vertical 9:16 Short Cut (MP4)</a> · {% endif %}Narration by Mike Hall (synthesized voice).</figcaption>
+        </figure>
       </div>
     {% endif %}
     <ul>
