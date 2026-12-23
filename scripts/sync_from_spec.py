@@ -29,6 +29,7 @@ SEMCONV_FOOTER = """
 | **Gates & Waits Stamp** | [`panoramic.gate.v1.schema.json`]({{ '/schemas/panoramic.gate.v1.schema.json' | relative_url }}) | Tool-stamped human and agent work-item gate duration and grey-wait ledger entry |
 | **Governance Catalog** | [`panoramic.catalog.v1.schema.json`]({{ '/schemas/panoramic.catalog.v1.schema.json' | relative_url }}) | Reviewed source-line anchors mapping assets and decisions back to exact files |
 | **Formal Proof Certificate** | [`panoramic.proof.v1.schema.json`]({{ '/schemas/panoramic.proof.v1.schema.json' | relative_url }}) | Machine-checked Z3 SMT-LIB2 theorem verdict certificate |
+| **4D Query Mapping Contract** | [`panoramic.mapping.v1.schema.json`]({{ '/schemas/panoramic.mapping.v1.schema.json' | relative_url }}) | Cross-system 4D query, feature-flag stratification, and boundary sampling policy |
 | **SLO Policy Contract** | [`panoramic.slo.v1.schema.json`]({{ '/schemas/panoramic.slo.v1.schema.json' | relative_url }}) | Operational cohort targets, `minimum_samples`, sustained breach windows, and safe labels |
 """
 

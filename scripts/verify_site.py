@@ -55,6 +55,7 @@ REQUIRED_OUTPUTS = [
     "assets/diagrams/roadmap-dag.svg",
     "assets/diagrams/with-vs-without.svg",
     "schemas/panoramic.event.v1.schema.json",
+    "schemas/panoramic.mapping.v1.schema.json",
     "schemas/panoramic.slo.v1.schema.json",
 ]
 

@@ -120,6 +120,25 @@ Monotonic causal ordering and shared state-transition ingress seams.
 | `panoramic.transition.to_state` | `string` | `opt_in` | `yes` | Next workflow state entered atomically at the shared transition seam. |
 | `panoramic.transition.seam` | `string` | `opt_in` | `yes` | Commit boundary mode coupling exit and next-state ingress (post_commit, atomic_cas). |
 
+## `panoramic.sampling`
+
+Seam-bound tail sampling policy and Horvitz-Thompson denominator preservation.
+
+| Attribute | Type | Requirement | Metric Label Safe | Description |
+|---|---|---|---|---|
+| `panoramic.sampling.policy` | `string` | `opt_in` | `yes` | Sampling retention rule applied to this journey or observation. |
+| `panoramic.sampling.effective_rate` | `double` | `opt_in` | `no` | Inclusion probability in (0, 1] preserved for unbiased weighted denominators. |
+| `panoramic.sampling.foqa_margin_ms` | `double` | `opt_in` | `no` | Remaining deadline margin before SLA breach triggering near-miss retention. |
+
+## `panoramic.feature_flag`
+
+Feature-flag rollout identity propagated across async seams alongside cohort isolation.
+
+| Attribute | Type | Requirement | Metric Label Safe | Description |
+|---|---|---|---|---|
+| `panoramic.feature_flag.key` | `string` | `opt_in` | `yes` | Logical feature flag identifier active during the span or run. |
+| `panoramic.feature_flag.variant` | `string` | `opt_in` | `yes` | Evaluated flag variant propagated via baggage or panoramic carrier across queues. |
+
 ## JSON Schema Catalog (Draft 2020-12)
 
 | Contract | File | Purpose |
@@ -128,4 +147,5 @@ Monotonic causal ordering and shared state-transition ingress seams.
 | **Gates & Waits Stamp** | [`panoramic.gate.v1.schema.json`]({{ '/schemas/panoramic.gate.v1.schema.json' | relative_url }}) | Tool-stamped human and agent work-item gate duration and grey-wait ledger entry |
 | **Governance Catalog** | [`panoramic.catalog.v1.schema.json`]({{ '/schemas/panoramic.catalog.v1.schema.json' | relative_url }}) | Reviewed source-line anchors mapping assets and decisions back to exact files |
 | **Formal Proof Certificate** | [`panoramic.proof.v1.schema.json`]({{ '/schemas/panoramic.proof.v1.schema.json' | relative_url }}) | Machine-checked Z3 SMT-LIB2 theorem verdict certificate |
+| **4D Query Mapping Contract** | [`panoramic.mapping.v1.schema.json`]({{ '/schemas/panoramic.mapping.v1.schema.json' | relative_url }}) | Cross-system 4D query, feature-flag stratification, and boundary sampling policy |
 | **SLO Policy Contract** | [`panoramic.slo.v1.schema.json`]({{ '/schemas/panoramic.slo.v1.schema.json' | relative_url }}) | Operational cohort targets, `minimum_samples`, sustained breach windows, and safe labels |

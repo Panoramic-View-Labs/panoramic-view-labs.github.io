@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panoramicviewlabs.github.io/schemas/panoramic.mapping.v1.schema.json",
+  "title": "panoramic.mapping.v1",
+  "description": "Cross-system 4D query, feature-flag stratification, and boundary sampling contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workflow_id",
+    "window",
+    "cohort",
+    "wait_alert_threshold_ms",
+    "pair_filter",
+    "sampling_policy",
+    "boundaries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "panoramic.mapping.v1"
+    },
+    "workflow_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window": {
+      "type": "string",
+      "enum": ["15m", "1h", "24h", "7d"]
+    },
+    "anchor_commit": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "cohort": {
+      "type": "string",
+      "enum": ["operational", "control", "all"]
+    },
+    "feature_flag": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["key", "variant"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "variant": { "type": "string", "minLength": 1 },
+        "stratified_min_spans_per_sec": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "wait_alert_threshold_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "pair_filter": {
+      "type": "string",
+      "enum": ["open_or_error", "open_only", "all"]
+    },
+    "sampling_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seam_errors_pct", "open_pairs_pct", "happy_path_pct", "mode"],
+      "properties": {
+        "seam_errors_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "open_pairs_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "happy_path_pct": { "type": "number", "minimum": 1, "maximum": 100 },
+        "mode": {
+          "type": "string",
+          "enum": ["boundary_bound_tail_sampling", "stratified_quota", "foqa_near_miss"]
+        }
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["system", "layer", "role", "propagate"],
+        "properties": {
+          "system": { "type": "string", "minLength": 1 },
+          "layer": { "type": "string", "enum": ["L1", "L2", "L3", "L4"] },
+          "role": { "type": "string", "enum": ["ingress", "handoff", "egress", "error"] },
+          "propagate": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}
