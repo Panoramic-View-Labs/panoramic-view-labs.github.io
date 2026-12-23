@@ -76,3 +76,42 @@ description: Communicating intent through blinkenlights in Season 1 runnable wal
   {% endfor %}
 </div>
 {% endfor %}
+
+{% if c.bonus_shorts %}
+<h2>Field Shorts &amp; Live Incident Cuts</h2>
+<p style="color:var(--muted);">Focused 9:16 vertical cuts connecting live system telemetry, CVE remediation discipline, and commit-anchored window diffs.</p>
+<div class="cards" style="grid-template-columns: 1fr; gap: 1.15rem;">
+  {% for sh in c.bonus_shorts %}
+  <article class="card" id="{{ sh.id }}">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; align-items:baseline;">
+      <span class="eyebrow">{{ sh.format_label }} · {{ sh.duration_target }}</span>
+      {% if sh.youtube_id %}
+        <span style="color:var(--ok); font-size:0.85rem; font-weight:600;">Published</span>
+      {% elsif sh.local_video_9x16 %}
+        <span style="color:var(--ok); font-size:0.85rem; font-weight:600;">Recorded (9:16)</span>
+      {% endif %}
+    </div>
+    <h3 style="margin-top:0.35rem;">{{ sh.title }}</h3>
+    <p>{{ sh.summary }}</p>
+    <p style="font-size:0.92rem;"><strong>Blinkenlight Signal:</strong> <code>{{ sh.intent_signal }}</code></p>
+    <pre><code>{{ sh.runnable_cmd }}</code></pre>
+    {% if sh.local_video_9x16 %}
+      <div style="margin:0.85rem 0;">
+        <figure class="demo-video">
+          <video controls preload="metadata" playsinline poster="{{ sh.local_poster | relative_url }}" style="max-width:420px;height:auto;">
+            <source src="{{ sh.local_video_9x16 | relative_url }}" type="video/mp4">
+            Your browser does not support HTML5 video. <a href="{{ sh.local_video_9x16 | relative_url }}">Download 9:16 Short (MP4)</a>.
+          </video>
+          <figcaption class="meta">Recorded 9:16 vertical Short · Narration by Mike Hall (synthesized voice){% if sh.youtube_id %} · <a href="https://youtube.com/shorts/{{ sh.youtube_id }}" target="_blank" rel="noopener">Watch on YouTube Shorts</a>{% endif %}.</figcaption>
+        </figure>
+      </div>
+    {% endif %}
+    <ul>
+      {% for beat in sh.beats %}
+        <li>{{ beat }}</li>
+      {% endfor %}
+    </ul>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}

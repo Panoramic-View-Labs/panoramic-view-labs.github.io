@@ -102,5 +102,17 @@
       "cut_16x9": "assets/video/cuts/ep-08-otel-wg-education-blueprint.16x9.mp4",
       "cut_9x16": "assets/video/cuts/ep-08-otel-wg-education-blueprint.9x16.mp4"
     }
+  ],
+  "bonus_shorts": [
+    {
+      "id": "short-ruby2shell-commit-diff",
+      "title": "Before vs. After Commit: Proof in One Diff (Ruby2Shell CVE Warning)",
+      "duration_target": "51s",
+      "intent_signal": "34befbf diff -> 681 -> 0 errors | Ruby2Shell CVE-2026-132825 (< 4.0.10 -> 4.0.10)",
+      "runnable_cmd": "node scripts/record_chapter_03_short.mjs",
+      "companion_url": "https://panoramicviewlabs.github.io/series/#short-ruby2shell-commit-diff",
+      "cut_9x16": "assets/video/short-ruby2shell-commit-diff.mp4",
+      "poster": "assets/video/short-ruby2shell-commit-diff-poster.png"
+    }
   ]
 }

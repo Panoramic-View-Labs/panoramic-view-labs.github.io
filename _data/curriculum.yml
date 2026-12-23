@@ -175,3 +175,26 @@ seasons:
           - "Review the 5 rules of a plain-language Code of Conduct for cross-team rooms."
           - "Contrast Conway's Law blind spots against peer pairing across heterogeneous queues."
           - "Design the handoff early so grassroots practice becomes permanent team ownership."
+
+bonus_shorts:
+  - id: "short-ruby2shell-commit-diff"
+    title: "Before vs. After Commit: Proof in One Diff (Ruby2Shell CVE Warning)"
+    format_label: "9:16 Vertical Short"
+    duration_target: "51s"
+    intent_signal: "34befbf diff -> 681 -> 0 errors | Ruby2Shell CVE-2026-132825 (< 4.0.10 -> 4.0.10)"
+    companion_url: "https://panoramicviewlabs.github.io/series/#short-ruby2shell-commit-diff"
+    runnable_cmd: "node scripts/record_chapter_03_short.mjs"
+    youtube_id: "qgSSou6a3wQ"
+    local_video_9x16: "/assets/video/short-ruby2shell-commit-diff.mp4"
+    local_poster: "/assets/video/short-ruby2shell-commit-diff-poster.png"
+    summary: >-
+      Green HTTP 200 status checks hide two dangers: silent downstream drops and
+      unpatched runtime or transitive lockfile vulnerabilities like Ruby2Shell
+      (CVE-2026-132825 below Ruby 4.0.10). Follow vendor CVE guidance across
+      interpreters, mirrors, caches, and lockfiles, then verify stability with
+      git-anchored telemetry window diffs.
+    beats:
+      - "Expose why HTTP 200 and Gemfile scanners miss runtime CVEs like Ruby2Shell (< 4.0.10)."
+      - "Follow vendor CVE advisories across CRuby runtimes, gemstash mirrors, .ruby-lsp caches, and npm/pnpm graphs."
+      - "Compare live baseline vs. candidate telemetry windows across anchor commit 34befbf (681 -> 0 errors)."
+      - "Confirm 9/9 active Ruby bundles pass bundle-audit with Dependabot reduced from 32 (1 critical) to 7 (0 critical)."

@@ -61,6 +61,12 @@ layout: null
     <loc>{{ '/series/' | absolute_url }}</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <video:video>
+      <video:thumbnail_loc>{{ '/assets/video/short-ruby2shell-commit-diff-poster.png' | absolute_url }}</video:thumbnail_loc>
+      <video:title>Before vs. After Commit: Proof in One Diff (Ruby2Shell CVE Warning)</video:title>
+      <video:description>Follow CVE guidance across CRuby runtimes (Ruby2Shell CVE-2026-132825), local mirrors, caches, and lockfiles, then verify post-commit stability with git-anchored Panoramic View telemetry diffs.</video:description>
+      <video:content_loc>{{ '/assets/video/short-ruby2shell-commit-diff.mp4' | absolute_url }}</video:content_loc>
+    </video:video>
   </url>
   <url>
     <loc>{{ '/viewer/' | absolute_url }}</loc>
