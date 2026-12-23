@@ -88,6 +88,12 @@ layout: null
     <loc>{{ '/phalanx/' | absolute_url }}</loc>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
+    <video:video>
+      <video:thumbnail_loc>{{ '/assets/video/phalanx-duel-layer-telemetry-poster.png' | absolute_url }}</video:thumbnail_loc>
+      <video:title>Deriving a Phalanx Duel Board &amp; Bot MCTS Decisions From Layer Telemetry</video:title>
+      <video:description>Event-sourced 2x4 dual-player board reconstruction, pre-commit MCTS bot decision scoring, MatchActor gate rejection, and 682 real playthrough telemetry events.</video:description>
+      <video:content_loc>{{ '/assets/video/phalanx-duel-layer-telemetry-16x9.mp4' | absolute_url }}</video:content_loc>
+    </video:video>
   </url>
   <url>
     <loc>{{ '/cookbook/' | absolute_url }}</loc>

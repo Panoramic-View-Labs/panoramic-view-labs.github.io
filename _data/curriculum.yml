@@ -219,3 +219,25 @@ bonus_shorts:
       - "Propagate feature_flag.variant across async queues with stratified per-variant quotas and NO DATA honesty."
       - "Filter L1-L4 processes, time windows, and anchor commits inside /mapper/ to generate OTel YAML and SQL."
       - "Stream 53 live production nodes from localhost:32000 into static /4d-plus/ over loopback CORS."
+
+  - id: "short-phalanx-duel-board-derived"
+    title: "Deriving a Phalanx Duel Board & Bot MCTS Decisions Purely From Telemetry"
+    format_label: "16:9 Demo + 9:16 Short"
+    duration_target: "56s / 34s"
+    intent_signal: "682 real MatchActor + computeBotAction events folded -> P1 LP=20, P0 LP=17, 16 board slots"
+    companion_url: "https://panoramicviewlabs.github.io/phalanx/"
+    runnable_cmd: "node scripts/record_chapter_05_phalanx_duel.mjs"
+    youtube_id: null
+    local_video_16x9: "/assets/video/phalanx-duel-layer-telemetry-16x9.mp4"
+    local_video_9x16: "/assets/video/short-phalanx-duel-board-derived-9x16.mp4"
+    local_poster: "/assets/video/short-phalanx-duel-board-derived-poster.png"
+    summary: >-
+      Shows live Phalanx Duel telemetry pulsing across Client/Bot Brain, MatchActor
+      validateAction gate, Engine State Machine + MCTS, and PostgreSQL ledger while
+      deriving both players' 2x4 boards, destroyed cards, and lifepoints strictly from
+      682 folded real telemetry events. Companion article at just3ws.com.
+    beats:
+      - "Start from blank 2x4 player silhouettes with zero cached internal GameState."
+      - "Emit MCTS candidate scores in bot.decision telemetry before MatchActor commits."
+      - "Fold 682 real engine events across nested phases to derive exact board slots and LP deltas."
+      - "Connect mechanical telemetry signals back to Stated Narrative vs. Observed Tension."

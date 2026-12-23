@@ -14,12 +14,25 @@ description: "Watch telemetry pulse across Phalanx Duel's 4 layers to derive pla
   </p>
   <div class="cta-row">
     <a class="btn primary" href="#phalanxVisualizer">Jump to Live Playthrough</a>
+    <a class="btn" href="#phalanx-video-heading">Watch 16:9 Demo + Short</a>
+    <a class="btn" href="https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html" target="_blank" rel="noopener">Read Companion Essay</a>
     <a class="btn" href="{{ '/4d-plus/' | relative_url }}">Back to 4D+ Orbit</a>
-    <a class="btn" href="{{ '/viewer/?preset=phalanx' | relative_url }}">Inspect Phalanx Control Cohort</a>
   </div>
 </section>
 
 <div id="phalanxVisualizer"></div>
+
+<section class="video-stage" aria-labelledby="phalanx-video-heading">
+  <h2 id="phalanx-video-heading" style="margin-top:0;">Video Walkthrough: Deriving a Phalanx Duel Board From Layer Telemetry</h2>
+  <p class="section-lead">Follow a live playthrough from blank `2x4` silhouettes through MCTS bot decisions, gate interrupts, combat cascade overflow, and 682 folded real MatchActor records.</p>
+  <figure class="demo-video">
+    <video controls preload="metadata" playsinline poster="{{ '/assets/video/phalanx-duel-layer-telemetry-poster.png' | relative_url }}">
+      <source src="{{ '/assets/video/phalanx-duel-layer-telemetry-16x9.mp4' | relative_url }}" type="video/mp4">
+      Your browser does not support HTML5 video. <a href="{{ '/assets/video/phalanx-duel-layer-telemetry-16x9.mp4' | relative_url }}">Download 16:9 Walkthrough (MP4)</a>.
+    </video>
+    <figcaption class="meta">16:9 Deep Dive (56s) · <a href="{{ '/assets/video/short-phalanx-duel-board-derived-9x16.mp4' | relative_url }}">Vertical 9:16 Short Cut (MP4)</a> · <a href="https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html" target="_blank" rel="noopener">Companion Essay on just3ws.com</a> · Narration by Mike Hall (synthesized voice).</figcaption>
+  </figure>
+</section>
 
 <section aria-labelledby="phalanx-how-heading">
   <h2 id="phalanx-how-heading">How This Telemetry Map Works Without Cheating</h2>

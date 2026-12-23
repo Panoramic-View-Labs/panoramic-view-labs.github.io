@@ -123,6 +123,17 @@
       "companion_url": "https://panoramicviewlabs.github.io/mapper/",
       "cut_9x16": "assets/video/short-4d-mapper-gear-sampling.mp4",
       "poster": "assets/video/short-4d-mapper-gear-sampling-poster.png"
+    },
+    {
+      "id": "short-phalanx-duel-board-derived",
+      "title": "Deriving a Phalanx Duel Board & Bot MCTS Decisions Purely From Telemetry",
+      "duration_target": "56s / 34s",
+      "intent_signal": "682 real MatchActor + bot.decision events folded -> P1 LP=20, P0 LP=17",
+      "runnable_cmd": "node scripts/record_chapter_05_phalanx_duel.mjs",
+      "companion_url": "https://panoramicviewlabs.github.io/phalanx/",
+      "cut_16x9": "assets/video/phalanx-duel-layer-telemetry-16x9.mp4",
+      "cut_9x16": "assets/video/short-phalanx-duel-board-derived-9x16.mp4",
+      "poster": "assets/video/short-phalanx-duel-board-derived-poster.png"
     }
   ]
 }
