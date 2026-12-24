@@ -121,6 +121,14 @@
           "narrative": {
             "$ref": "#/$defs/narrative_contract"
           },
+          "parent_asset_id": {
+            "type": ["string", "null"],
+            "minLength": 1
+          },
+          "composes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
           "sources": {
             "type": "array",
             "items": {
@@ -151,6 +159,14 @@
         "stated_purpose": { "type": "string", "minLength": 1 },
         "promise": { "type": "string", "minLength": 1 },
         "consequence_if_broken": { "type": ["string", "null"], "minLength": 1 },
+        "assumptions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "non_goals": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
         "acceptable_interrupts": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
