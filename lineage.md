@@ -135,6 +135,7 @@ image: /assets/images/og-learn.png
         <li><a href="https://www.just3ws.com/2026/08/30/hunting-the-4-percent-defect-rails-cookie-overflow.html" target="_blank" rel="noopener">Restoring a Hidden 4% of Customer Applications</a> (HTTP 200 middleware drop)</li>
         <li><a href="https://www.just3ws.com/ai/2026/08/30/rolling-out-opentelemetry-in-the-real-world/" target="_blank" rel="noopener">Rolling Out OpenTelemetry in the Real World: Rails to Mainframe</a></li>
         <li><a href="https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html" target="_blank" rel="noopener">Deriving a Game Board and Bot Decisions Purely From Telemetry</a></li>
+        <li><a href="https://www.just3ws.com/2026/12/23/mapping-reality-with-pavel-causal-sweeps-and-narrative-diffs.html" target="_blank" rel="noopener">Mapping Reality With Pavel: Causal Sweeps, Narrative Contracts &amp; Season 2</a></li>
       </ul>
     </article>
     <article class="card">

@@ -176,6 +176,89 @@ seasons:
           - "Contrast Conway's Law blind spots against peer pairing across heterogeneous queues."
           - "Design the handoff early so grassroots practice becomes permanent team ownership."
 
+  - id: "season-2"
+    name: "Season 2: Causal Sweeps, Tail Sampling & Narrative Diffs"
+    description: >-
+      Wave 5-6 runnable labs proving causal ordering, dead-man timeout sweeping,
+      gear-aligned tail sampling, and static-vs-runtime DFG conformance with
+      panoramic diff (run `make season-2` inside panoramicviewlabs/spec).
+    episodes:
+      - id: "s2-ep-01-causal-transition-seams"
+        episode_number: 1
+        title: "S2E1: Causal Ordering, Transition Seams & OTel Span Links"
+        short_title: "Locking State Commits to Next-State Ingress"
+        format_label: "Runnable Lab + Diff"
+        duration_target: "5m"
+        intent_signal: "causal_seq monotonic order + OTel Span Links across fan-in"
+        companion_url: "https://panoramicviewlabs.github.io/sensemaking/"
+        runnable_cmd: "make season-2"
+        youtube_id: null
+        summary: >-
+          Eliminate gaps between states by emitting State A transition completion
+          coupled atomically to State B ingress, and linking N:1 fan-in joins via
+          W3C OTel Span Links.
+        beats:
+          - "Bind monotonic causal_seq across async queues and subprocess hops."
+          - "Keep 1:1 pair_id ownership inside each branch while sharing correlation_id."
+          - "Verify paired transition commits in S2E1 without orphaned intermediate states."
+
+      - id: "s2-ep-02-dead-man-timeout-sweeper"
+        episode_number: 2
+        title: "S2E2: Closing Silent Hangs With the Dead-Man Timeout Sweeper"
+        short_title: "Why Workers Die Quietly, and How Sweeper Closes the Pair"
+        format_label: "Runnable Lab"
+        duration_target: "4m"
+        intent_signal: "panoramic sweep -ttl -> boundary.dead_man_timeout (idempotent)"
+        companion_url: "https://panoramicviewlabs.github.io/gates-and-waits/"
+        runnable_cmd: "panoramic sweep -file examples/proof-lab/bundle.jsonl -ttl 1m"
+        youtube_id: null
+        summary: >-
+          When an OOM kill or node crash prevents a worker from ever running its
+          finally block, panoramic sweep expires open ingress pairs past -ttl into
+          auditable timeout interrupts.
+        beats:
+          - "Scan panoramic.v_open_pairs or JSONL streams for stale unclosed ingress markers."
+          - "Emit schema-valid boundary.role=interrupt records cleanly."
+          - "Confirm idempotent 0 open pairs on re-sweep."
+
+      - id: "s2-ep-03-gear-tail-sampling"
+        episode_number: 3
+        title: "S2E3: Gear-Ratio Sampling, Feature Flags & Collector Retention"
+        short_title: "Stop Letting 1% Outer Head Sampling Erase Inner Bugs"
+        format_label: "Interactive Simulator + Lab"
+        duration_target: "5m"
+        intent_signal: "retain-control-cohort (100%) + retain-non-ok-outcomes (100%)"
+        companion_url: "https://panoramicviewlabs.github.io/mapper/"
+        runnable_cmd: "open https://panoramicviewlabs.github.io/mapper/"
+        youtube_id: null
+        summary: >-
+          See why head sampling tied to slow outer tiers hides rare inner-worker
+          defects inside canary flags, and deploy Collector tail policies that keep
+          100% of control cohorts and open seams.
+        beats:
+          - "Simulate 24:1 outer-to-inner step-down aliasing in /mapper/."
+          - "Quarantine feature_flag.variant cohorts to avoid mixed latency baselines."
+          - "Audit examples/zero-sdk/otel-collector-tail.yaml before promoting rules."
+
+      - id: "s2-ep-04-narrative-diff-pavel"
+        episode_number: 4
+        title: "S2E4: Narrative Contracts, Assumptions & panoramic diff"
+        short_title: "Checking Code Promise vs. Live Signal Tension"
+        format_label: "Runnable Lab + CLI"
+        duration_target: "6m"
+        intent_signal: "panoramic diff -> matched_nodes / dead_branches / shadow_paths / open_pairs"
+        companion_url: "https://panoramicviewlabs.github.io/lineage/"
+        runnable_cmd: "panoramic diff -catalog docs/observability/panoramic.catalog.v1.json -events match.jsonl"
+        youtube_id: null
+        summary: >-
+          Bind stated reasons, goals, assumptions, and non-goals directly onto
+          composable process nodes, then run panoramic diff against live telemetry
+          to expose dead branches, shadow paths, and broken promises.
+        beats:
+          - "Author nested narrative contracts with assumptions and composes links."
+          - "Match runtime workflow_id, node_id, and narrative_ref against static catalogs."
+          - "Dogfood panoramic diff over Phalanx Duel (682 events) and media-pipeline."
+
 bonus_shorts:
   - id: "short-ruby2shell-commit-diff"
     title: "Before vs. After Commit: Proof in One Diff (Ruby2Shell CVE Warning)"
