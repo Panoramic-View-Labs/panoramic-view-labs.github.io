@@ -12,7 +12,8 @@ image: /assets/images/og-learn.png
     Panoramic View Labs compresses lessons that took years to form across production <code>.NET</code> and Rails monoliths, Aspect-Oriented Programming (AOP), Michael Feathers' characterization seams, OpenTelemetry Working Groups, and deterministic game replay. Use this map to jump directly to the field essays on <a href="https://www.just3ws.com/panoramic-view/" target="_blank" rel="noopener">just3ws.com</a> and match each idea to a live demo here.
   </p>
   <div class="cta-row">
-    <a class="btn primary" href="{{ '/learn/' | relative_url }}">Start the 4-Step Learner Path</a>
+    <a class="btn primary" href="{{ '/concepts/' | relative_url }}">Concepts &amp; Definitions Matrix</a>
+    <a class="btn" href="{{ '/learn/' | relative_url }}">Start the 4-Step Learner Path</a>
     <a class="btn" href="{{ '/phalanx/' | relative_url }}">Open Phalanx Layer Telemetry</a>
     <a class="btn" href="{{ '/with-vs-without/' | relative_url }}">See the 4% Drop Proof</a>
   </div>
