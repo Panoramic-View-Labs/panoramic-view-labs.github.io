@@ -70,6 +70,8 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
         <input id="narrativePromiseInput" type="text" value="" style="background:#0b0911; color:var(--text); border:1px solid var(--border); border-radius:6px; min-block-size:44px; padding:0.45rem 0.6rem; font-size:0.86rem; width:100%;" />
       </label>
       <p id="narrativeConsequenceText" style="margin:0; font-size:0.83rem; color:var(--soft);"></p>
+      <p id="narrativeAssumptionsText" style="margin:0.4rem 0 0; font-size:0.82rem; color:var(--muted);"></p>
+      <p id="narrativeNonGoalsText" style="margin:0.25rem 0 0; font-size:0.8rem; color:var(--soft);"></p>
     </div>
     <div style="background:#12101a; border:1px solid var(--border); border-radius:10px; padding:0.85rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem;">
       <div>
@@ -131,6 +133,8 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
       stated_purpose: "Carry an applicant safely through wizard step 4 so submitted signatures persist cleanly instead of failing silently on client cookies.",
       promise: "Every step-4 submission closes its 1:1 boundary pair into DynamoDB/PostgreSQL storage before gateway HTTP 200 reports success.",
       consequence_if_broken: "Applicants with >4 KB headers see green pages while losing signed checkout applications.",
+      assumptions: ["Client session payload stays under 4 KB Rack/cookie limit or spills cleanly to DynamoDB/PostgreSQL."],
+      non_goals: ["Gateway HTTP 200 alone does not prove downstream step persistence."],
       acceptable_interrupts: ["human_cancel"],
       dialogue_prompt: "Run-case-silent-drop returned HTTP 200 yet left pair-case-drop open. Is the Rack 4 KB cookie guard still dropping sessions without a fail-closed error, or did step 4 move async?"
     },
@@ -171,6 +175,8 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
       stated_purpose: "Verify combat turn resolution deterministically under synthetic reference control probes.",
       promise: "Every turn.action WebSocket ingress pairs 1:1 with deterministic PostgreSQL match action egress in <10 ms.",
       consequence_if_broken: "Desynchronized turn state between WebSocket transport and persistent combat ledger.",
+      assumptions: ["Engine math runs deterministically from declared seed without hidden RNG.", "MatchActor preserves payload & narrative_ref across events."],
+      non_goals: ["Telemetry streams never leak hidden opponent deck order."],
       acceptable_interrupts: ["human_cancel"],
       dialogue_prompt: "Keep Phalanx reference tracer in cohort=control; check turn latency regressions between commits."
     },
@@ -332,6 +338,8 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
   const narrativePurposeInput = document.getElementById("narrativePurposeInput");
   const narrativePromiseInput = document.getElementById("narrativePromiseInput");
   const narrativeConsequenceText = document.getElementById("narrativeConsequenceText");
+  const narrativeAssumptionsText = document.getElementById("narrativeAssumptionsText");
+  const narrativeNonGoalsText = document.getElementById("narrativeNonGoalsText");
   const narrativeTensionBadge = document.getElementById("narrativeTensionBadge");
   const narrativeHeadline = document.getElementById("narrativeHeadline");
   const narrativeObservedSummary = document.getElementById("narrativeObservedSummary");
@@ -348,6 +356,12 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
     narrativePromiseInput.value = activeNarrative.promise || "";
     narrativeConsequenceText.textContent = activeNarrative.consequence_if_broken
       ? `Consequence if broken: ${activeNarrative.consequence_if_broken}`
+      : "";
+    narrativeAssumptionsText.textContent = Array.isArray(activeNarrative.assumptions) && activeNarrative.assumptions.length
+      ? `Assumptions: ${activeNarrative.assumptions.join(" | ")}`
+      : "";
+    narrativeNonGoalsText.textContent = Array.isArray(activeNarrative.non_goals) && activeNarrative.non_goals.length
+      ? `Non-goals: ${activeNarrative.non_goals.join(" | ")}`
       : "";
   }
 
@@ -504,7 +518,7 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
             : "var(--gold)";
       narrativeObservedSummary.textContent = tension.observedSummary;
       narrativeDialoguePrompt.textContent = tension.dialoguePrompt;
-      const narrativeRefs = [...new Set(events.map((e) => e.narrative_ref).filter(Boolean))];
+      const narrativeRefs = [...new Set(events.map((e) => e.narrative_ref || e.extensions?.narrative_ref).filter(Boolean))];
       narrativeRefMeta.textContent = `narrative_ref=${narrativeRefs[0] || effectiveNarrative.narrative_id || "inline"} · cohort=${cohort}`;
       lastTensionBrief = {
         schema_version: "panoramic.narrative_tension.v1",
@@ -672,6 +686,15 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
     setActivePreset("mixed");
     applyNarrativeInputs(PRESET_NARRATIVES["mixed"]);
     loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], initialCohort);
+  } else if (initialPreset === "media") {
+    setActivePreset("media");
+    applyNarrativeInputs(PRESET_NARRATIVES["media"]);
+    loadPreset([...MEDIA_LINES, ...GATE_LINES], initialCohort);
+  } else if (initialPreset === "phalanx") {
+    const phalanxCohort = params.has("cohort") ? initialCohort : "control";
+    setActivePreset("phalanx");
+    applyNarrativeInputs(PRESET_NARRATIVES["phalanx"]);
+    loadPreset(PHALANX_LINES, phalanxCohort);
   } else {
     setActivePreset("showcase");
     applyNarrativeInputs(PRESET_NARRATIVES["showcase"]);
