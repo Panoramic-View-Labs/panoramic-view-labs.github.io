@@ -136,6 +136,8 @@ image: /assets/images/og-learn.png
         <li><a href="https://www.just3ws.com/ai/2026/08/30/rolling-out-opentelemetry-in-the-real-world/" target="_blank" rel="noopener">Rolling Out OpenTelemetry in the Real World: Rails to Mainframe</a></li>
         <li><a href="https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html" target="_blank" rel="noopener">Deriving a Game Board and Bot Decisions Purely From Telemetry</a></li>
         <li><a href="https://www.just3ws.com/2026/12/23/mapping-reality-with-pavel-causal-sweeps-and-narrative-diffs.html" target="_blank" rel="noopener">Mapping Reality With Pavel: Causal Sweeps, Narrative Contracts &amp; Season 2</a></li>
+        <li><a href="https://www.just3ws.com/2026/12/23/nfrs-slis-slos-dora-devex-goodhart-and-jevons-paradox.html" target="_blank" rel="noopener">NFRs, SLIs, SLOs, OKRs, DORA, and DevEx: Goodhart's Law and Jevons Paradox</a></li>
+        <li><a href="https://www.just3ws.com/2026/12/23/wu-wei-cook-ding-katas-koans-and-the-importance-of-understanding.html" target="_blank" rel="noopener">Wu Wei, Cook Ding, Katas, Koans, and the Importance of Understanding</a></li>
       </ul>
     </article>
     <article class="card">
@@ -208,6 +210,21 @@ image: /assets/images/og-learn.png
           <td><strong>Unit Economics</strong></td>
           <td>FinOps Foundation</td>
           <td><a href="https://www.finops.org/framework/" target="_blank" rel="noopener">FinOps Framework</a> &amp; <a href="https://framework.finops.org/framework/capabilities/unit-economics/" target="_blank" rel="noopener">Unit Economics Capability</a></td>
+        </tr>
+        <tr>
+          <td><strong>SLIs, SLOs &amp; Delivery (DORA / DevEx)</strong></td>
+          <td>Google SRE, DORA, Noda, Forsgren, Storey &amp; Greiler</td>
+          <td><a href="https://sre.google/sre-book/service-level-objectives/" target="_blank" rel="noopener">Google SRE Book Ch. 4</a>, <a href="https://dora.dev/" target="_blank" rel="noopener">dora.dev</a>, &amp; <a href="https://queue.acm.org/detail.cfm?id=3595878" target="_blank" rel="noopener">ACM Queue DevEx Paper</a></td>
+        </tr>
+        <tr>
+          <td><strong>Goodhart's Law &amp; Jevons Paradox</strong></td>
+          <td>Charles Goodhart (1975), Marilyn Strathern (1997), William Stanley Jevons (1865)</td>
+          <td><em>Problems of Monetary Management</em> (1975), <em>'Improving ratings'</em> (1997), &amp; <em>The Coal Question</em> (1865)</td>
+        </tr>
+        <tr>
+          <td><strong>Cook Ding, Wu Wei &amp; Code Katas</strong></td>
+          <td>Zhuang Zhou, Lin Yutang (1960), Dave Thomas</td>
+          <td><a href="https://ctext.org/zhuangzi/nourishing-the-lord-of-life" target="_blank" rel="noopener">Zhuangzi Ch. 3 (Chinese Text Project)</a>, <em>The Importance of Understanding</em> (1960), &amp; <a href="https://codekata.com/" target="_blank" rel="noopener">codekata.com</a></td>
         </tr>
       </tbody>
     </table>

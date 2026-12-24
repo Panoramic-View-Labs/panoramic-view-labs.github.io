@@ -54,4 +54,4 @@ panoramic gates stamp \
   --sink panoramic-evidence.jsonl
 ```
 
-Load streams directly into [Live Viewer]({{ '/viewer/' | relative_url }}) or PostgreSQL (`panoramic ingest-pg`) to rank wait bottlenecks alongside machine traces.
+Load streams directly into [Live Viewer]({{ '/viewer/' | relative_url }}) or PostgreSQL (`panoramic ingest-pg`) to rank wait bottlenecks alongside machine traces. For how Gates and Waits connect DORA, DevEx, SLIs/SLOs, and OKRs without triggering Goodhart's Law or Jevons Paradox, see [NFRs, SLIs, SLOs, OKRs, DORA, and DevEx on just3ws.com](https://www.just3ws.com/2026/12/23/nfrs-slis-slos-dora-devex-goodhart-and-jevons-paradox.html).
