@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Concepts & Definitions: Clusters, Synthesis & Primary Sources"
-description: "Discrete definitions grouped into five coherent clusters across NFRs, SLIs/SLOs/SLAs, KPIs/OKRs, DORA/DevEx, Goodhart's Law, Jevons Paradox, Daoism/Wu Wei/Cook Ding, katas, koans, and architectural seams."
+description: "Discrete definitions grouped into six coherent clusters across NFRs, SLIs/SLOs/SLAs, KPIs/OKRs, DORA/DevEx, Goodhart's Law, Jevons Paradox, Daoism/Wu Wei/Cook Ding, architectural seams, and socio-technical topologies."
 image: /assets/images/og-learn.png
 ---
 
@@ -9,24 +9,26 @@ image: /assets/images/og-learn.png
   <p class="eyebrow">Clustered Reference · Definitions &amp; Synthesis</p>
   <h1>Core Concepts, Grouped by Cluster</h1>
   <p class="lede">
-    Technical terms blur together when reliability metrics, management targets, AI paradoxes, and craft philosophy get mashed into one slide. Below, twenty-six discrete topics are broken out into five clusters, showing how each group reinforces the others across <a href="{{ '/' | relative_url }}">Panoramic View Labs</a>.
+    Technical terms blur together when reliability metrics, management targets, AI paradoxes, craft philosophy, and socio-technical system laws get mashed into one slide. Below, thirty-five discrete topics are broken out into six clusters, showing how each group reinforces the others across <a href="{{ '/' | relative_url }}">Panoramic View Labs</a>.
   </p>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/lineage/' | relative_url }}">Browse Essays &amp; Primary Sources</a>
     <a class="btn" href="{{ '/gates-and-waits/' | relative_url }}">Gates &amp; Waits Mechanics</a>
     <a class="btn" href="https://www.just3ws.com/2026/12/23/nfrs-slis-slos-dora-devex-goodhart-and-jevons-paradox.html" target="_blank" rel="noopener">Metrics Essay</a>
     <a class="btn" href="https://www.just3ws.com/2026/12/23/wu-wei-cook-ding-katas-koans-and-the-importance-of-understanding.html" target="_blank" rel="noopener">Cook Ding Essay</a>
+    <a class="btn" href="https://www.just3ws.com/2026/12/23/sociotechnical-topologies-system-laws-and-flow-constraints.html" target="_blank" rel="noopener">Topologies Essay</a>
   </div>
 </section>
 
 <nav aria-label="Concept clusters" class="card" style="margin-bottom: 1.5rem;">
-  <p class="card-tag">Five Clusters</p>
+  <p class="card-tag">Six Clusters</p>
   <p style="margin:0;">
     <a href="#cluster-reliability">1. Reliability Stack (NFR, SLI, SLO, SLA)</a> ·
     <a href="#cluster-delivery">2. Delivery &amp; Strategy (KPI, OKR, DORA, DevEx)</a> ·
     <a href="#cluster-paradoxes">3. Systemic Paradoxes &amp; Truths (Goodhart, Jevons, POSIWID)</a> ·
     <a href="#cluster-craft">4. Craft Philosophy &amp; Attention (Wu Wei, Cook Ding, Kata, Koan)</a> ·
-    <a href="#cluster-seams">5. Architectural Seams &amp; Composable Observation</a>
+    <a href="#cluster-seams">5. Architectural Seams &amp; Composable Observation</a> ·
+    <a href="#cluster-sociotechnical">6. Socio-Technical Topologies, System Laws &amp; Flow Constraints</a>
   </p>
 </nav>
 
@@ -254,6 +256,71 @@ image: /assets/images/og-learn.png
           <td><strong>Trace -&gt; Span -&gt; Boundary Pair</strong></td>
           <td>Recursive process composition: root <code>journey_id</code> contains nested <code>run_id</code> / <code>parent_run_id</code> calls, each owning <code>1:1</code> <code>boundary_pair_id</code> closures and optional <code>assumptions</code>.</td>
           <td>Verified live with <code>panoramic verify catalog</code> and <code>panoramic diff</code> across Phalanx Duel and media-pipeline.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="cluster-sociotechnical" aria-labelledby="cluster-sociotechnical-h">
+  <h2 id="cluster-sociotechnical-h">Cluster 6: Socio-Technical Topologies, System Laws &amp; Flow Constraints</h2>
+  <p class="section-lead">
+    <strong>Cluster Synthesis:</strong> Reliability targets and seams always live inside human organizations and mathematical flow limits. Synthesizing Conway's Law, Team Topologies, Hyrum's Law, Chesterton's Fence, Gall's Law, Ashby's Requisite Variety, Little's Law, and Cynefin prevents teams from shipping brittle org charts or scaling queues blindly. Companion essays: <a href="https://www.just3ws.com/2026/12/23/sociotechnical-topologies-system-laws-and-flow-constraints.html" target="_blank" rel="noopener">Socio-Technical Topologies &amp; Flow Constraints</a>, <a href="https://www.just3ws.com/ai/2026/08/20/system-cartography-part-6-staffing-the-topology/" target="_blank" rel="noopener">Staffing the Topology</a>, and <a href="https://www.just3ws.com/ai/2026/08/30/conways-law-in-the-trenches-growth-vs-enablement/" target="_blank" rel="noopener">Conway's Law in the Trenches</a>.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Discrete Concept</th>
+          <th>Precise Definition</th>
+          <th>Live Artifacts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Conway's Law &amp; Inverse Conway Manoeuvre</strong></td>
+          <td>Systems copy the communication structures of the organizations that design them (Conway, 1968). The Inverse Conway Manoeuvre (LeRoy &amp; Simons, 2010) intentionally reshapes team ownership around desired architectural boundaries before writing code.</td>
+          <td>Organizes <code>zdots</code>, <code>media-pipeline</code>, and <code>phalanxduel</code> around explicit bounded domains and decoupled platform contracts instead of accidental repo sprawl.</td>
+        </tr>
+        <tr>
+          <td><strong>Team Topologies (4 Types, 3 Modes &amp; Cognitive Load)</strong></td>
+          <td>Skelton &amp; Pais model four team topologies (<code>Stream-aligned</code>, <code>Enabling</code>, <code>Complicated Subsystem</code>, <code>Platform</code>) connected by three interaction modes (<code>Collaboration</code>, <code>X-as-a-Service</code>, <code>Facilitating</code>) to cap team cognitive load (<a href="https://teamtopologies.com" target="_blank" rel="noopener">teamtopologies.com</a>).</td>
+          <td>Maps product lanes (Growth vs. Enablement), specialist Z3 formal verification or media DSP work (Complicated Subsystem), and <code>zdots-core</code> / telemetry pipelines (Platform via X-as-a-Service).</td>
+        </tr>
+        <tr>
+          <td><strong>DDD Bounded Contexts &amp; Context Maps</strong></td>
+          <td>Eric Evans's explicit semantic boundaries within which a ubiquitous language and domain model hold unambiguously, paired with Context Maps (<code>Anti-Corruption Layer</code>, <code>Published Language</code>, <code>Conformist</code>) across boundaries (<a href="https://www.domainlanguage.com/ddd/" target="_blank" rel="noopener">Domain Language</a>).</td>
+          <td>Separates <code>domain/media-operations</code>, <code>domain/transcription</code>, and <code>domain/phalanx-match-engine</code> in <code>panoramic.catalog</code> with schema contracts at every cross-domain handoff.</td>
+        </tr>
+        <tr>
+          <td><strong>Hyrum's Law</strong></td>
+          <td>With enough consumers of an interface, every observable behavior of the implementation (timing, ordering, error strings, side effects) becomes a de facto contract someone depends on (<a href="https://www.hyrumslaw.com/" target="_blank" rel="noopener">hyrumslaw.com</a>).</td>
+          <td>Makes unmapped implicit coupling visible as live telemetry dependencies so teams introduce an explicit <code>boundary_pair_id</code> ACL before refactoring internals.</td>
+        </tr>
+        <tr>
+          <td><strong>Chesterton's Fence</strong></td>
+          <td>Never remove or bypass an existing constraint, check, or legacy guard until you can articulate the original failure mode or invariant it was built to hold back.</td>
+          <td>Formalized operationally in <code>zdots</code> as <code>Snake in a Can</code> and <code>The Schrute Test</code>, reinforced by <code>narrative.non_goals</code> and <code>assumptions</code> in process manifests.</td>
+        </tr>
+        <tr>
+          <td><strong>Gall's Law</strong></td>
+          <td>A complex system that works invariably evolved from a simple system that worked; complex systems designed from scratch never work and cannot simply be patched into working.</td>
+          <td>Drives Panoramic View's progressive adoption ladder from Zero-SDK trace seams through the 4-Stage Proof Lab to Season 2 runtime narrative reconciliation.</td>
+        </tr>
+        <tr>
+          <td><strong>Ashby's Law of Requisite Variety</strong></td>
+          <td>A regulator can absorb at most as much variety (states and disturbances) as the controller itself can represent and distinguish cleanly.</td>
+          <td>Requires telemetry taxonomies (<code>ingress</code>, <code>egress</code>, <code>handoff</code>, <code>gate</code>, <code>checkpoint</code>, <code>interrupt</code>, <code>error</code>) and tail sampling tuned to the fastest causal path rather than blind drop-rates.</td>
+        </tr>
+        <tr>
+          <td><strong>Theory of Constraints &amp; Little's Law (<code>L = &lambda; &middot; W</code>)</strong></td>
+          <td>System throughput obeys the narrowest bottleneck (Goldratt), while average items in process (<code>L</code>) equal arrival rate (<code>&lambda;</code>) times average cycle time (<code>W</code>).</td>
+          <td>Explicitly bounds Solid Queue lane concurrency (<code>WIP=1</code> round-robin rings) and YouTube quota ledgers in <code>media-pipeline</code> so work-in-process never outruns verification capacity.</td>
+        </tr>
+        <tr>
+          <td><strong>Cynefin Framework &amp; Second-Order Cybernetics</strong></td>
+          <td>Dave Snowden's sensemaking domains distinguish <code>Clear</code> and <code>Complicated</code> determinism from <code>Complex</code> emergence and <code>Chaotic</code> response (<a href="https://thecynefin.co/about-us/about-cynefin-framework/" target="_blank" rel="noopener">The Cynefin Co</a>), while second-order cybernetics places the observer inside the loop.</td>
+          <td>Separates deterministic invariants (Z3 proofs, SHA digests, gates) from complex socio-technical sensemaking where Pavel, human operators, and handoff records co-evolve the model.</td>
         </tr>
       </tbody>
     </table>

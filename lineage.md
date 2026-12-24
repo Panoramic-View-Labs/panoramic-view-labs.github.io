@@ -139,6 +139,9 @@ image: /assets/images/og-learn.png
         <li><a href="https://www.just3ws.com/2026/12/23/mapping-reality-with-pavel-causal-sweeps-and-narrative-diffs.html" target="_blank" rel="noopener">Mapping Reality With Pavel: Causal Sweeps, Narrative Contracts &amp; Season 2</a></li>
         <li><a href="https://www.just3ws.com/2026/12/23/nfrs-slis-slos-dora-devex-goodhart-and-jevons-paradox.html" target="_blank" rel="noopener">NFRs, SLIs, SLOs, OKRs, DORA, and DevEx: Goodhart's Law and Jevons Paradox</a></li>
         <li><a href="https://www.just3ws.com/2026/12/23/wu-wei-cook-ding-katas-koans-and-the-importance-of-understanding.html" target="_blank" rel="noopener">Wu Wei, Cook Ding, Katas, Koans, and the Importance of Understanding</a></li>
+        <li><a href="https://www.just3ws.com/2026/12/23/sociotechnical-topologies-system-laws-and-flow-constraints.html" target="_blank" rel="noopener">Socio-Technical Topologies, System Laws, and Flow Constraints</a></li>
+        <li><a href="https://www.just3ws.com/ai/2026/08/20/system-cartography-part-6-staffing-the-topology/" target="_blank" rel="noopener">System Cartography Part 6: Staffing the Topology</a> (Conway's Law &amp; decision density)</li>
+        <li><a href="https://www.just3ws.com/ai/2026/08/30/conways-law-in-the-trenches-growth-vs-enablement/" target="_blank" rel="noopener">Conway's Law in the Trenches: Splitting Growth and Enablement</a></li>
       </ul>
     </article>
     <article class="card">
@@ -226,6 +229,41 @@ image: /assets/images/og-learn.png
           <td><strong>Cook Ding, Wu Wei &amp; Code Katas</strong></td>
           <td>Zhuang Zhou, Lin Yutang (1960), Dave Thomas</td>
           <td><a href="https://ctext.org/zhuangzi/nourishing-the-lord-of-life" target="_blank" rel="noopener">Zhuangzi Ch. 3 (Chinese Text Project)</a>, <em>The Importance of Understanding</em> (1960), &amp; <a href="https://codekata.com/" target="_blank" rel="noopener">codekata.com</a></td>
+        </tr>
+        <tr>
+          <td><strong>Team Topologies &amp; Inverse Conway</strong></td>
+          <td>Matthew Skelton, Manuel Pais, Jonny LeRoy &amp; Matt Simons</td>
+          <td><a href="https://teamtopologies.com" target="_blank" rel="noopener">teamtopologies.com</a> (<em>Team Topologies</em>, IT Revolution Press) &amp; "Architectural Strategy and the Inverse Conway Manoeuvre" (2010)</td>
+        </tr>
+        <tr>
+          <td><strong>Domain-Driven Design &amp; Bounded Contexts</strong></td>
+          <td>Eric Evans</td>
+          <td><a href="https://www.domainlanguage.com/ddd/" target="_blank" rel="noopener">Domain Language DDD Reference</a> (<em>Domain-Driven Design</em>, Addison-Wesley, 2003)</td>
+        </tr>
+        <tr>
+          <td><strong>Hyrum's Law</strong></td>
+          <td>Hyrum Wright</td>
+          <td><a href="https://www.hyrumslaw.com/" target="_blank" rel="noopener">hyrumslaw.com</a> (implicit interface contract law)</td>
+        </tr>
+        <tr>
+          <td><strong>Gall's Law &amp; Chesterton's Fence</strong></td>
+          <td>John Gall &amp; G.K. Chesterton</td>
+          <td><em>Systemantics</em> (1975) &amp; <em>The Thing</em> ("The Drift from Domesticity", 1929)</td>
+        </tr>
+        <tr>
+          <td><strong>Requisite Variety</strong></td>
+          <td>W. Ross Ashby</td>
+          <td><em>An Introduction to Cybernetics</em> (Chapman &amp; Hall, 1956)</td>
+        </tr>
+        <tr>
+          <td><strong>Little's Law &amp; Theory of Constraints</strong></td>
+          <td>John D. C. Little &amp; Eliyahu M. Goldratt</td>
+          <td>"A Proof for the Queuing Formula: <code>L = &lambda;W</code>" (<em>Operations Research</em>, 1961) &amp; <em>The Goal</em> (North River Press, 1984)</td>
+        </tr>
+        <tr>
+          <td><strong>Cynefin &amp; Second-Order Cybernetics</strong></td>
+          <td>Dave Snowden &amp; Heinz von Foerster</td>
+          <td><a href="https://thecynefin.co/about-us/about-cynefin-framework/" target="_blank" rel="noopener">The Cynefin Framework</a> &amp; <em>Observing Systems</em> (Intersystems, 1981)</td>
         </tr>
       </tbody>
     </table>
