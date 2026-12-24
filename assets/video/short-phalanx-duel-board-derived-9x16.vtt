@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.160
+ Watch a game engine think in telemetry. MCTS bot decisions light up target
+
+00:00:06.160 --> 00:00:11.240
+ columns before a single move commits. Every card in this 2x4 Phalanx Duel board
+
+00:00:11.240 --> 00:00:17.880
+ is derived strictly by folding live telemetry events in order. Click real
+
+00:00:17.880 --> 00:00:22.380
+ engine capture to step through 682 nested phase events from an actual 25
+
+00:00:22.380 --> 00:00:29.460
+ turn match. Inspect the live Phalanx Duel telemetry pipeline and narrative
+
+00:00:29.460 --> 00:00:33.520
+ retention tools free at panoramicviewlabs.github.io.
+

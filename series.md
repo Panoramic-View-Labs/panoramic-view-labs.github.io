@@ -23,6 +23,7 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
   <figure class="demo-video">
     <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border);background:#0d1117;">
       <source src="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}" type="video/mp4">
+      <track kind="captions" src="{{ '/assets/video/pvl-concepts-demo.vtt' | relative_url }}" srclang="en" label="English captions" default>
       Your browser does not support HTML5 video. You can <a href="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}">download the demo MP4</a>.
     </video>
     <figcaption class="meta">Narration by Mike Hall (synthesized voice). Recorded via <code>scripts/record_concepts_demo.mjs</code> against live stack telemetry.</figcaption>
@@ -60,6 +61,7 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
         <figure class="demo-video">
           <video controls preload="metadata" playsinline poster="{{ ep.local_poster | relative_url }}">
             <source src="{{ ep.local_video_16x9 | relative_url }}" type="video/mp4">
+            <track kind="captions" src="{{ ep.local_video_16x9 | replace: '.mp4', '.vtt' | relative_url }}" srclang="en" label="English captions" default>
             Your browser does not support HTML5 video. <a href="{{ ep.local_video_16x9 | relative_url }}">Download 16:9 Cut (MP4)</a>.
           </video>
           <figcaption class="meta">Recorded 16:9 episode · {% if ep.local_video_9x16 %}<a href="{{ ep.local_video_9x16 | relative_url }}">Vertical 9:16 Short Cut (MP4)</a> · {% endif %}Narration by Mike Hall (synthesized voice).</figcaption>
@@ -100,6 +102,7 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
         <figure class="demo-video">
           <video class="is-vertical" controls preload="metadata" playsinline poster="{{ sh.local_poster | relative_url }}">
             <source src="{{ sh.local_video_9x16 | relative_url }}" type="video/mp4">
+            <track kind="captions" src="{{ sh.local_video_9x16 | replace: '.mp4', '.vtt' | relative_url }}" srclang="en" label="English captions" default>
             Your browser does not support HTML5 video. <a href="{{ sh.local_video_9x16 | relative_url }}">Download 9:16 Short (MP4)</a>.
           </video>
           <figcaption class="meta">Recorded 9:16 vertical Short · Narration by Mike Hall (synthesized voice){% if sh.youtube_id %} · <a href="https://youtube.com/shorts/{{ sh.youtube_id }}" target="_blank" rel="noopener">Watch on YouTube Shorts</a>{% endif %}.</figcaption>

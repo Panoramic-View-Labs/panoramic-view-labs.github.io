@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.320
+ When a slow outer gateway samples at 1% and an inner worker spins 24 times faster inside a feature flag, outer ticks miss inner faults completely.
+
+00:00:09.820 --> 00:00:11.980
+ You do not store every happy loop.
+
+00:00:12.620 --> 00:00:20.680
+ Bind lightweight markers to meshing seams, propagate flag context across queues, and retain anomalies plus stratified flag cohorts at the tail.
+
+00:00:20.940 --> 00:00:30.240
+ Inside the 4D query mapper, pick your processes, time window, commit fence, and feature flag to generate live OpenTelemetry collector rules, SQL views, and CLI commands.
+
+00:00:30.560 --> 00:00:39.600
+ Connect your running stack straight into the 4D+ dashboard over loopback, projecting 53 live production nodes and open seams without vendor lock-in.
+
+00:00:40.360 --> 00:00:47.160
+ Experiment live with the gear simulator and 4D query mapper at panoramicviewlabs.github.io/mapper/.
+

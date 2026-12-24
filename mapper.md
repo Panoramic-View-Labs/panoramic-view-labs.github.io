@@ -26,6 +26,7 @@ description: "Explore why outer-wheel head sampling hides fast inner failures du
   <figure class="demo-video">
     <video class="is-vertical" controls preload="metadata" playsinline poster="{{ '/assets/video/short-4d-mapper-gear-sampling-poster.png' | relative_url }}">
       <source src="{{ '/assets/video/short-4d-mapper-gear-sampling.mp4' | relative_url }}" type="video/mp4">
+      <track kind="captions" src="{{ '/assets/video/short-4d-mapper-gear-sampling.vtt' | relative_url }}" srclang="en" label="English captions" default>
       Your browser does not support HTML5 video. <a href="{{ '/assets/video/short-4d-mapper-gear-sampling.mp4' | relative_url }}">Download 9:16 Short (MP4)</a>.
     </video>
     <figcaption class="meta">Recorded 9:16 vertical Short against live /mapper/ and /4d-plus/ (53 production nodes streamed over loopback CORS) · Narration by Mike Hall (synthesized voice).</figcaption>

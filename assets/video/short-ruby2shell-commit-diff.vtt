@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.540
+ Green HTTP 200 checks hide two real dangers, silent pipeline drops, and vulnerabilities inside runtimes, local mirrors, and transitive lockfiles.
+
+00:00:09.840 --> 00:00:17.200
+ Ruby2Shell CVE-2026-132825 hits Ruby below 4.0.10 where Gemfile scans do not look.
+
+00:00:17.800 --> 00:00:23.960
+ Follow CVE guidance, patch runtimes, clear caches, and audit lockfiles, then prove the fix in telemetry.
+
+00:00:23.960 --> 00:00:31.380
+ Across anchor commit 34befbf, Panoramic View shows background errors falling from 681 to 0.
+
+00:00:31.800 --> 00:00:37.920
+ Repairing gemstash, clearing stale editor caches, and bumping every active repo to Ruby 4.0.10 left.
+
+00:00:38.380 --> 00:00:41.100
+ Nine of nine bundles clean with zero critical alerts.
+
+00:00:41.460 --> 00:00:49.920
+ Follow official CVE advisories across interpreters, caches, and lockfiles, then verify every fix at panoramicviewlabs.github.io.
+

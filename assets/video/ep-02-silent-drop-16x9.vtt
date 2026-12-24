@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.340
+ Episode 2. Standard gateway metrics return HTTP 200 even while 4% of sessions vanish silently on a cookie overflow.
+
+00:00:08.260 --> 00:00:13.800
+ In the split lens inspector, run-case-silent-drop goes amber at open equals 1 beside healed egress pairs.
+
+00:00:16.480 --> 00:00:23.560
+ Flipping to cohort control reproduces the 4KB overflow fault in isolation without poisoning customer baselines.
+
+00:00:24.440 --> 00:00:32.700
+ In Postgres, v_open_pairs surfaces hanging seams automatically, and panoramic sweep closes expired pairs with timeout interrupts.
+
+00:00:33.540 --> 00:00:40.500
+ When real operational runs are absent, Panoramic View refuses fake green metrics and reports honest NO DATA.
+
+00:00:41.660 --> 00:00:46.640
+ Walk through Episode 2 yourself, at With vs. Without, or run Chapter 2 live from spec.
+

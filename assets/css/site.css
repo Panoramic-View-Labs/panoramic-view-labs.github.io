@@ -421,6 +421,11 @@ a:hover {
   min-inline-size: 0;
 }
 .pvl-crumb-trail a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 28px;
+  padding-inline: 0.28rem;
+  border-radius: 5px;
   color: var(--muted);
   text-decoration: none;
 }
@@ -947,7 +952,10 @@ details {
 }
 
 summary {
+  display: list-item;
   cursor: pointer;
+  min-block-size: 32px;
+  padding-block: 0.2rem;
   font-weight: 600;
   color: var(--brass);
 }
@@ -1255,7 +1263,7 @@ summary:hover { color: var(--gold); }
 .pvl-filter-col h3 { margin: 0 0 0.25rem; font-size: 0.9rem; color: var(--brass); }
 .pvl-checklist { display: grid; gap: 0.35rem; font-size: 0.82rem; }
 .pvl-check-item { display: flex; align-items: center; gap: 0.55rem; min-block-size: 44px; color: var(--text); cursor: pointer; }
-.pvl-check-item input[type="checkbox"] { inline-size: 20px; block-size: 20px; flex: 0 0 auto; accent-color: var(--gold); }
+.pvl-check-item input[type="checkbox"] { inline-size: 24px; block-size: 24px; flex: 0 0 auto; accent-color: var(--gold); }
 .pvl-field { display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.8rem; color: var(--muted); }
 .pvl-field input, .pvl-field select {
   background: #0d0b14;

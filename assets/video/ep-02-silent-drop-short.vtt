@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+ HTTP 200 lied: 4% of users lost session silently while edge monitoring stayed green.
+
+00:00:07.000 --> 00:00:14.000
+ Split-Lens flags unclosed pairs amber immediately when an ingress never sees its matching egress.
+
+00:00:14.000 --> 00:00:22.000
+ PostgreSQL views surface hanging pairs cleanly, and panoramic sweep seals stale pairs as explicit timeout interrupts.
+
+00:00:22.000 --> 00:00:29.780
+ Synthetic overflow probes stay isolated inside cohort=control, so production metrics stay honest.
+

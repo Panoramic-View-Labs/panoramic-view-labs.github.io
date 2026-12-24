@@ -64,6 +64,7 @@ description: Catch silent workflow failures that green HTTP 200 dashboards miss.
     <figure class="demo-video">
       <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}">
         <source src="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}" type="video/mp4">
+      <track kind="captions" src="{{ '/assets/video/pvl-concepts-demo.vtt' | relative_url }}" srclang="en" label="English captions" default>
         Your browser does not support HTML5 video. <a href="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}">Download the demo video (MP4)</a>.
       </video>
       <figcaption class="meta">Recorded against live stack telemetry. Covers Split-Lens comparison, Z3 proofs, OpenTelemetry collector projection, and <a href="{{ '/series/' | relative_url }}">Season 1 runnable episodes</a>.</figcaption>

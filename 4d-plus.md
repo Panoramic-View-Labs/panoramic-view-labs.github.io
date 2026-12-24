@@ -96,6 +96,7 @@ image: /assets/images/pvl-og-card.png
     <figure class="demo-video">
       <video controls preload="metadata" playsinline poster="{{ '/assets/video/ep-01-poster.png' | relative_url }}">
         <source src="{{ '/assets/video/ep-01-4d-plus-perspective.mp4' | relative_url }}" type="video/mp4">
+        <track kind="captions" src="{{ '/assets/video/ep-01-4d-plus-perspective.vtt' | relative_url }}" srclang="en" label="English captions" default>
         Your browser does not support HTML5 video. <a href="{{ '/assets/video/ep-01-4d-plus-perspective.mp4' | relative_url }}">Download Episode 1 (MP4)</a>.
       </video>
       <figcaption class="meta">Episode 1 (16:9 Web Cut) · Vertical Short also available: <a href="{{ '/assets/video/ep-01-4d-plus-perspective-short.mp4' | relative_url }}">9:16 Short Cut (MP4)</a> · Narration by Mike Hall (synthesized voice).</figcaption>
