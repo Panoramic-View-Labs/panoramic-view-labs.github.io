@@ -23,6 +23,7 @@ image: /assets/images/og-learn.png
 <nav aria-label="Concept clusters" class="card" style="margin-bottom: 1.5rem;">
   <p class="card-tag">Six Clusters</p>
   <p style="margin:0;">
+    <a href="#concept-parity">0. OTel &lt;-&gt; PVL Concept Parity</a> ·
     <a href="#cluster-reliability">1. Reliability Stack (NFR, SLI, SLO, SLA)</a> ·
     <a href="#cluster-delivery">2. Delivery &amp; Strategy (KPI, OKR, DORA, DevEx)</a> ·
     <a href="#cluster-paradoxes">3. Systemic Paradoxes &amp; Truths (Goodhart, Jevons, POSIWID)</a> ·
@@ -31,6 +32,49 @@ image: /assets/images/og-learn.png
     <a href="#cluster-sociotechnical">6. Socio-Technical Topologies, System Laws &amp; Flow Constraints</a>
   </p>
 </nav>
+
+<section id="concept-parity" aria-labelledby="concept-parity-h" style="margin-bottom: 1.75rem;">
+  <h2 id="concept-parity-h">Concept Parity Across Abstractions (OTel &lt;-&gt; Panoramic View &lt;-&gt; System Laws)</h2>
+  <p class="section-lead">
+    <strong>Conceptual Spine:</strong> Panoramic View neither replaces OpenTelemetry primitives nor invents detached jargon. Instead, every W3C / OTel wire field maps cleanly onto a higher-order structural invariant and a socio-technical system law so telemetry, code boundaries, and team ownership speak one shared grammar.
+  </p>
+  <div class="diagram-frame" style="margin-bottom: 1rem;">
+    <img src="{{ '/assets/diagrams/otel-circulation-topologies.svg' | relative_url }}" alt="Conceptual parity mapping W3C traceparent, trace_id, span_id, and attributes onto Panoramic View abstractions and the four-pillar OpenTelemetry socio-technical circulation loop." style="width:100%; height:auto; display:block; border-radius:10px;" />
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>OTel / W3C Primitive</th>
+          <th>Panoramic View Parity Concept</th>
+          <th>Higher-Order Abstraction &amp; System Law</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>traceparent</code> &amp; <code>tracestate</code></td>
+          <td><code>panoramic.correlation.id</code>, <code>panoramic.boundary.pair_id</code>, <code>panoramic.cohort</code></td>
+          <td><strong>Conway's Law &amp; DDD Context Map:</strong> Cross-gateway wire treaty preventing Hyrum's Law silent header drops across team boundaries and keeping synthetic control traffic quarantined.</td>
+        </tr>
+        <tr>
+          <td><code>trace</code> (<code>trace_id</code>)</td>
+          <td><code>panoramic.journey.id</code>, <code>panoramic.workflow.id</code>, <code>panoramic.flow.id</code></td>
+          <td><strong>Bounded Domain &amp; Little's Law (<code>L = &lambda; &middot; W</code>):</strong> Groups every asynchronous hop of one durable business work item (asset, match, applicant) so live WIP and cycle time stay measurable end to end.</td>
+        </tr>
+        <tr>
+          <td><code>span</code> &amp; <code>parent_span_id</code></td>
+          <td><code>panoramic.run.id</code>, <code>panoramic.parent_run.id</code>, <code>panoramic.checkpoint.id</code></td>
+          <td><strong>Recursive Composition &amp; Gall's Law:</strong> Nests child execution units cleanly inside parent lifecycles so complex multi-step pipelines evolve from simple, verifiable 1:1 run contracts.</td>
+        </tr>
+        <tr>
+          <td><code>span.attributes</code> &amp; <code>Events</code></td>
+          <td><code>panoramic.boundary.role</code>, <code>panoramic.outcome</code>, <code>panoramic.timing.*</code>, <code>narrative_ref</code></td>
+          <td><strong>Ashby's Requisite Variety, Chesterton's Fence &amp; Second-Order Cybernetics:</strong> Preserves distinguishing roles (<code>ingress</code>, <code>egress</code>, <code>gate</code>, <code>interrupt</code>, <code>error</code>), non-additive timings, and stated <code>assumptions</code> so Pavel and humans steer the real machine.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <section id="cluster-reliability" aria-labelledby="cluster-reliability-h">
   <h2 id="cluster-reliability-h">Cluster 1: Reliability Contracts (<code>NFR -&gt; SLI -&gt; SLO -&gt; SLA</code>)</h2>

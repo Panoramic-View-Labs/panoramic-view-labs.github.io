@@ -1,0 +1,161 @@
+<div id="cmdPaletteBackdrop" class="cmd-palette-backdrop" role="dialog" aria-modal="true" aria-label="Quick Navigation Command Palette" hidden>
+  <div class="cmd-palette-card">
+    <div class="cmd-palette-header">
+      <span class="cmd-icon" aria-hidden="true">&#8984;</span>
+      <input type="text" id="cmdPaletteInput" placeholder="Jump to PVL docs, OTel parity, Cluster 1-6 concepts, viewer presets, or essays..." autocomplete="off" spellcheck="false" aria-label="Filter Panoramic View destinations" />
+      <button type="button" id="cmdPaletteClose" class="cmd-close-btn" aria-label="Close command palette">&times;</button>
+    </div>
+
+    <ul id="cmdPaletteResults" class="cmd-palette-results" role="listbox" aria-label="Matching destinations">
+      <li><a href="{{ '/' | relative_url }}" class="cmd-item is-selected" data-search="home overview split-lens panoramic view labs intro"><span class="cmd-item-title">Overview &amp; Split-Lens Model</span><span class="cmd-item-badge">/</span></a></li>
+      <li><a href="{{ '/concepts/' | relative_url }}" class="cmd-item" data-search="concepts definitions 6 clusters 35 topics otel parity"><span class="cmd-item-title">Concepts &amp; Definitions (35 Topics, 6 Clusters)</span><span class="cmd-item-badge">/concepts/</span></a></li>
+      <li><a href="{{ '/concepts/#concept-parity' | relative_url }}" class="cmd-item" data-search="otel traceparent tracestate trace span journey_id run_id pair_id parity abstraction"><span class="cmd-item-title">OTel &lt;-&gt; PVL &lt;-&gt; System Laws Concept Parity</span><span class="cmd-item-badge">#concept-parity</span></a></li>
+      <li><a href="{{ '/concepts/#cluster-sociotechnical' | relative_url }}" class="cmd-item" data-search="cluster 6 conway team topologies inverse hyrum gall chesterton ashby requisite variety littles law cynefin cybernetics"><span class="cmd-item-title">Cluster 6: Socio-Technical Topologies &amp; Flow Constraints</span><span class="cmd-item-badge">#cluster-sociotechnical</span></a></li>
+      <li><a href="{{ '/concepts/#cluster-reliability' | relative_url }}" class="cmd-item" data-search="cluster 1 nfr sli slo sla no data calibration error budget"><span class="cmd-item-title">Cluster 1: Reliability Contracts (NFR, SLI, SLO, SLA)</span><span class="cmd-item-badge">#cluster-reliability</span></a></li>
+      <li><a href="{{ '/concepts/#cluster-delivery' | relative_url }}" class="cmd-item" data-search="cluster 2 kpi okr dora devex lead time deployment frequency cognitive load"><span class="cmd-item-title">Cluster 2: Delivery &amp; Strategy (KPI, OKR, DORA, DevEx)</span><span class="cmd-item-badge">#cluster-delivery</span></a></li>
+      <li><a href="{{ '/concepts/#cluster-paradoxes' | relative_url }}" class="cmd-item" data-search="cluster 3 goodhart jevons paradox posiwid sampling aliasing"><span class="cmd-item-title">Cluster 3: Systemic Paradoxes (Goodhart, Jevons, POSIWID)</span><span class="cmd-item-badge">#cluster-paradoxes</span></a></li>
+      <li><a href="{{ '/concepts/#cluster-craft' | relative_url }}" class="cmd-item" data-search="cluster 4 daoism wu wei cook ding kata koan tension"><span class="cmd-item-title">Cluster 4: Craft Philosophy (Wu Wei, Cook Ding, Kata, Koan)</span><span class="cmd-item-badge">#cluster-craft</span></a></li>
+      <li><a href="{{ '/concepts/#cluster-seams' | relative_url }}" class="cmd-item" data-search="cluster 5 architectural seam aop characterization test strangler fig trace span boundary pair"><span class="cmd-item-title">Cluster 5: Architectural Seams &amp; Composable Observation</span><span class="cmd-item-badge">#cluster-seams</span></a></li>
+      <li><a href="{{ '/lineage/' | relative_url }}" class="cmd-item" data-search="lineage reading map primary sources references essays geekfest scmc"><span class="cmd-item-title">Lineage, Primary Sources &amp; Reading Map</span><span class="cmd-item-badge">/lineage/</span></a></li>
+      <li><a href="{{ '/viewer/?preset=comparison' | relative_url }}" class="cmd-item" data-search="viewer comparison with vs without operational control cohort jsonl narrative tension wip variety"><span class="cmd-item-title">Live Evidence Viewer: With vs. Without Comparison</span><span class="cmd-item-badge">/viewer/</span></a></li>
+      <li><a href="{{ '/viewer/?preset=phalanx' | relative_url }}" class="cmd-item" data-search="viewer phalanx duel mcts control cohort 2x4 board"><span class="cmd-item-title">Live Viewer Preset: Phalanx Duel Telemetry</span><span class="cmd-item-badge">?preset=phalanx</span></a></li>
+      <li><a href="{{ '/viewer/?preset=media' | relative_url }}" class="cmd-item" data-search="viewer media pipeline ztranscribe youtube solid queue wip"><span class="cmd-item-title">Live Viewer Preset: Media Pipeline + ztranscribe</span><span class="cmd-item-badge">?preset=media</span></a></li>
+      <li><a href="{{ '/4d-plus/' | relative_url }}" class="cmd-item" data-search="4d plus perspective live dashboard cohorts truth accounts"><span class="cmd-item-title">The 4D+ Perspective Live Dashboard</span><span class="cmd-item-badge">/4d-plus/</span></a></li>
+      <li><a href="{{ '/mapper/' | relative_url }}" class="cmd-item" data-search="4d query sampling lab gear ratio tail sampling"><span class="cmd-item-title">4D Query &amp; Sampling Lab</span><span class="cmd-item-badge">/mapper/</span></a></li>
+      <li><a href="{{ '/phalanx/' | relative_url }}" class="cmd-item" data-search="phalanx duel live match telemetry 682 events replay board"><span class="cmd-item-title">Phalanx Duel End-to-End Telemetry</span><span class="cmd-item-badge">/phalanx/</span></a></li>
+      <li><a href="{{ '/learn/' | relative_url }}" class="cmd-item" data-search="learn tutorial curriculum 4 steps season 1 season 2 labs"><span class="cmd-item-title">Learner Guide (4-Step Mastery Path)</span><span class="cmd-item-badge">/learn/</span></a></li>
+      <li><a href="{{ '/series/' | relative_url }}" class="cmd-item" data-search="blinkenlights video series season 1 season 2"><span class="cmd-item-title">Communicating Intent Through Blinkenlights Series</span><span class="cmd-item-badge">/series/</span></a></li>
+      <li><a href="{{ '/cookbook/' | relative_url }}" class="cmd-item" data-search="zero sdk cookbook otel collector ottl tail sampling edge scrubbing"><span class="cmd-item-title">Zero-SDK Collector Cookbook</span><span class="cmd-item-badge">/cookbook/</span></a></li>
+      <li><a href="{{ '/sensemaking/' | relative_url }}" class="cmd-item" data-search="pavel agent sensemaking groma graphify skills"><span class="cmd-item-title">Agent Sensemaking (Pavel)</span><span class="cmd-item-badge">/sensemaking/</span></a></li>
+      <li><a href="{{ '/system-as-machine/' | relative_url }}" class="cmd-item" data-search="system as machine expected encoded observed three accounts z3"><span class="cmd-item-title">System-as-Machine &amp; Three Accounts</span><span class="cmd-item-badge">/system-as-machine/</span></a></li>
+      <li><a href="{{ '/gates-and-waits/' | relative_url }}" class="cmd-item" data-search="gates waits quiet drops disposition timeout dead man"><span class="cmd-item-title">Gates &amp; Waits Taxonomy</span><span class="cmd-item-badge">/gates-and-waits/</span></a></li>
+      <li><a href="{{ '/semconv/' | relative_url }}" class="cmd-item" data-search="semantic conventions schema json panoramic.identity workflow checkpoint boundary"><span class="cmd-item-title">Semantic Conventions &amp; Draft 2020-12 Schemas</span><span class="cmd-item-badge">/semconv/</span></a></li>
+      <li><a href="{{ '/experiments/' | relative_url }}" class="cmd-item" data-search="experiments proof lab sql postgres views"><span class="cmd-item-title">Experiments &amp; Proof Lab</span><span class="cmd-item-badge">/experiments/</span></a></li>
+      <li><a href="{{ '/developers/' | relative_url }}" class="cmd-item" data-search="developers hub install go ts rb py adapters cli"><span class="cmd-item-title">For Developers Hub</span><span class="cmd-item-badge">/developers/</span></a></li>
+      <li><a href="{{ '/thesis/' | relative_url }}" class="cmd-item" data-search="thesis why now technical wedge inverted pyramid"><span class="cmd-item-title">Thesis &amp; Technical Wedge</span><span class="cmd-item-badge">/thesis/</span></a></li>
+      <li><a href="https://www.just3ws.com/2026/12/23/sociotechnical-topologies-system-laws-and-flow-constraints.html" class="cmd-item" data-search="just3ws essay socio-technical topologies conway hyrum gall chesterton ashby littles law"><span class="cmd-item-title">just3ws: Socio-Technical Topologies, System Laws &amp; Flow Constraints</span><span class="cmd-item-badge">just3ws.com</span></a></li>
+      <li><a href="https://www.just3ws.com/ai/2026/08/30/rolling-out-opentelemetry-in-the-real-world/" class="cmd-item" data-search="just3ws essay rolling out opentelemetry real world 4 pillars rails mainframe"><span class="cmd-item-title">just3ws: Rolling Out OpenTelemetry in the Real World</span><span class="cmd-item-badge">just3ws.com</span></a></li>
+      <li><a href="https://www.just3ws.com/panoramic-view/" class="cmd-item" data-search="just3ws panoramic view portal hub essays"><span class="cmd-item-title">just3ws: Panoramic View Essay Series Hub</span><span class="cmd-item-badge">just3ws.com</span></a></li>
+    </ul>
+
+    <div class="cmd-palette-footer">
+      <span id="cmdPaletteStatus">Type to filter · &uarr;&darr; select · Enter open · Esc close</span>
+      <span>Shortcut: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const backdrop = document.getElementById("cmdPaletteBackdrop");
+  const input = document.getElementById("cmdPaletteInput");
+  const results = document.getElementById("cmdPaletteResults");
+  const statusEl = document.getElementById("cmdPaletteStatus");
+  const closeBtn = document.getElementById("cmdPaletteClose");
+  const triggerBtn = document.getElementById("cmdPaletteTrigger");
+  if (!backdrop || !input || !results) return;
+
+  const items = Array.from(results.querySelectorAll(".cmd-item"));
+  let previousFocus = null;
+
+  function visibleItems() {
+    return items.filter((item) => item.parentElement.style.display !== "none");
+  }
+
+  function clearSelection() {
+    items.forEach((item) => item.classList.remove("is-selected"));
+  }
+
+  function setSelected(index) {
+    const visible = visibleItems();
+    if (!visible.length) return;
+    let next = index;
+    if (next < 0) next = visible.length - 1;
+    if (next >= visible.length) next = 0;
+    clearSelection();
+    visible[next].classList.add("is-selected");
+    visible[next].scrollIntoView({ block: "nearest" });
+  }
+
+  function filterItems(query) {
+    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let matches = 0;
+    let firstVisible = null;
+    items.forEach((item) => {
+      const haystack = ((item.getAttribute("data-search") || "") + " " + item.textContent).toLowerCase();
+      const hit = !terms.length || terms.every((t) => haystack.includes(t));
+      item.parentElement.style.display = hit ? "block" : "none";
+      item.classList.remove("is-selected");
+      if (hit) {
+        matches++;
+        if (!firstVisible) firstVisible = item;
+      }
+    });
+    if (firstVisible) firstVisible.classList.add("is-selected");
+    if (statusEl) {
+      statusEl.textContent = terms.length
+        ? `${matches} matching destination${matches === 1 ? "" : "s"}`
+        : "Type to filter · Up/Down select · Enter open · Esc close";
+    }
+  }
+
+  function openPalette() {
+    previousFocus = document.activeElement;
+    backdrop.hidden = false;
+    backdrop.classList.add("is-open");
+    input.value = "";
+    filterItems("");
+    requestAnimationFrame(() => input.focus());
+  }
+
+  function closePalette() {
+    backdrop.classList.remove("is-open");
+    backdrop.hidden = true;
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      previousFocus.focus();
+    }
+  }
+
+  window.addEventListener("keydown", (e) => {
+    const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+    const inField = tag === "input" || tag === "textarea" || Boolean(document.activeElement && document.activeElement.isContentEditable);
+    const key = e.key ? e.key.toLowerCase() : "";
+    const isCmdShiftK = (e.metaKey || e.ctrlKey) && e.shiftKey && key === "k";
+    const isPlainCmdK = (e.metaKey || e.ctrlKey) && !e.shiftKey && key === "k" && !inField;
+
+    if (isCmdShiftK || isPlainCmdK) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (backdrop.classList.contains("is-open")) closePalette();
+      else openPalette();
+    } else if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
+      e.preventDefault();
+      closePalette();
+    }
+  }, true);
+
+  triggerBtn?.addEventListener("click", openPalette);
+  closeBtn?.addEventListener("click", closePalette);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closePalette();
+  });
+  input.addEventListener("input", () => filterItems(input.value));
+  input.addEventListener("keydown", (e) => {
+    const visible = visibleItems();
+    const cur = visible.findIndex((item) => item.classList.contains("is-selected"));
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSelected(cur + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSelected(cur - 1);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const target = visible[cur] || visible[0];
+      if (target && target.href) {
+        window.location.href = target.href;
+      }
+    }
+  });
+})();
+</script>

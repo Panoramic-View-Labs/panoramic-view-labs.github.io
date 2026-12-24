@@ -124,6 +124,7 @@
           <a href="{{ '/thesis/' | relative_url }}"{% if page.url == '/thesis/' %} aria-current="page"{% endif %}>Thesis</a>
           <a href="{{ '/developers/' | relative_url }}"{% if page.url == '/developers/' %} aria-current="page"{% endif %}>For Developers</a>
           <a href="https://github.com/panoramicviewlabs" target="_blank" rel="noopener">GitHub</a>
+          <button type="button" id="cmdPaletteTrigger" class="nav-more-btn nav-cmd-btn" aria-label="Open quick navigation palette (Cmd+Shift+K)" title="Quick Jump (Cmd+Shift+K)">Jump <kbd>&#8984;&#8679;K</kbd></button>
           <button type="button" class="nav-more-btn" popovertarget="specs-popover" aria-controls="specs-popover">All Docs</button>
         </nav>
       </div>
@@ -149,7 +150,7 @@
         <a href="{{ '/semconv/' | relative_url }}"><strong>Semantic Conventions</strong><span>Draft 2020-12 schemas &amp; OTel namespacing</span></a>
         <a href="{{ '/experiments/' | relative_url }}"><strong>Proof Lab &amp; Data</strong><span>Calibrated results &amp; SQL views</span></a>
         <a href="{{ '/lineage/' | relative_url }}"><strong>Lineage &amp; Reading Map</strong><span>AOP, characterization tests, seams &amp; OTel essays</span></a>
-        <a href="{{ '/concepts/' | relative_url }}"><strong>Concepts &amp; Definitions</strong><span>NFR, SLO, DORA, Goodhart, Jevons &amp; Wu Wei clusters</span></a>
+        <a href="{{ '/concepts/' | relative_url }}"><strong>Concepts &amp; Definitions</strong><span>OTel parity, SLO, DORA, Wu Wei &amp; Socio-Technical clusters</span></a>
       </div>
     </nav>
 
@@ -215,5 +216,6 @@
         document.head.appendChild(s);
       }
     </script>
+    {% include command-palette.html %}
   </body>
 </html>

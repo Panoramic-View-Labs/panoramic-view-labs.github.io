@@ -528,7 +528,11 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
         run_count: runs.length,
         gate_count: gates.length,
       };
-      summaryLine.textContent = `events=${events.length} · gates=${parsed.gates.length} · skipped=${parsed.skippedLines} · cohort=${cohort} · showing=${visibleRuns.length}/${runs.length} runs`;
+      const cohortEvents = events.filter((e) => e.cohort === cohort);
+      const rolesObserved = [...new Set(cohortEvents.map((e) => e.boundary?.role || e.role).filter(Boolean))].sort();
+      const closedWip = runs.reduce((acc, r) => acc + r.closedPairs.length, 0);
+      const openWip = runs.reduce((acc, r) => acc + r.openPairs.length, 0);
+      summaryLine.textContent = `events=${events.length} · gates=${parsed.gates.length} · skipped=${parsed.skippedLines} · cohort=${cohort} · showing=${visibleRuns.length}/${runs.length} runs · wip(open=${openWip}, closed=${closedWip}) · variety_roles=${rolesObserved.length}`;
 
       if (parsed.skippedLines > 0 && events.length === 0 && parsed.gates.length === 0) {
         renderFeedback.style.color = "var(--err)";
