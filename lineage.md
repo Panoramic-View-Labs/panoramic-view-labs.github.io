@@ -134,7 +134,7 @@ image: /assets/images/og-learn.png
       <h3>Observability Beyond Vendor Agents</h3>
       <ul>
         <li><a href="https://www.just3ws.com/2026/08/30/hunting-the-4-percent-defect-rails-cookie-overflow.html" target="_blank" rel="noopener">Restoring a Hidden 4% of Customer Applications</a> (HTTP 200 middleware drop)</li>
-        <li><a href="https://www.just3ws.com/ai/2026/08/30/rolling-out-opentelemetry-in-the-real-world/" target="_blank" rel="noopener">Rolling Out OpenTelemetry in the Real World: Rails to Mainframe</a></li>
+        <li><a href="https://www.just3ws.com/ai/2026/08/30/rolling-out-opentelemetry-in-the-real-world/" target="_blank" rel="noopener">Rolling Out OpenTelemetry in the Real World: Rails to Mainframe</a> (4 circulation pillars: W3C propagation, edge scrubbing, high-cardinality spans, Geekfest handoff)</li>
         <li><a href="https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html" target="_blank" rel="noopener">Deriving a Game Board and Bot Decisions Purely From Telemetry</a></li>
         <li><a href="https://www.just3ws.com/2026/12/23/mapping-reality-with-pavel-causal-sweeps-and-narrative-diffs.html" target="_blank" rel="noopener">Mapping Reality With Pavel: Causal Sweeps, Narrative Contracts &amp; Season 2</a></li>
         <li><a href="https://www.just3ws.com/2026/12/23/nfrs-slis-slos-dora-devex-goodhart-and-jevons-paradox.html" target="_blank" rel="noopener">NFRs, SLIs, SLOs, OKRs, DORA, and DevEx: Goodhart's Law and Jevons Paradox</a></li>
