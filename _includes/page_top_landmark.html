@@ -1,0 +1,15 @@
+{% assign node = site.data.page_graph.nodes[page.url] %}
+{% if page.url != '/' and node %}
+<nav class="pvl-breadcrumb" aria-label="Breadcrumb and Page Provenance">
+  <div class="pvl-crumb-trail">
+    <a href="{{ '/' | relative_url }}">Overview</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ node.terrain_url | relative_url }}">{{ node.terrain }}</a>
+    <span aria-hidden="true">/</span>
+    <span class="pvl-crumb-current" aria-current="page">{{ page.title }}</span>
+  </div>
+  {% if node.provenance %}
+  <span class="pvl-provenance-pill">{{ node.provenance }}</span>
+  {% endif %}
+</nav>
+{% endif %}

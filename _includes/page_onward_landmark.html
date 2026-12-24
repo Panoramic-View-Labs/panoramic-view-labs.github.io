@@ -1,0 +1,20 @@
+{% assign node = site.data.page_graph.nodes[page.url] %}
+{% if page.url != '/' and node and node.onward %}
+<aside class="pvl-onward" aria-label="Onward Paths and Return Links">
+  <div class="pvl-onward-head">
+    <div>
+      <p class="card-tag">Continue Exploring · {{ node.terrain }}</p>
+      <p class="pvl-onward-summary">{{ node.summary }}</p>
+    </div>
+    <button type="button" class="btn pvl-onward-jump" onclick="document.getElementById('cmdPaletteTrigger')?.click()">Quick Jump <kbd>&#8984;&#8679;K</kbd></button>
+  </div>
+  <div class="pvl-onward-grid">
+    {% for next in node.onward %}
+    <a class="pvl-onward-card" href="{{ next.url | relative_url }}">
+      <strong>{{ next.title }}</strong>
+      <span>{{ next.note }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</aside>
+{% endif %}

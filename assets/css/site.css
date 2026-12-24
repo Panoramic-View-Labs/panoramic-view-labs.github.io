@@ -32,6 +32,12 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+
+  /* 12-Column Adaptive Grid & Explicit Width Tiers */
+  --grid-max: 1280px;
+  --grid-gutter: clamp(1.5rem, 3.5vw, 2.5rem);
+  --measure: 68ch;
+  --data-max: 1080px;
 }
 
 * { box-sizing: border-box; }
@@ -109,7 +115,7 @@ a:hover {
 }
 
 .wrap {
-  inline-size: min(1140px, 100% - 2.5rem);
+  inline-size: min(var(--grid-max), 100% - var(--grid-gutter));
   margin-inline: auto;
 }
 
@@ -205,6 +211,51 @@ a:hover {
   color: var(--gold);
 }
 
+/* Mobile & Narrow Tablet Header Rhythm */
+@media (max-width: 1120px) {
+  .nav-row {
+    gap: 0.45rem 0.75rem;
+  }
+  .primary-nav {
+    gap: 0.2rem 0.35rem;
+  }
+  .primary-nav a,
+  .nav-more-btn {
+    font-size: 0.85rem;
+    padding-inline: 0.42rem;
+  }
+  .nav-cmd-btn kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-header {
+    position: static;
+  }
+  .nav-row {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding-block: 0.55rem;
+  }
+  .brand {
+    font-size: 0.94rem;
+    min-inline-size: 0;
+  }
+  .brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-desktop-link {
+    display: none;
+  }
+  .primary-nav {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+}
+
 /* Native Popover Drawer */
 [popover].specs-popover {
   margin: auto;
@@ -282,14 +333,168 @@ a:hover {
   background: rgba(223, 193, 120, 0.08);
 }
 
-/* Main Content */
+/* Main Content & Width-Tier Grid Discipline */
 .content {
-  padding-block: 2.25rem 4rem;
+  padding-block: clamp(1.35rem, 3vw, 2.25rem) 4rem;
 }
 
 .content > * {
   min-inline-size: 0;
   max-inline-size: 100%;
+}
+
+/* Tier 1: Reading Measure (~68ch) aligned cleanly to the grid left edge */
+.content > p,
+.content > ul,
+.content > ol,
+.content > blockquote,
+.content > details,
+.content > section > p,
+.content > section > ul,
+.content > section > ol,
+.content > section > blockquote,
+.content > section > details {
+  max-inline-size: var(--measure);
+}
+
+/* Bare Markdown Doc Landmarks (harmonized with Hero pages) */
+.content > h1:first-of-type {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 3.25vw, 2.55rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-block: 0.25rem 0.9rem;
+  max-inline-size: 26ch;
+}
+
+/* Tier 2: Protect raw/generated tables & code blocks with local horizontal scroll */
+.content > table,
+.content > section > table {
+  display: block;
+  overflow-x: auto;
+  max-inline-size: 100%;
+  inline-size: fit-content;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  margin-block: 1rem 1.5rem;
+}
+
+.content > pre,
+.content > section > pre {
+  max-inline-size: min(var(--data-max), 100%);
+}
+
+.content blockquote {
+  margin-inline: 0;
+  margin-block: 1rem 1.35rem;
+  padding: 0.75rem 1.15rem;
+  border-inline-start: 3px solid var(--brass);
+  border-radius: 0 8px 8px 0;
+  background: rgba(223, 193, 120, 0.05);
+  color: var(--muted);
+}
+
+.content blockquote p {
+  margin: 0;
+}
+
+/* Quiet Graph Landmarks (Top Breadcrumb/Provenance + Bottom Onward Links) */
+.pvl-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  margin-block-end: 1.15rem;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid rgba(223, 193, 120, 0.14);
+  font-size: 0.82rem;
+  color: var(--soft);
+}
+.pvl-crumb-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-inline-size: 0;
+}
+.pvl-crumb-trail a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.pvl-crumb-trail a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.pvl-crumb-current {
+  color: var(--text);
+  font-weight: 500;
+}
+.pvl-provenance-pill {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--brass);
+  background: rgba(223, 193, 120, 0.08);
+  border: 1px solid rgba(223, 193, 120, 0.24);
+  border-radius: 999px;
+  padding: 0.18rem 0.62rem;
+  white-space: nowrap;
+}
+
+.pvl-onward {
+  margin-block-start: 3rem;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, rgba(21, 18, 29, 0.96), rgba(13, 11, 20, 0.98));
+}
+.pvl-onward-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 1rem;
+}
+.pvl-onward-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-inline-size: var(--measure);
+}
+.pvl-onward-jump kbd {
+  margin-left: 0.35rem;
+  font: 600 0.74rem var(--mono);
+  color: var(--cyan);
+}
+.pvl-onward-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 0.75rem;
+}
+.pvl-onward-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-block-size: 44px;
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.pvl-onward-card span {
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.pvl-onward-card:hover {
+  text-decoration: none;
+  border-color: var(--border-strong);
+  background: rgba(223, 193, 120, 0.08);
 }
 
 input[type="file"] {
