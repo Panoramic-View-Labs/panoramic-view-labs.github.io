@@ -265,6 +265,11 @@ image: /assets/images/og-learn.png
           <td>Dave Snowden &amp; Heinz von Foerster</td>
           <td><a href="https://thecynefin.co/about-us/about-cynefin-framework/" target="_blank" rel="noopener">The Cynefin Framework</a> &amp; <em>Observing Systems</em> (Intersystems, 1981)</td>
         </tr>
+        <tr>
+          <td><strong>Agent Environments &amp; Deterministic Checks</strong></td>
+          <td>Lauren Tan (AI Engineer CODE)</td>
+          <td><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener">"All Code Is Slop (Except Mine)"</a> (putting invariants in architecture, lints, runtime artifacts, and formal verification before scaling automation)</td>
+        </tr>
       </tbody>
     </table>
   </div>

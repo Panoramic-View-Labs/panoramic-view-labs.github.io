@@ -67,3 +67,17 @@ npx skills add panoramicviewlabs/spec
   <li>Apply tail-based sampling (retaining <code>100%</code> of <code>control</code>, error, and unclosed pairs), dead-man timeout sweepers, and static-to-runtime process-mining diffs to catch silent production drift early.</li>
   <li>Record verified patterns with <code>zdots-ctx add-lesson</code> and open gaps via <code>zdots-issue --reporter &lt;agent&gt;</code> so subsequent human and agent sessions build on a verified map.</li>
 </ul>
+
+<h2>5. Practical Order for Reliable Agent Environments</h2>
+
+<p>To keep coding agents grounded as velocity grows, earn trust from the environment outward instead of piling fragile prose rules onto an unverified codebase. Inspired by Lauren Tan's AI Engineer CODE talk (<a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener">All Code Is Slop (Except Mine)</a>) and aligned with Panoramic View's three truth accounts, follow this operational order:</p>
+
+<ol>
+  <li><strong>Clarify the system and the question:</strong> Compare the intended workflow against the implemented codebase and observed runtime behavior before instrumenting or changing code. Do not assume the initial problem framing is right.</li>
+  <li><strong>Turn repeated corrections into checks:</strong> Prefer a schema, unit test, lint rule, or seam contract over another markdown instruction agents must remember, keeping prose rules only for judgment calls.</li>
+  <li><strong>Treat model critique as review input:</strong> A second model family can surface helpful blind spots, but model agreement is not evidence. Accept findings only when confirmed against source code, schemas, traces, tests, or formal proofs.</li>
+  <li><strong>Inspect artifacts and runtime behavior:</strong> Review screenshots, trace waterfalls, terminal logs, cohort baselines (<code>cohort=control</code> vs. <code>operational</code>), and explicit gate dispositions (<code>held</code>, <code>deferred</code>, <code>rejected</code>, <code>failed</code>, and <code>NO DATA</code>) rather than trusting single pass/fail checkboxes or self-reported metrics.</li>
+  <li><strong>Automate in layers:</strong> Harden the inner verification loop first; expand automation only as failure modes become observable and manageable, keeping human judgment at consequential one-way-door decisions.</li>
+</ol>
+
+<p><strong>Source qualification:</strong> Secondary exploration prompts (such as adversarial "hostile judge" framing or "10x better" ambition exercises popularized in derivative summaries) are useful brainstorming tools, not empirical proof or prescribed method. Map the gap, make the relevant behavior checkable, inspect the runtime evidence, then widen trust based on observed results.</p>

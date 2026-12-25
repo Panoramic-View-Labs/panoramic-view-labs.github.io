@@ -141,11 +141,20 @@ def main() -> int:
 
         rel_html = str(html.relative_to(SITE))
         if "<video" in text and 'kind="captions"' not in text:
-            errors.append(f"{rel_html}: <video> missing <track kind=\"captions\">")
+            errors.append(
+                f"{rel_html}: <video> missing <track kind=\"captions\"> -> "
+                "fix: add WebVTT captions track under assets/video/ and embed <track kind=\"captions\" ...>"
+            )
         if 'id="cmdPaletteBackdrop"' not in text:
-            errors.append(f"{rel_html}: missing Cmd+Shift+K command palette markup")
+            errors.append(
+                f"{rel_html}: missing Cmd+Shift+K command palette markup -> "
+                "fix: ensure _layouts/default.html includes command-palette.html"
+            )
         if rel_html != "index.html" and ('class="pvl-breadcrumb"' not in text or 'class="pvl-onward"' not in text):
-            errors.append(f"{rel_html}: missing top breadcrumb or bottom onward navigation landmark")
+            errors.append(
+                f"{rel_html}: missing top breadcrumb or bottom onward navigation landmark -> "
+                "fix: verify page uses default layout and registers its URL in _data/page_graph.yml"
+            )
 
     if errors:
         for e in errors:
