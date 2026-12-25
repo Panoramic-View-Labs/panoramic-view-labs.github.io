@@ -1,0 +1,168 @@
+title: "Panoramic View & The Sound Above: 7-Module Conceptual Syllabus"
+subtitle: "Learning as We Go Across Panoramic View Labs, The Sound Above, Studio Workbench & Ramblin' & AImblin'"
+thesis: >-
+  Every concept earns its keep twice: first in lived practitioner intuition and human
+  craft (The Sound Above & Studio Workbench), then as a falsifiable boundary rule
+  or extracted historical synthesis (Panoramic View Labs & Ramblin' & AImblin').
+
+cross_series:
+  - name: "Panoramic View Labs"
+    role: "Open specs, Z3 invariants, boundary telemetry, and Blinkenlights walkthroughs"
+    url: "https://panoramicviewlabs.github.io/series/"
+  - name: "The Sound Above"
+    role: "Oral history of software craftsmanship, communication, and human systems (Season 1)"
+    url: "https://www.just3ws.com/series/the-sound-above/"
+  - name: "Studio Workbench"
+    role: "Hands-on desk problem solving, audio forensics, and live watch-and-react sessions"
+    url: "https://www.just3ws.com/series/studio-workbench/"
+  - name: "Ramblin' & AImblin'"
+    role: "Source-grounded AI 8-Ball extractions turning archival sparks into paired videos & essays"
+    url: "https://www.just3ws.com/series/ramblin-aimblin/"
+
+modules:
+  - id: "m1-seams-and-posiwid"
+    number: 1
+    title: "POSIWID, Seams & Silent Drops"
+    guiding_question: "Where do dashboards report 100% green while real work vanishes silently between boundaries?"
+    cluster_ref: "/concepts/#cluster-seams"
+    concepts:
+      - "Stafford Beer POSIWID"
+      - "Michael Feathers Architectural Seams"
+      - "Kiczales AOP Join Points"
+      - "Korzybski Map-Territory"
+    primary_reading:
+      - label: "The Dashboard That Couldn't Hear (Essay + Video)"
+        url: "https://www.just3ws.com/ai/series/ramblin-aimblin/the-dashboard-that-couldnt-hear-recut/"
+      - label: "Characterization Testing From Boundary Telemetry"
+        url: "https://www.just3ws.com/2026/12/23/characterization-testing-from-boundary-telemetry-and-aop-seams.html"
+    sound_above_anchor: "Episode 01-03 (Chicago Alt.NET & Craft Roots): hearing what actually happens in the room behind the interface."
+    sound_above_url: "https://www.just3ws.com/series/the-sound-above/"
+    studio_workbench_kata: "Compare naive HTTP 200 gateway logs against paired 1:1 boundary markers in /with-vs-without/ and Episode 01-02."
+    ramblin_aimblin_seed: "Trace early 2009-2010 Post# / HttpModule filter essays against modern OTel boundary spans (pair_id)."
+    reality_checkpoint: "Run `make proof-lab` in panoramicviewlabs/spec and confirm `pair-case-drop` shows closed = false."
+
+  - id: "m2-reliability-and-goodhart"
+    number: 2
+    title: "SLIs, Cohorts & Escaping Goodhart's Law"
+    guiding_question: "When does a metric stop measuring reality and start poisoning incentives or baselines?"
+    cluster_ref: "/concepts/#cluster-reliability"
+    concepts:
+      - "NFR -> SLI -> SLO -> SLA"
+      - "Goodhart's Law"
+      - "Operational vs. Control Cohorts"
+      - "Honest NO DATA / Calibration"
+    primary_reading:
+      - label: "NFRs, SLIs, SLOs, Goodhart & Jevons Paradox"
+        url: "https://www.just3ws.com/2026/12/23/nfrs-slis-slos-dora-devex-goodhart-and-jevons-paradox.html"
+      - label: "With vs. Without Comparison Preset"
+        url: "https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=control"
+    sound_above_anchor: "UGtastic Measurement & QA Voices: why human testing intuition catches gaming before raw quotas do."
+    sound_above_url: "https://www.just3ws.com/interviews/"
+    studio_workbench_kata: "Toggle operational vs. control cohorts inside /viewer/ and observe 340ms fault probes isolate cleanly."
+    ramblin_aimblin_seed: "Pair old productivity/testing blog posts with empirical percentile distributions to critique single-number averages."
+    reality_checkpoint: "Confirm empty operational windows render calibration/NO DATA instead of synthetic green 100% badges."
+
+  - id: "m3-sampling-and-requisite-variety"
+    number: 3
+    title: "Gear-Ratio Sampling, Gates & Requisite Variety"
+    guiding_question: "Why does slow outer sampling hide fast inner bugs, and why must every interrupted flow retain its disposition?"
+    cluster_ref: "/concepts/#cluster-sociotechnical"
+    concepts:
+      - "Nyquist-Shannon Sampling"
+      - "Ashby's Law of Requisite Variety"
+      - "Gates & Waits / Grey Wait"
+      - "Dead-Man Timeout Sweep"
+    primary_reading:
+      - label: "4D Query & Gear-Ratio Sampling Lab"
+        url: "https://panoramicviewlabs.github.io/mapper/"
+      - label: "Gates & Waits Taxonomy"
+        url: "https://panoramicviewlabs.github.io/gates-and-waits/"
+    sound_above_anchor: "Audio Forensics & De-Hum Sessions (Studio Workbench Ep 04): why sample rates and clock drift determine what noise hides."
+    sound_above_url: "https://www.just3ws.com/ai/2026/10/12/under-the-high-tension-wires-building-deterministic-tools-from-nondeterministic-systems/"
+    studio_workbench_kata: "Run the 24:1 step-down gear simulator in /mapper/ and test `panoramic sweep -ttl 1m` on hung pairs."
+    ramblin_aimblin_seed: "Connect audio DSP sampling lessons and Alan Watts's 'Looking Through the Net' into a short on measurement grids vs. reality."
+    reality_checkpoint: "Inspect collector tail rules keeping 100% of control cohorts and held/deferred/rejected/failed interrupts."
+
+  - id: "m4-sociotechnical-flow"
+    number: 4
+    title: "Conway's Law, Hyrum's Law & Bottleneck Queues"
+    guiding_question: "How do team communication boundaries and implicit API consumers become production lock-in?"
+    cluster_ref: "/concepts/#cluster-sociotechnical"
+    concepts:
+      - "Conway's Law & Inverse Conway"
+      - "Team Topologies"
+      - "DDD Bounded Contexts"
+      - "Hyrum's Law & Little's Law"
+    primary_reading:
+      - label: "Socio-Technical Topologies & Flow Constraints"
+        url: "https://www.just3ws.com/2026/12/23/sociotechnical-topologies-system-laws-and-flow-constraints.html"
+      - label: "Conway's Law in the Trenches: Growth vs. Enablement"
+        url: "https://www.just3ws.com/ai/2026/08/30/conways-law-in-the-trenches-growth-vs-enablement/"
+    sound_above_anchor: "SCMC & Chicago Code Camp Roots: how small community conversations reshape organizational bottlenecks."
+    sound_above_url: "https://www.just3ws.com/2026/08/17/software-craftsmanship-mchenry-county-a-retrospective.html"
+    studio_workbench_kata: "Trace WIP=1 round-robin lanes in media-pipeline or watch Episode 05's two-way media-pipeline <-> PVL evolution."
+    ramblin_aimblin_seed: "Mine Chicago Code Camp / CCS archives ('Hall Pass to Roam') for how loose social boundaries become formal contracts."
+    reality_checkpoint: "Run `panoramic diff` across a service catalog to surface uncataloged Hyrum runtime edges before refactoring."
+
+  - id: "m5-craft-and-deterministic-seams"
+    number: 5
+    title: "Wu Wei, Cook Ding & Deterministic Rules From Probabilistic Tools"
+    guiding_question: "How do you move cleanly through dense legacy coupling without breaking what you do not yet understand?"
+    cluster_ref: "/concepts/#cluster-craft"
+    concepts:
+      - "Wu Wei & Cook Ding's Blade"
+      - "Chesterton's Fence"
+      - "Characterization Testing & Strangler Fig"
+      - "Code Katas & Zen Koans"
+    primary_reading:
+      - label: "Wu Wei, Cook Ding, Katas & Koans Essay"
+        url: "https://www.just3ws.com/2026/12/23/wu-wei-cook-ding-katas-koans-and-the-importance-of-understanding.html"
+      - label: "Deriving a Phalanx Duel Board From Layer Telemetry"
+        url: "https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html"
+    sound_above_anchor: "Jason Arhart / Corey Haines / Apprenticeship UGtastic interviews: practicing small katas until seams are second nature."
+    sound_above_url: "https://www.just3ws.com/series/the-sound-above/"
+    studio_workbench_kata: "Replay the Phalanx Duel 2x4 board fold in /phalanx/ (`655` real `panoramic.event.v1` events) and inspect `ILLEGAL_ACTION` rejection."
+    ramblin_aimblin_seed: "Pair 2012 craft interviews with Z3 invariants to ask what 'deterministic guardrails around probabilistic AI' requires."
+    reality_checkpoint: "Verify `panoramic verify z3` returns `PROVED (unsat)` without mutating state when illegal actions arrive."
+
+  - id: "m6-epistemology-and-apparent-consensus"
+    number: 6
+    title: "Falsifiable Maps, Tacit Knowledge & Apparent Consensus"
+    guiding_question: "When humans, code, telemetry, and AI agents hold different partial maps, how do they agree on reality?"
+    cluster_ref: "/concepts/#cluster-epistemology"
+    concepts:
+      - "Popperian Falsificationism"
+      - "Peirce Intersubjective Objectivity"
+      - "Polanyi Tacit Knowledge"
+      - "Second-Order Cybernetics & Cynefin"
+    primary_reading:
+      - label: "Mapping Reality With Pavel: Causal Sweeps & Narrative Diffs"
+        url: "https://www.just3ws.com/2026/12/23/mapping-reality-with-pavel-causal-sweeps-and-narrative-diffs.html"
+      - label: "Agent Sensemaking (Pavel)"
+        url: "https://panoramicviewlabs.github.io/sensemaking/"
+    sound_above_anchor: "Ship of Theseus (Studio Workbench Ep 01): when every plank swaps over 15 years, what keeps human consensus intact?"
+    sound_above_url: "https://www.just3ws.com/series/studio-workbench/ship-of-theseus/"
+    studio_workbench_kata: "Watch today's private watch-through MP4 ('Speed, Ground, and the Map') and record your live critique on camera."
+    ramblin_aimblin_seed: "Use Searle's Chinese Room & Peter Watts's Blindsight ('Mirage of Competence') to contrast fluent text with falsifiable deltas."
+    reality_checkpoint: "Tag every catalog node's epistemic state (`proposal`, `checked_contract`, `observed_operational`, `unknown`) and name what falsifies it."
+
+  - id: "m7-bonsai-garden-ambient-context"
+    number: 7
+    title: "Careful Bonsai Pruning & The Ambient Noosphere"
+    guiding_question: "How do you wire curated foundational concepts right into AI working contexts without rotting into noosphere bloat?"
+    cluster_ref: "/concepts/#cluster-epistemology"
+    concepts:
+      - "Extended Mind (Clark & Chalmers)"
+      - "Distributed Cognition & Stigmergy"
+      - "Careful Bonsai Pruning & Via Negativa"
+      - "Jevons Paradox in Prompt Windows"
+    primary_reading:
+      - label: "My: The Knowledge Layer That Remembers (Bonsai Pruning)"
+        url: "https://www.just3ws.com/2026/09/06/my-the-knowledge-layer-that-remembers.html"
+      - label: "From 2009 AOP & Buckaroo Bonsais to OTel & PVL"
+        url: "https://www.just3ws.com/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html"
+    sound_above_anchor: "Careful Bonsai Pruning + Buckaroo Bonsais (2024 Hackathon): deliberately shaping structure rather than piling more notes."
+    sound_above_url: "https://www.just3ws.com/panoramic-view/"
+    studio_workbench_kata: "Inspect how `AGENTS.md`, `SKILL.md`, `panoramic.catalog.v1.json`, and handoff files steer Pavel in-context across repos."
+    ramblin_aimblin_seed: "Synthesize UGtastic 'bonsai exercise' reflections + Feb 2024 Buckaroo Bonsais hackathon into an essay on ambient context hygiene."
+    reality_checkpoint: "Prune speculative abstractions regularly (`Ponytail`) and verify every ambient concept maps to an observed seam or gate."

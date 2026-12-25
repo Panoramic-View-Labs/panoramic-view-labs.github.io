@@ -2,13 +2,15 @@
   <div class="cmd-palette-card">
     <div class="cmd-palette-header">
       <span class="cmd-icon" aria-hidden="true">&#8984;</span>
-      <input type="text" id="cmdPaletteInput" placeholder="Jump to PVL docs, OTel parity, Cluster 1-6 concepts, viewer presets, or essays..." autocomplete="off" spellcheck="false" aria-label="Filter Panoramic View destinations" />
+      <input type="text" id="cmdPaletteInput" placeholder="Jump to PVL docs, OTel parity, Cluster 1-7 concepts, syllabus, viewer presets, or essays..." autocomplete="off" spellcheck="false" aria-label="Filter Panoramic View destinations" />
       <button type="button" id="cmdPaletteClose" class="cmd-close-btn" aria-label="Close command palette">&times;</button>
     </div>
 
     <ul id="cmdPaletteResults" class="cmd-palette-results" role="listbox" aria-label="Matching destinations">
       <li><a href="{{ '/' | relative_url }}" class="cmd-item is-selected" data-search="home overview split-lens panoramic view labs intro"><span class="cmd-item-title">Overview &amp; Split-Lens Model</span><span class="cmd-item-badge">/</span></a></li>
-      <li><a href="{{ '/concepts/' | relative_url }}" class="cmd-item" data-search="concepts definitions 6 clusters 35 topics otel parity"><span class="cmd-item-title">Concepts &amp; Definitions (35 Topics, 6 Clusters)</span><span class="cmd-item-badge">/concepts/</span></a></li>
+      <li><a href="{{ '/concepts/' | relative_url }}" class="cmd-item" data-search="concepts definitions 7 clusters 41 topics otel parity"><span class="cmd-item-title">Concepts &amp; Definitions (41 Topics, 7 Clusters)</span><span class="cmd-item-badge">/concepts/</span></a></li>
+      <li><a href="{{ '/syllabus/' | relative_url }}" class="cmd-item" data-search="syllabus sound above studio workbench ramblin aimblin curriculum study guide modules bonsai"><span class="cmd-item-title">7-Module Self-Study Syllabus (PVL x Sound Above x Workbench)</span><span class="cmd-item-badge">/syllabus/</span></a></li>
+      <li><a href="{{ '/concepts/#cluster-epistemology' | relative_url }}" class="cmd-item" data-search="cluster 7 epistemology cognitive architecture popper korzybski peirce apparent consensus polanyi extended mind stigmergy shannon bonsai pruning noosphere"><span class="cmd-item-title">Cluster 7: Epistemology, Cognitive Architecture &amp; Bonsai Pruning</span><span class="cmd-item-badge">#cluster-epistemology</span></a></li>
       <li><a href="{{ '/concepts/#concept-parity' | relative_url }}" class="cmd-item" data-search="otel traceparent tracestate trace span journey_id run_id pair_id parity abstraction"><span class="cmd-item-title">OTel &lt;-&gt; PVL &lt;-&gt; System Laws Concept Parity</span><span class="cmd-item-badge">#concept-parity</span></a></li>
       <li><a href="{{ '/concepts/#cluster-sociotechnical' | relative_url }}" class="cmd-item" data-search="cluster 6 conway team topologies inverse hyrum gall chesterton ashby requisite variety littles law cynefin cybernetics"><span class="cmd-item-title">Cluster 6: Socio-Technical Topologies &amp; Flow Constraints</span><span class="cmd-item-badge">#cluster-sociotechnical</span></a></li>
       <li><a href="{{ '/concepts/#cluster-reliability' | relative_url }}" class="cmd-item" data-search="cluster 1 nfr sli slo sla no data calibration error budget"><span class="cmd-item-title">Cluster 1: Reliability Contracts (NFR, SLI, SLO, SLA)</span><span class="cmd-item-badge">#cluster-reliability</span></a></li>

@@ -2,18 +2,34 @@ nodes:
   /concepts/:
     terrain: "Learn & Concepts"
     terrain_url: "/learn/"
-    provenance: "Clustered Reference · 6 Clusters, 35 Topics"
-    summary: "Discrete definitions, OpenTelemetry concept parity, and socio-technical flow constraints."
+    provenance: "Clustered Reference · 7 Clusters, 41 Topics"
+    summary: "Discrete definitions, OpenTelemetry concept parity, socio-technical flow constraints, and foundational epistemology."
     onward:
+      - title: "7-Module Syllabus"
+        url: "/syllabus/"
+        note: "Self-study progression across PVL, The Sound Above & Studio Workbench"
       - title: "Lineage & Primary Sources"
         url: "/lineage/"
         note: "Author attributions, SCMC/Geekfest history, and essays"
       - title: "Live Evidence Viewer"
         url: "/viewer/?preset=comparison"
         note: "Inspect open WIP and variety roles live"
-      - title: "Overview"
-        url: "/"
-        note: "Return to the Split-Lens overview"
+
+  /syllabus/:
+    terrain: "Learn & Concepts"
+    terrain_url: "/learn/"
+    provenance: "7-Module Cross-Series Syllabus"
+    summary: "Sequenced self-study track uniting PVL labs, The Sound Above interviews, Studio Workbench reaction videos, and Ramblin' & AImblin' conceptual seeds."
+    onward:
+      - title: "41 Concepts & Clusters"
+        url: "/concepts/"
+        note: "Full reference matrix including Cluster 7 epistemology & bonsai pruning"
+      - title: "Blinkenlights Series"
+        url: "/series/"
+        note: "Recorded and runnable labs across Seasons 1 & 2"
+      - title: "Agent Sensemaking (Pavel)"
+        url: "/sensemaking/"
+        note: "Bring the bonsai context lattice directly into workflow mapping"
 
   /lineage/:
     terrain: "Learn & Concepts"

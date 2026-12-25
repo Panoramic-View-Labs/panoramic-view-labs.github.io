@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Concepts & Definitions: Clusters, Synthesis & Primary Sources"
-description: "Discrete definitions grouped into six coherent clusters across NFRs, SLIs/SLOs/SLAs, KPIs/OKRs, DORA/DevEx, Goodhart's Law, Jevons Paradox, Daoism/Wu Wei/Cook Ding, architectural seams, and socio-technical topologies."
+description: "Discrete definitions grouped into seven coherent clusters across NFRs, SLIs/SLOs/SLAs, KPIs/OKRs, DORA/DevEx, Goodhart's Law, Jevons Paradox, Daoism/Wu Wei/Cook Ding, architectural seams, socio-technical topologies, and foundational epistemology / cognitive architecture."
 image: /assets/images/og-learn.png
 ---
 
@@ -9,7 +9,7 @@ image: /assets/images/og-learn.png
   <p class="eyebrow">Clustered Reference · Definitions &amp; Synthesis</p>
   <h1>Core Concepts, Grouped by Cluster</h1>
   <p class="lede">
-    Technical terms blur together when reliability metrics, management targets, AI paradoxes, craft philosophy, and socio-technical system laws get mashed into one slide. Below, thirty-five discrete topics are broken out into six clusters, showing how each group reinforces the others across <a href="{{ '/' | relative_url }}">Panoramic View Labs</a>.
+    Technical terms blur together when reliability metrics, management targets, AI paradoxes, craft philosophy, socio-technical system laws, and cognitive foundations get mashed into one slide. Below, forty-one discrete topics are broken out into seven clusters, showing how each group reinforces the others across <a href="{{ '/' | relative_url }}">Panoramic View Labs</a>.
   </p>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/lineage/' | relative_url }}">Browse Essays &amp; Primary Sources</a>
@@ -21,7 +21,7 @@ image: /assets/images/og-learn.png
 </section>
 
 <nav aria-label="Concept clusters" class="card" style="margin-bottom: 1.5rem;">
-  <p class="card-tag">Six Clusters</p>
+  <p class="card-tag">Seven Clusters</p>
   <p style="margin:0;">
     <a href="#concept-parity">0. OTel &lt;-&gt; PVL Concept Parity</a> ·
     <a href="#cluster-reliability">1. Reliability Stack (NFR, SLI, SLO, SLA)</a> ·
@@ -29,7 +29,8 @@ image: /assets/images/og-learn.png
     <a href="#cluster-paradoxes">3. Systemic Paradoxes &amp; Truths (Goodhart, Jevons, POSIWID)</a> ·
     <a href="#cluster-craft">4. Craft Philosophy &amp; Attention (Wu Wei, Cook Ding, Kata, Koan)</a> ·
     <a href="#cluster-seams">5. Architectural Seams &amp; Composable Observation</a> ·
-    <a href="#cluster-sociotechnical">6. Socio-Technical Topologies, System Laws &amp; Flow Constraints</a>
+    <a href="#cluster-sociotechnical">6. Socio-Technical Topologies, System Laws &amp; Flow Constraints</a> ·
+    <a href="#cluster-epistemology">7. Epistemology, Cognitive Architecture &amp; Bonsai Pruning</a>
   </p>
 </nav>
 
@@ -365,6 +366,56 @@ image: /assets/images/og-learn.png
           <td><strong>Cynefin Framework &amp; Second-Order Cybernetics</strong></td>
           <td>Dave Snowden's sensemaking domains distinguish <code>Clear</code> and <code>Complicated</code> determinism from <code>Complex</code> emergence and <code>Chaotic</code> response (<a href="https://thecynefin.co/about-us/about-cynefin-framework/" target="_blank" rel="noopener">The Cynefin Co</a>), while second-order cybernetics places the observer inside the loop.</td>
           <td>Separates deterministic invariants (Z3 proofs, SHA digests, gates) from complex socio-technical sensemaking where Pavel, human operators, and handoff records co-evolve the model.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="cluster-epistemology" aria-labelledby="cluster-epistemology-h" style="margin-top: 2rem;">
+  <h2 id="cluster-epistemology-h">Cluster 7: Foundational Epistemology, Cognitive Architecture &amp; Bonsai Pruning</h2>
+  <p class="section-lead">
+    <strong>Cluster Synthesis:</strong> Why does pinning curated concepts right beside code boundaries keep both human engineers and LLMs anchored without inflating noise? Because good maps function as falsifiable conjectures, public boundary verdicts create <em>apparent consensus</em> across observers, workspace artifacts act as distributed cognition, and deliberate pruning turns a sprawling noosphere into a focused bonsai garden wired directly to tracked decision points.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Discrete Concept</th>
+          <th>Precise Definition</th>
+          <th>Role in Panoramic View &amp; Ambient Context</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Map-Territory &amp; Popperian Falsificationism</strong></td>
+          <td>Alfred Korzybski ("the map is not the territory") paired with Karl Popper's <em>Conjectures and Refutations</em>: scientific models earn trust through specific predictions that concrete observations can refute.</td>
+          <td>Catalogs, Z3 proofs, and architectural diagrams are explicit hypotheses; <code>panoramic diff</code> and <em>Three Truths</em> deltas surface counterexamples (<code>shadow_paths</code>, <code>open_pairs</code>, unclosed gates) instead of hiding them.</td>
+        </tr>
+        <tr>
+          <td><strong>Intersubjective Objectivity &amp; Apparent Consensus</strong></td>
+          <td>C.S. Peirce's community of inquiry and Wilfrid Sellars's <em>Space of Reasons</em>: observers with distinct internal models establish shared working reality when their terms anchor onto common public criteria and reproducible verdicts.</td>
+          <td>Product, developer, runtime collector, and AI agent share apparent consensus at explicit boundary contracts (<code>ingress</code>, <code>egress</code>, <code>gate</code>, <code>interrupt</code>, <code>error</code>) with traceable source and revision provenance.</td>
+        </tr>
+        <tr>
+          <td><strong>Tacit Knowledge Externalization</strong></td>
+          <td>Michael Polanyi ("we know more than we can tell"): expert practitioners rely on operational intuition and guardrails that rarely survive implicit handoffs or rapid code churn.</td>
+          <td>Encoding <code>narrative.assumptions</code>, <code>non_goals</code>, <code>acceptable_interrupts</code>, and <code>Chesterton's Fence</code> directly in manifests prevents lightspeed edits from deleting vital constraints silently.</td>
+        </tr>
+        <tr>
+          <td><strong>Extended Mind, Distributed Cognition &amp; Stigmergy</strong></td>
+          <td>Andy Clark &amp; David Chalmers (<a href="https://consc.net/papers/extended.html" target="_blank" rel="noopener">The Extended Mind, 1998</a>), Edwin Hutchins (<em>Cognition in the Wild</em>), and Pierre-Paul Grassé's stigmergy: reliable cognitive work uses structured external artifacts left cleanly in the shared environment.</td>
+          <td>Co-locating <code>AGENTS.md</code>, <code>SKILL.md</code>, <code>panoramic.catalog.v1</code>, Groma/Graphify topology, and signed handoffs beside code shapes agent reasoning in the context window by verifiable affordance rather than guesswork.</td>
+        </tr>
+        <tr>
+          <td><strong>Nyquist-Shannon Sampling &amp; Resolution Fidelity</strong></td>
+          <td>Claude Shannon's sampling theorem: observing at too coarse a cadence aliases away faster internal oscillations.</td>
+          <td>Telemetry and boundary capture must resolve the fastest consequential state transition (and preserve <code>held</code>, <code>deferred</code>, <code>rejected</code>, <code>failed</code>, and <code>NO DATA</code>) instead of flattening outcomes into coarse poll averages.</td>
+        </tr>
+        <tr>
+          <td><strong>Noosphere Tempered by Careful Bonsai Pruning (<em>Via Negativa</em>)</strong></td>
+          <td>Vernadsky and Teilhard de Chardin's noosphere (cumulative layer of externalized thought) disciplined by Nassim Taleb's <em>Via Negativa</em>, Occam's Razor, and <em>Careful Bonsai Pruning</em>.</td>
+          <td>Unpruned AI docs create context rot (<code>Jevons Paradox</code> in the prompt window). Pruning speculative bloat leaves a miniature, load-bearing bonsai garden where every ambient concept connects to real tracked decision points.</td>
         </tr>
       </tbody>
     </table>

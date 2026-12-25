@@ -11,6 +11,7 @@ image: /assets/images/og-learn.png
   <p class="lede">You do not need Kubernetes, vendor trials, or heavy agents to get started. Inspect a real silent failure right in your browser, prove it locally in two commands, and pick up extra depth at your own pace.</p>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">Step 1: See the 4% Drop</a>
+    <a class="btn" href="{{ '/syllabus/' | relative_url }}">7-Module Cross-Series Syllabus</a>
     <a class="btn" href="{{ '/livestream/' | relative_url }}">90-Min Masterclass Script</a>
     <a class="btn" href="{{ '/viewer/?preset=comparison' | relative_url }}">Live Evidence Viewer</a>
   </div>
@@ -89,7 +90,8 @@ bash examples/livestream-rewatch/run.sh --list
 make livestream</code></pre>
   <div class="cta-row">
     <a class="btn primary" href="{{ '/livestream/' | relative_url }}">Open Full 10-Act Masterclass Script</a>
-    <a class="btn" href="{{ '/series/' | relative_url }}">Browse Season 1 Episodes</a>
+    <a class="btn" href="{{ '/syllabus/' | relative_url }}">Follow the 7-Module Syllabus</a>
+    <a class="btn" href="{{ '/series/' | relative_url }}">Browse Season 1 &amp; 2 Episodes</a>
     <a class="btn" href="{{ '/lineage/' | relative_url }}">Explore AOP, Seams &amp; Reading Map</a>
   </div>
 </section>

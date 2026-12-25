@@ -12,6 +12,7 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
   <p class="lede">{{ c.thesis }}</p>
   <div class="cta-row">
     <a class="btn primary" href="{{ c.channel_url }}" target="_blank" rel="noopener">Channel: @just3ws-mike</a>
+    <a class="btn" href="{{ '/syllabus/' | relative_url }}">7-Module Cross-Series Syllabus</a>
     <a class="btn" href="{{ '/with-vs-without/' | relative_url }}">Start With: With vs. Without</a>
     <a class="btn" href="{{ '/viewer/?preset=comparison' | relative_url }}">Open Live Evidence Viewer</a>
   </div>
