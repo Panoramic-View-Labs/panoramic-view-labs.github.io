@@ -441,7 +441,7 @@ export function deriveBoardStateFromTelemetry(events, upToIdx) {
     players[0].targetHalo = null;
     players[1].targetHalo = null;
 
-    if (ev.kind === "match.bootstrap" && Array.isArray(p.players)) {
+    if ((ev.kind === "match.bootstrap" || ev.kind === "match.bootstrap.ingress") && Array.isArray(p.players)) {
       for (const pl of p.players) {
         if (pl.index === 0 || pl.index === 1) {
           players[pl.index] = makeEmptyPlayer(pl.index, { ...pl, startingLifepoints: p.startingLifepoints ?? 20 });
@@ -550,9 +550,16 @@ export function deriveBoardStateFromTelemetry(events, upToIdx) {
 
 function normalizeUploadedRecord(raw, idx) {
   // Accept both native Phalanx PanoramicRecord and panoramic.event.v1
-  const p = raw.extensions?.payload ?? raw.payload ?? {};
-  const kind = raw.kind || raw.checkpoint_id || "telemetry.event";
+  const ext = raw.extensions || {};
+  const p = ext.payload ?? raw.payload ?? {};
+  const kind = raw.kind || ext.kind || raw.checkpoint_id || "telemetry.event";
   const lane = raw.lane || raw.stage || "game-engine";
+  const seq = raw.sequence_number ?? ext.sequence_number ?? idx;
+  const phaseBefore = raw.phase_before ?? ext.phase_before;
+  const phaseAfter = raw.phase_after ?? ext.phase_after;
+  const playerIndex = raw.player_index ?? ext.player_index ?? p.playerIndex ?? null;
+  const actionType = raw.action_type ?? ext.action_type ?? null;
+  const label = raw.label ?? ext.label ?? kind;
   let layerIdx = 2;
   let compIdx = 0;
   if (lane === "bot-evaluator" || kind === "bot.decision") { layerIdx = 0; compIdx = 1; }
@@ -563,12 +570,12 @@ function normalizeUploadedRecord(raw, idx) {
   else if (kind === "game.phase.end" || kind.endsWith(".egress") || raw.boundary?.role === "egress") { layerIdx = 3; compIdx = 1; }
 
   return {
-    seq: raw.sequence_number ?? raw.extensions?.sequence_number ?? idx,
+    seq,
     ts: raw.timestamp || raw.observed_at || new Date().toISOString(),
-    match_id: raw.match_id || raw.journey_id || "phalanx-match",
-    turn: p.turnNumber ?? raw.sequence_number ?? Math.floor(idx / 3),
-    phase: raw.phase_after || raw.phase_before || p.phaseAfter || p.to || p.from || "MatchRun",
-    nested_depth: (kind === "game.phase.start" || kind === "game.phase.end" || kind.startsWith("engine.") || kind === "match.bootstrap") ? 1 : 2,
+    match_id: ext.match_id || raw.match_id || raw.journey_id || "phalanx-match",
+    turn: p.turnNumber ?? seq ?? Math.floor(idx / 3),
+    phase: phaseAfter || phaseBefore || p.phaseAfter || p.to || p.from || "MatchRun",
+    nested_depth: (kind === "game.phase.start" || kind === "game.phase.end" || kind.startsWith("engine.") || kind.startsWith("match.bootstrap")) ? 1 : 2,
     lane,
     layerIdx,
     compIdx,
@@ -576,14 +583,14 @@ function normalizeUploadedRecord(raw, idx) {
     role: raw.role || raw.boundary?.role || "checkpoint",
     pair_id: raw.pair_id || raw.boundary?.pair_id || null,
     workflow_id: raw.workflow_id || "combat.resolution",
-    player_index: raw.player_index ?? p.playerIndex ?? null,
-    action_type: raw.action_type || null,
-    error_code: raw.error_code || null,
+    player_index: playerIndex,
+    action_type: actionType,
+    error_code: raw.error_code || raw.gate?.reason_code || null,
     duration_ms: raw.duration_ms ?? raw.timing?.duration_ms ?? 0,
-    state_hash_before: raw.state_hash_before || null,
-    state_hash_after: raw.state_hash_after || null,
-    turn_hash: raw.turn_hash || raw.extensions?.turn_hash || null,
-    label: raw.label || kind,
+    state_hash_before: raw.state_hash_before || ext.state_hash_before || null,
+    state_hash_after: raw.state_hash_after || ext.state_hash_after || null,
+    turn_hash: raw.turn_hash || ext.turn_hash || null,
+    label,
     payload: p
   };
 }
