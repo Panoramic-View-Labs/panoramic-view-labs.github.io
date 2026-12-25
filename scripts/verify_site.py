@@ -70,6 +70,7 @@ REQUIRED_OUTPUTS = [
     "assets/video/short-4d-mapper-gear-sampling.vtt",
     "assets/video/phalanx-duel-layer-telemetry-16x9.vtt",
     "assets/video/short-phalanx-duel-board-derived-9x16.vtt",
+    "assets/diagrams/evidence-gated-work-loop.svg",
     "assets/diagrams/otel-circulation-topologies.svg",
     "assets/diagrams/roadmap-dag.svg",
     "assets/diagrams/with-vs-without.svg",

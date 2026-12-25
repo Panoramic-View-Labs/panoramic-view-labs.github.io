@@ -68,16 +68,21 @@ npx skills add panoramicviewlabs/spec
   <li>Record verified patterns with <code>zdots-ctx add-lesson</code> and open gaps via <code>zdots-issue --reporter &lt;agent&gt;</code> so subsequent human and agent sessions build on a verified map.</li>
 </ul>
 
-<h2>5. Practical Order for Reliable Agent Environments</h2>
+<h2>5. Evidence-Gated Work Loop for Reliable Agent Environments</h2>
 
-<p>To keep coding agents grounded as velocity grows, earn trust from the environment outward instead of piling fragile prose rules onto an unverified codebase. Inspired by Lauren Tan's AI Engineer CODE talk (<a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener">All Code Is Slop (Except Mine)</a>) and aligned with Panoramic View's three truth accounts, follow this operational order:</p>
+<p>Earning trust around coding agents is a <strong>work loop with evidence gates</strong>, not a linear ladder where confidence rises automatically just because steps finished. Inspired by Lauren Tan's AI Engineer CODE talk (<a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener">All Code Is Slop (Except Mine)</a>) and aligned with Panoramic View's three truth accounts, strengthen the surrounding environment first and route every miss back to the map or check:</p>
+
+<figure class="diagram">
+  <img src="{{ '/assets/diagrams/evidence-gated-work-loop.svg' | relative_url }}" alt="Evidence-gated work loop moving from Frame, Map, Check, and Observe into an Evidence Gate that routes to Widen Automation, Human Judgment, or Revise Map or Check." />
+  <figcaption>Understand -> make checkable -> inspect -> expand carefully, with an explicit loop back to re-map or update checks whenever evidence disagrees.</figcaption>
+</figure>
 
 <ol>
-  <li><strong>Clarify the system and the question:</strong> Compare the intended workflow against the implemented codebase and observed runtime behavior before instrumenting or changing code. Do not assume the initial problem framing is right.</li>
-  <li><strong>Turn repeated corrections into checks:</strong> Prefer a schema, unit test, lint rule, or seam contract over another markdown instruction agents must remember, keeping prose rules only for judgment calls.</li>
-  <li><strong>Treat model critique as review input:</strong> A second model family can surface helpful blind spots, but model agreement is not evidence. Accept findings only when confirmed against source code, schemas, traces, tests, or formal proofs.</li>
-  <li><strong>Inspect artifacts and runtime behavior:</strong> Review screenshots, trace waterfalls, terminal logs, cohort baselines (<code>cohort=control</code> vs. <code>operational</code>), and explicit gate dispositions (<code>held</code>, <code>deferred</code>, <code>rejected</code>, <code>failed</code>, and <code>NO DATA</code>) rather than trusting single pass/fail checkboxes or self-reported metrics.</li>
-  <li><strong>Automate in layers:</strong> Harden the inner verification loop first; expand automation only as failure modes become observable and manageable, keeping human judgment at consequential one-way-door decisions.</li>
+  <li><strong>Frame:</strong> Clarify what the actor is trying to do and ask what part of the stated framing might be wrong before instrumenting or changing code. Compare intended workflow with implementation and runtime reality.</li>
+  <li><strong>Map:</strong> Connect the intended path to the implemented path (or for web surfaces, connect page purpose, breadcrumbs, section anchors, related work, and return paths).</li>
+  <li><strong>Check:</strong> Turn repeated corrections into schemas, tests, lint rules with clear fix guidance, shared landmarks, or seam boundaries rather than another prose instruction agents must remember.</li>
+  <li><strong>Observe:</strong> Inspect real runtime artifacts: screenshots across viewports (<code>1440px</code>/<code>390px</code>/<code>320px</code>), keyboard/zoom/overflow telemetry, trace waterfalls (<code>cohort=control</code> vs. <code>operational</code>), and explicit gate dispositions (<code>held</code>, <code>deferred</code>, <code>rejected</code>, <code>failed</code>, and <code>NO DATA</code>).</li>
+  <li><strong>Evidence Gate -&gt; Widen, Judge, or Revise:</strong> Widen automation only across checked, observable scope. Route ambiguity and consequential one-way doors to <strong>Human Judgment</strong>. When evidence disagrees or new failures surface, loop back explicitly to <strong>Revise the Map or Check</strong>.</li>
 </ol>
 
-<p><strong>Source qualification:</strong> Secondary exploration prompts (such as adversarial "hostile judge" framing or "10x better" ambition exercises popularized in derivative summaries) are useful brainstorming tools, not empirical proof or prescribed method. Map the gap, make the relevant behavior checkable, inspect the runtime evidence, then widen trust based on observed results.</p>
+<p><strong>Discipline on critique and prompts:</strong> Treat second-model review and brainstorming prompts (such as adversarial critique or hypothetical targets from derivative summaries) as leads to investigate, never as evidence. Accept changes only when source code, contracts, traces, tests, and proofs agree.</p>
