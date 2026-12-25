@@ -26,6 +26,8 @@ REQUIRED_OUTPUTS = [
     "lineage/index.html",
     "concepts/index.html",
     "syllabus/index.html",
+    "syllabus/corpus.json",
+    "assets/js/panoramic-syllabus.js",
     "system-as-machine/index.html",
     "gates-and-waits/index.html",
     "semconv/index.html",
@@ -157,6 +159,32 @@ def main() -> int:
                 f"{rel_html}: missing top breadcrumb or bottom onward navigation landmark -> "
                 "fix: verify page uses default layout and registers its URL in _data/page_graph.yml"
             )
+
+    corpus_file = SITE / "syllabus/corpus.json"
+    if corpus_file.is_file():
+        import json
+
+        corpus = json.loads(corpus_file.read_text(encoding="utf-8"))
+        c_keys = {c["id"] for c in corpus.get("concepts", [])}
+        cit_keys = {c["id"] for c in corpus.get("citations", [])}
+        prf_keys = {p["id"] for p in corpus.get("proofs", [])}
+        mod_keys = {m["id"] for m in corpus.get("modules", [])}
+        for m in corpus.get("modules", []):
+            for ck in m.get("concept_keys", []):
+                if ck not in c_keys:
+                    errors.append(f"syllabus/corpus.json: unknown concept_key '{ck}' in {m['id']}")
+            for ctk in m.get("citation_keys", []):
+                if ctk not in cit_keys:
+                    errors.append(f"syllabus/corpus.json: unknown citation_key '{ctk}' in {m['id']}")
+            for pk in m.get("proof_keys", []):
+                if pk not in prf_keys:
+                    errors.append(f"syllabus/corpus.json: unknown proof_key '{pk}' in {m['id']}")
+            for pre in m.get("prerequisites", []) + m.get("unlocks", []):
+                if pre not in mod_keys:
+                    errors.append(f"syllabus/corpus.json: unknown module ref '{pre}' in {m['id']}")
+        for e in corpus.get("edges", []):
+            if e["source"] not in c_keys or e["target"] not in c_keys:
+                errors.append(f"syllabus/corpus.json: broken edge {e}")
 
     if errors:
         for e in errors:

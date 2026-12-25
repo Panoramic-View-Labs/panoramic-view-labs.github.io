@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /syllabus/corpus.json
+---
+{% assign s = site.data.syllabus %}
+{
+  "schema": "pvl.syllabus.corpus.v2",
+  "title": {{ s.title | jsonify }},
+  "subtitle": {{ s.subtitle | jsonify }},
+  "thesis": {{ s.thesis | jsonify }},
+  "canonical_url": "{{ '/syllabus/' | absolute_url }}",
+  "corpus_url": "{{ '/syllabus/corpus.json' | absolute_url }}",
+  "stats": {
+    "tracks": {{ s.cross_series.size }},
+    "modules": {{ s.modules.size }},
+    "concepts": {{ s.concepts.size }},
+    "citations": {{ s.citations.size }},
+    "proofs": {{ s.proofs.size }},
+    "edges": {{ s.edges.size }}
+  },
+  "vector_axes": {{ s.vector_axes | jsonify }},
+  "cross_series": {{ s.cross_series | jsonify }},
+  "modules": {{ s.modules | jsonify }},
+  "concepts": {{ s.concepts | jsonify }},
+  "citations": {{ s.citations | jsonify }},
+  "proofs": {{ s.proofs | jsonify }},
+  "edges": {{ s.edges | jsonify }}
+}

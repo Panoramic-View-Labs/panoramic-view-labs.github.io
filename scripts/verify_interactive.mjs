@@ -187,7 +187,28 @@ try {
       throw new Error(`Cmd+Shift+K palette interaction failed on ${vp.name}: ${JSON.stringify(paletteCheck)}`);
     }
 
-    console.log(`${vp.name}: viewer=[${viewerCheck.text.slice(0, 70)}...] phx=[${phalanxCheck.text}] real=[${phxRealCheck.cursor}] paletteMatches=${paletteCheck.visible} OK`);
+    const syllabusCheck = await navAndAssertClean("/syllabus/", `(() => {
+      document.querySelector('[data-filter="bridges"]')?.click();
+      document.querySelector('[data-filter="all"]')?.click();
+      const targetBtn = document.querySelector('[data-syll-focus="m3-sampling-and-requisite-variety"]');
+      targetBtn?.click();
+      const inspText = document.getElementById("syll-inspector")?.textContent || "";
+      const jumpBtn = document.querySelector('#syll-inspector .syll-jump');
+      jumpBtn?.click();
+      const jumpedText = document.getElementById("syll-inspector")?.textContent || "";
+      return {
+        nodes: document.querySelectorAll("#syll-graph-svg .syll-node").length,
+        inspText: inspText.slice(0, 120),
+        jumped: jumpedText.length > 0 && jumpedText !== inspText,
+        text: [inspText, jumpedText].join(" | "),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+      };
+    })()`);
+    if (syllabusCheck.nodes < 40 || !syllabusCheck.jumped) {
+      throw new Error(`/syllabus/ graph/vector interaction failed on ${vp.name}: ${JSON.stringify(syllabusCheck)}`);
+    }
+
+    console.log(`${vp.name}: viewer=[${viewerCheck.text.slice(0, 70)}...] phx=[${phalanxCheck.text}] syllabus=[nodes=${syllabusCheck.nodes}] paletteMatches=${paletteCheck.visible} OK`);
   }
 
   if (runtimeErrors.length > 0) {

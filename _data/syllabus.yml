@@ -1,23 +1,339 @@
-title: "Panoramic View & The Sound Above: 7-Module Conceptual Syllabus"
+title: "Panoramic View & The Sound Above: 8-Module Keyed Conceptual Syllabus"
 subtitle: "Learning as We Go Across Panoramic View Labs, The Sound Above, Studio Workbench & Ramblin' & AImblin'"
+version: "syllabus.corpus.v2"
+corpus_url: "https://panoramicviewlabs.github.io/syllabus/corpus.json"
 thesis: >-
   Every concept earns its keep twice: first in lived practitioner intuition and human
-  craft (The Sound Above & Studio Workbench), then as a falsifiable boundary rule
-  or extracted historical synthesis (Panoramic View Labs & Ramblin' & AImblin').
+  craft (The Sound Above & Studio Workbench), then as a falsifiable boundary rule,
+  Z3 proof invariant, or extracted historical synthesis (Panoramic View Labs & Ramblin' & AImblin').
+
+vector_axes:
+  - id: "seams"
+    label: "Seams & Causality"
+    description: "Boundary ingress/egress conservation, AOP join points, and silent-drop visibility."
+  - id: "sampling"
+    label: "Sampling & Refraction"
+    description: "Nyquist resolution, tail-sampling fidelity, optical dispersion across seams, and light-cone observers."
+  - id: "flow"
+    label: "Socio-Technical Flow"
+    description: "Conway boundaries, Hyrum's Law coupling, Little's Law queues, and bottleneck stabilization."
+  - id: "formalism"
+    label: "Proofs & Contracts"
+    description: "Z3 SMT verification, Draft 2020-12 JSON Schemas, replay hashes, and gate invariants."
+  - id: "epistemology"
+    label: "Epistemology & Cognitive Reach"
+    description: "Falsificationism, bisociation across graphs, tacit knowledge externalization, and careful bonsai pruning."
 
 cross_series:
-  - name: "Panoramic View Labs"
+  - id: "track:pvl"
+    name: "Panoramic View Labs"
     role: "Open specs, Z3 invariants, boundary telemetry, and Blinkenlights walkthroughs"
     url: "https://panoramicviewlabs.github.io/series/"
-  - name: "The Sound Above"
+  - id: "track:sound-above"
+    name: "The Sound Above"
     role: "Oral history of software craftsmanship, communication, and human systems (Season 1)"
     url: "https://www.just3ws.com/series/the-sound-above/"
-  - name: "Studio Workbench"
+  - id: "track:studio-workbench"
+    name: "Studio Workbench"
     role: "Hands-on desk problem solving, audio forensics, and live watch-and-react sessions"
     url: "https://www.just3ws.com/series/studio-workbench/"
-  - name: "Ramblin' & AImblin'"
+  - id: "track:ramblin-aimblin"
+    name: "Ramblin' & AImblin'"
     role: "Source-grounded AI 8-Ball extractions turning archival sparks into paired videos & essays"
     url: "https://www.just3ws.com/series/ramblin-aimblin/"
+
+proofs:
+  - id: "prf:pair-conservation"
+    title: "1:1 Boundary Pair Conservation & Causal Sequence Order"
+    solver: "Z3 SMT-LIB2 (unsat negation)"
+    source_path: "https://github.com/panoramicviewlabs/spec/blob/main/docs/proofs/01_pair_conservation.smt2"
+    site_url: "/experiments/"
+    claim: "Every opened ingress settles 1:1 into ClosedEgress, ClosedError, or TimeoutInterrupt without silent disappearance or sequence inversion."
+  - id: "prf:cohort-no-data"
+    title: "Cohort Isolation & Explicit NO DATA Distinction"
+    solver: "Z3 SMT-LIB2 (unsat negation)"
+    source_path: "https://github.com/panoramicviewlabs/spec/blob/main/docs/proofs/02_cohort_no_data_isolation.smt2"
+    site_url: "/viewer/?preset=comparison&cohort=control"
+    claim: "Growing control cohort volume leaves operational SLIs invariant, and zero operational samples resolve strictly to NoData rather than fake 0% health."
+  - id: "prf:sampling-bounds"
+    title: "Gear-Ratio Sampling vs. Stratified Seam Retention & FOQA"
+    solver: "Z3 SMT-LIB2 (unsat negation)"
+    source_path: "https://github.com/panoramicviewlabs/spec/blob/main/docs/proofs/03_stratified_sampling_bounds.smt2"
+    site_url: "/mapper/"
+    claim: "Seam-bound tail + FOQA near-miss retention catches inner-wheel faults when effective_rate > 0 and quota >= 1; Horvitz-Thompson recovers 100% fault rate visibility."
+  - id: "prf:phalanx-fold"
+    title: "Deterministic Board Fold From Layer Telemetry (655 Events)"
+    solver: "Deterministic Replay + SHA-256 Hash Chain"
+    source_path: "https://panoramicviewlabs.github.io/assets/data/phalanx-real-match.jsonl"
+    site_url: "/phalanx/"
+    claim: "Live MatchActor trace across L1-L4 folds deterministically into the exact 2x4 combat board with open_pairs=0 and gate rejections intact."
+  - id: "prf:narrative-conformance"
+    title: "Four-Theorem Panoramic Conformance & Narrative Claim Contract"
+    solver: "Z3 + RSpec (6 specs, all_proved=true)"
+    source_path: "https://www.just3ws.com/panoramic-view/"
+    site_url: "/sensemaking/"
+    claim: "Verifies structural schema completeness, narrative tension classification, and evidence-backed publication gates."
+
+citations:
+  - id: "cit:beer-1979"
+    authors: "Stafford Beer"
+    year: "1979 / 2001"
+    title: "The Heart of Enterprise & POSIWID (Valladolid Address)"
+    kind: "book / cybernetics"
+    ref: "John Wiley & Sons; The Purpose of a System Is What It Does"
+    url: "/concepts/#cluster-paradoxes"
+  - id: "cit:feathers-2004"
+    authors: "Michael C. Feathers"
+    year: "2004"
+    title: "Working Effectively with Legacy Code (Characterization Tests & Seams)"
+    kind: "book"
+    ref: "Prentice Hall, ISBN 0-13-117705-2"
+    url: "https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055"
+  - id: "cit:kiczales-1997"
+    authors: "Gregor Kiczales, John Lamping, Anurag Mendhekar, Chris Maeda, Cristina Lopes, Jean-Marc Loingtier, John Irwin"
+    year: "1997"
+    title: "Aspect-Oriented Programming (ECOOP '97)"
+    kind: "paper"
+    ref: "Springer LNCS 1241, DOI 10.1007/BFb0053381"
+    url: "https://doi.org/10.1007/BFb0053381"
+  - id: "cit:fowler-2004"
+    authors: "Martin Fowler"
+    year: "2004"
+    title: "StranglerFigApplication"
+    kind: "article"
+    ref: "martinfowler.com/bliki"
+    url: "https://martinfowler.com/bliki/StranglerFigApplication.html"
+  - id: "cit:korzybski-1933"
+    authors: "Alfred Korzybski"
+    year: "1933"
+    title: "Science and Sanity (The Map Is Not the Territory)"
+    kind: "book"
+    ref: "Institute of General Semantics"
+    url: "/concepts/#cluster-epistemology"
+  - id: "cit:google-sre"
+    authors: "Google SRE"
+    year: "2016"
+    title: "Service Level Objectives (Site Reliability Engineering Ch. 4)"
+    kind: "book chapter"
+    ref: "O'Reilly Media / sre.google"
+    url: "https://sre.google/sre-book/service-level-objectives/"
+  - id: "cit:goodhart-1975"
+    authors: "Charles Goodhart (1975) & Marilyn Strathern (1997)"
+    year: "1975 / 1997"
+    title: "Problems of Monetary Management / 'Improving ratings': Audit in the British University System"
+    kind: "paper"
+    ref: "When a measure becomes a target, it ceases to be a good measure."
+    url: "https://www.just3ws.com/2026/12/23/nfrs-slis-slos-dora-devex-goodhart-and-jevons-paradox.html"
+  - id: "cit:jevons-1865"
+    authors: "William Stanley Jevons"
+    year: "1865"
+    title: "The Coal Question (Efficiency Gains Driving Total Consumption)"
+    kind: "book"
+    ref: "Macmillan and Co."
+    url: "/concepts/#cluster-paradoxes"
+  - id: "cit:dora-devex"
+    authors: "DORA; Abi Noda, Nicole Forsgren, Margaret-Anne Storey, Michaela Greiler"
+    year: "2023"
+    title: "DevEx: What Actually Drives Productivity"
+    kind: "paper"
+    ref: "ACM Queue"
+    url: "https://queue.acm.org/detail.cfm?id=3595878"
+  - id: "cit:shannon-1949"
+    authors: "Claude E. Shannon"
+    year: "1949"
+    title: "Communication in the Presence of Noise (Nyquist-Shannon Sampling Theorem)"
+    kind: "paper"
+    ref: "Proceedings of the IRE, 37(1)"
+    url: "/concepts/#cluster-epistemology"
+  - id: "cit:ashby-1956"
+    authors: "W. Ross Ashby"
+    year: "1956"
+    title: "An Introduction to Cybernetics (Law of Requisite Variety)"
+    kind: "book"
+    ref: "Chapman & Hall, London"
+    url: "/concepts/#cluster-sociotechnical"
+  - id: "cit:conway-1968"
+    authors: "Melvin E. Conway"
+    year: "1968"
+    title: "How Do Committees Invent?"
+    kind: "paper"
+    ref: "Datamation, April 1968"
+    url: "https://www.melconway.com/Home/Conways_Law.html"
+  - id: "cit:skelton-pais"
+    authors: "Matthew Skelton & Manuel Pais"
+    year: "2019"
+    title: "Team Topologies"
+    kind: "book"
+    ref: "IT Revolution Press"
+    url: "https://teamtopologies.com"
+  - id: "cit:evans-2003"
+    authors: "Eric Evans"
+    year: "2003"
+    title: "Domain-Driven Design: Tackling Complexity in the Heart of Software"
+    kind: "book"
+    ref: "Addison-Wesley"
+    url: "https://www.domainlanguage.com/ddd/"
+  - id: "cit:hyrum-law"
+    authors: "Hyrum Wright"
+    year: "2020"
+    title: "Hyrum's Law (All Observable Behaviors Become Contract)"
+    kind: "reference"
+    ref: "Software Engineering at Google / hyrumslaw.com"
+    url: "https://www.hyrumslaw.com/"
+  - id: "cit:little-1961"
+    authors: "John D. C. Little"
+    year: "1961"
+    title: "A Proof for the Queuing Formula: L = lambda * W"
+    kind: "paper"
+    ref: "Operations Research, 9(3)"
+    url: "/concepts/#cluster-sociotechnical"
+  - id: "cit:zhuangzi-cookding"
+    authors: "Zhuang Zhou (Zhuangzi Ch. 3) & Lin Yutang (1960)"
+    year: "c. 300 BCE / 1960"
+    title: "Cook Ding & The Importance of Understanding (Wu Wei)"
+    kind: "classical text"
+    ref: "ctext.org/zhuangzi/nourishing-the-lord-of-life"
+    url: "https://ctext.org/zhuangzi/nourishing-the-lord-of-life"
+  - id: "cit:gall-chesterton"
+    authors: "John Gall (1975) & G.K. Chesterton (1929)"
+    year: "1929 / 1975"
+    title: "Gall's Law (Systemantics) & Chesterton's Fence (The Thing)"
+    kind: "books"
+    ref: "Incremental working systems & articulated constraints"
+    url: "/concepts/#cluster-sociotechnical"
+  - id: "cit:popper-1963"
+    authors: "Karl R. Popper"
+    year: "1963"
+    title: "Conjectures and Refutations (Falsificationism)"
+    kind: "book"
+    ref: "Routledge"
+    url: "/concepts/#cluster-epistemology"
+  - id: "cit:polanyi-1966"
+    authors: "Michael Polanyi"
+    year: "1966"
+    title: "The Tacit Dimension (We Know More Than We Can Tell)"
+    kind: "book"
+    ref: "University of Chicago Press"
+    url: "/concepts/#cluster-epistemology"
+  - id: "cit:peirce-1878"
+    authors: "Charles Sanders Peirce"
+    year: "1878"
+    title: "How to Make Our Ideas Clear (Community of Inquiry & Intersubjectivity)"
+    kind: "paper"
+    ref: "Popular Science Monthly"
+    url: "/concepts/#cluster-epistemology"
+  - id: "cit:clark-chalmers-1998"
+    authors: "Andy Clark & David Chalmers"
+    year: "1998"
+    title: "The Extended Mind"
+    kind: "paper"
+    ref: "Analysis, 58(1): 7-19"
+    url: "https://consc.net/papers/extended.html"
+  - id: "cit:von-foerster-1981"
+    authors: "Heinz von Foerster (1981) & Dave Snowden"
+    year: "1981"
+    title: "Observing Systems (Second-Order Cybernetics) & Cynefin Framework"
+    kind: "book / framework"
+    ref: "Intersystems / The Cynefin Co"
+    url: "https://thecynefin.co/about-us/about-cynefin-framework/"
+  - id: "cit:tan-code"
+    authors: "Lauren Tan"
+    year: "2025"
+    title: "All Code Is Slop (Except Mine) - Deterministic Agent Environments"
+    kind: "talk"
+    ref: "AI Engineer CODE (YouTube O_zcc6Xl12g)"
+    url: "https://www.youtube.com/watch?v=O_zcc6Xl12g"
+  - id: "cit:chiang-1998"
+    authors: "Ted Chiang"
+    year: "1998"
+    title: "Story of Your Life (Fermat's Principle of Least Time & Variational Perception)"
+    kind: "fiction / mathematics bridge"
+    ref: "Adapted as Arrival (2016); variational vs. sequential mechanics"
+    url: "/concepts/#cluster-epistemology"
+  - id: "cit:koestler-1964"
+    authors: "Arthur Koestler"
+    year: "1964"
+    title: "The Act of Creation (Bisociation Across Independent Matrices)"
+    kind: "book"
+    ref: "Hutchinson / Macmillan"
+    url: "/concepts/#cluster-epistemology"
+  - id: "cit:kauffman-2000"
+    authors: "Stuart A. Kauffman"
+    year: "2000"
+    title: "Investigations (The Adjacent Possible & Prigogine Bifurcations)"
+    kind: "book"
+    ref: "Oxford University Press"
+    url: "/concepts/#cluster-epistemology"
+  - id: "cit:engelbart-1962"
+    authors: "Douglas C. Engelbart"
+    year: "1962"
+    title: "Augmenting Human Intellect: A Conceptual Framework (Bootstrapping)"
+    kind: "report"
+    ref: "SRI Summary Report AFOSR-3223"
+    url: "/concepts/#cluster-epistemology"
+  - id: "cit:burt-granovetter"
+    authors: "Mark S. Granovetter (1973) & Ronald S. Burt (1992)"
+    year: "1973 / 1992"
+    title: "Strength of Weak Ties & Structural Holes"
+    kind: "papers / book"
+    ref: "American Journal of Sociology 78(6); Harvard University Press"
+    url: "/concepts/#cluster-sociotechnical"
+  - id: "cit:w3c-otel"
+    authors: "W3C Trace Context & OpenTelemetry Contributors"
+    year: "2020-2026"
+    title: "W3C Trace Context & OTel Distributed Tracing Specifications"
+    kind: "specification"
+    ref: "w3.org/TR/trace-context/"
+    url: "https://www.w3.org/TR/trace-context/"
+  - id: "cit:z3-prover"
+    authors: "Leonardo de Moura & Nikolaj Bjorner"
+    year: "2008-2026"
+    title: "Z3 Theorem Prover & SMT-LIB2"
+    kind: "solver / guide"
+    ref: "github.com/Z3Prover/z3"
+    url: "https://microsoft.github.io/z3guide/docs/logic/intro/"
+  - id: "cit:buckaroo-bonsais"
+    authors: "Mike Hall"
+    year: "2022-2026"
+    title: "The Buckaroo Bonsais (~2022 Hackathon Linter, Nov 2023 Local Ollama, Feb 2024 OTel/Schema Inference, Dec 2024 Bonsai Pruning)"
+    kind: "primary archive"
+    ref: "From Confluence linter + multi-step OTel batch tracing to PVL"
+    url: "https://www.just3ws.com/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html"
+  - id: "cit:just3ws-dashboard"
+    authors: "Mike Hall"
+    year: "2026"
+    title: "The Dashboard That Couldn't Hear / Restoring a Hidden 4%"
+    kind: "essay + video"
+    ref: "just3ws.com"
+    url: "https://www.just3ws.com/ai/series/ramblin-aimblin/the-dashboard-that-couldnt-hear-recut/"
+  - id: "cit:just3ws-char-testing"
+    authors: "Mike Hall"
+    year: "2026"
+    title: "Characterization Testing From Boundary Telemetry and AOP Seams"
+    kind: "essay"
+    ref: "just3ws.com"
+    url: "https://www.just3ws.com/2026/12/23/characterization-testing-from-boundary-telemetry-and-aop-seams.html"
+  - id: "cit:just3ws-otel-rollout"
+    authors: "Mike Hall"
+    year: "2026"
+    title: "Rolling Out OpenTelemetry in the Real World: Rails to Mainframe"
+    kind: "essay"
+    ref: "just3ws.com"
+    url: "https://www.just3ws.com/ai/2026/08/30/rolling-out-opentelemetry-in-the-real-world/"
+  - id: "cit:just3ws-my-bonsai"
+    authors: "Mike Hall"
+    year: "2026"
+    title: "My: The Knowledge Layer That Remembers (Careful Bonsai Pruning)"
+    kind: "essay"
+    ref: "just3ws.com"
+    url: "https://www.just3ws.com/2026/09/06/my-the-knowledge-layer-that-remembers.html"
+  - id: "cit:just3ws-pavel"
+    authors: "Mike Hall"
+    year: "2026"
+    title: "Mapping Reality With Pavel: Causal Sweeps, Narrative Contracts & Season 2"
+    kind: "essay"
+    ref: "just3ws.com"
+    url: "https://www.just3ws.com/2026/12/23/mapping-reality-with-pavel-causal-sweeps-and-narrative-diffs.html"
 
 modules:
   - id: "m1-seams-and-posiwid"
@@ -25,6 +341,16 @@ modules:
     title: "POSIWID, Seams & Silent Drops"
     guiding_question: "Where do dashboards report 100% green while real work vanishes silently between boundaries?"
     cluster_ref: "/concepts/#cluster-seams"
+    prerequisites: []
+    unlocks: ["m2-reliability-and-goodhart", "m5-craft-and-deterministic-seams"]
+    vector: [0.95, 0.35, 0.45, 0.85, 0.55]
+    concept_keys: ["k:posiwid", "k:seams", "k:aop-join-points", "k:map-territory", "k:pair-conservation"]
+    citation_keys: ["cit:beer-1979", "cit:feathers-2004", "cit:kiczales-1997", "cit:korzybski-1933", "cit:w3c-otel", "cit:just3ws-dashboard"]
+    proof_keys: ["prf:pair-conservation"]
+    subtopics:
+      - "Distinguishing stated API promises from observed runtime effects (POSIWID)."
+      - "Pinning ingress, egress, and interrupt pairs without refactoring the interior first."
+      - "Wiring 2009 Post# / HttpModule filter join points onto W3C traceparent and boundary_pair_id."
     concepts:
       - "Stafford Beer POSIWID"
       - "Michael Feathers Architectural Seams"
@@ -46,6 +372,16 @@ modules:
     title: "SLIs, Cohorts & Escaping Goodhart's Law"
     guiding_question: "When does a metric stop measuring reality and start poisoning incentives or baselines?"
     cluster_ref: "/concepts/#cluster-reliability"
+    prerequisites: ["m1-seams-and-posiwid"]
+    unlocks: ["m3-sampling-and-requisite-variety", "m4-sociotechnical-flow"]
+    vector: [0.65, 0.55, 0.70, 0.90, 0.65]
+    concept_keys: ["k:sli-slo-sla", "k:goodhart", "k:jevons-paradox", "k:cohort-isolation", "k:honest-no-data"]
+    citation_keys: ["cit:google-sre", "cit:goodhart-1975", "cit:jevons-1865", "cit:dora-devex", "cit:z3-prover"]
+    proof_keys: ["prf:cohort-no-data"]
+    subtopics:
+      - "Separating architectural qualities (NFR) from empirical telemetry (SLI) and error budgets (SLO)."
+      - "Quarantining synthetic probe / chaos traffic (cohort=control) from customer operational percentiles."
+      - "Enforcing NO DATA honesty so zero-traffic windows never fabricate fake 100% or 0% availability."
     concepts:
       - "NFR -> SLI -> SLO -> SLA"
       - "Goodhart's Law"
@@ -67,6 +403,16 @@ modules:
     title: "Gear-Ratio Sampling, Gates & Requisite Variety"
     guiding_question: "Why does slow outer sampling hide fast inner bugs, and why must every interrupted flow retain its disposition?"
     cluster_ref: "/concepts/#cluster-sociotechnical"
+    prerequisites: ["m2-reliability-and-goodhart"]
+    unlocks: ["m4-sociotechnical-flow", "m8-variational-bisociation"]
+    vector: [0.80, 0.98, 0.50, 0.92, 0.60]
+    concept_keys: ["k:nyquist-shannon", "k:requisite-variety", "k:gates-waits", "k:dead-man-sweep"]
+    citation_keys: ["cit:shannon-1949", "cit:ashby-1956", "cit:z3-prover"]
+    proof_keys: ["prf:sampling-bounds", "prf:pair-conservation"]
+    subtopics:
+      - "Gear-ratio step-down aliasing vs. binding capture frequency to the fastest consequential transition."
+      - "Explicit interrupt dispositions (held, deferred, rejected, failed) replacing binary pass/fail erasure."
+      - "FOQA near-miss seam capture + Horvitz-Thompson exact weighting + dead-man timeout sweepers."
     concepts:
       - "Nyquist-Shannon Sampling"
       - "Ashby's Law of Requisite Variety"
@@ -88,6 +434,16 @@ modules:
     title: "Conway's Law, Hyrum's Law & Bottleneck Queues"
     guiding_question: "How do team communication boundaries and implicit API consumers become production lock-in?"
     cluster_ref: "/concepts/#cluster-sociotechnical"
+    prerequisites: ["m2-reliability-and-goodhart", "m3-sampling-and-requisite-variety"]
+    unlocks: ["m5-craft-and-deterministic-seams", "m6-epistemology-and-apparent-consensus"]
+    vector: [0.70, 0.40, 0.98, 0.65, 0.60]
+    concept_keys: ["k:conway", "k:team-topologies", "k:ddd-contexts", "k:hyrum-littles-law"]
+    citation_keys: ["cit:conway-1968", "cit:skelton-pais", "cit:evans-2003", "cit:hyrum-law", "cit:little-1961", "cit:just3ws-otel-rollout"]
+    proof_keys: ["prf:narrative-conformance"]
+    subtopics:
+      - "Inverse Conway manoeuvres aligning repo, contract, and team ownership before rewrites."
+      - "Surfacing Hyrum's Law runtime consumers behind anti-corruption layers before changing internals."
+      - "Bounding queue work-in-process via Little's Law (L = lambda * W) and explicit backpressure."
     concepts:
       - "Conway's Law & Inverse Conway"
       - "Team Topologies"
@@ -109,6 +465,16 @@ modules:
     title: "Wu Wei, Cook Ding & Deterministic Rules From Probabilistic Tools"
     guiding_question: "How do you move cleanly through dense legacy coupling without breaking what you do not yet understand?"
     cluster_ref: "/concepts/#cluster-craft"
+    prerequisites: ["m1-seams-and-posiwid", "m4-sociotechnical-flow"]
+    unlocks: ["m6-epistemology-and-apparent-consensus"]
+    vector: [0.90, 0.45, 0.65, 0.95, 0.70]
+    concept_keys: ["k:wu-wei-cook-ding", "k:chesterton-fence", "k:characterization-strangler", "k:deterministic-environment"]
+    citation_keys: ["cit:zhuangzi-cookding", "cit:gall-chesterton", "cit:feathers-2004", "cit:fowler-2004", "cit:tan-code", "cit:just3ws-char-testing"]
+    proof_keys: ["prf:phalanx-fold", "prf:pair-conservation"]
+    subtopics:
+      - "Navigating joints rather than hacking bones: characterization replay + Strangler Fig isolation."
+      - "Putting hard constraints into types, schemas, linters, and runtime gates around agents."
+      - "Deriving domain state (Phalanx 2x4 combat board + bot rejections) purely from causal layer signals."
     concepts:
       - "Wu Wei & Cook Ding's Blade"
       - "Chesterton's Fence"
@@ -130,6 +496,16 @@ modules:
     title: "Falsifiable Maps, Tacit Knowledge & Apparent Consensus"
     guiding_question: "When humans, code, telemetry, and AI agents hold different partial maps, how do they agree on reality?"
     cluster_ref: "/concepts/#cluster-epistemology"
+    prerequisites: ["m4-sociotechnical-flow", "m5-craft-and-deterministic-seams"]
+    unlocks: ["m7-bonsai-garden-ambient-context", "m8-variational-bisociation"]
+    vector: [0.65, 0.55, 0.72, 0.82, 0.96]
+    concept_keys: ["k:popper-falsification", "k:peirce-consensus", "k:polanyi-tacit", "k:second-order-cynefin"]
+    citation_keys: ["cit:popper-1963", "cit:peirce-1878", "cit:polanyi-1966", "cit:von-foerster-1981", "cit:just3ws-pavel"]
+    proof_keys: ["prf:narrative-conformance"]
+    subtopics:
+      - "Comparing Three Accounts (stated intent, implemented code, observed runtime) via explicit refutation deltas."
+      - "Anchoring distinct human/agent vocabularies on public Peircean criteria rather than private plausibility."
+      - "Separating proposal claims cleanly from checked contracts and operational proof."
     concepts:
       - "Popperian Falsificationism"
       - "Peirce Intersubjective Objectivity"
@@ -148,9 +524,19 @@ modules:
 
   - id: "m7-bonsai-garden-ambient-context"
     number: 7
-    title: "Careful Bonsai Pruning & The Ambient Noosphere"
-    guiding_question: "How do you wire curated foundational concepts right into AI working contexts without rotting into noosphere bloat?"
+    title: "Careful Bonsai Pruning, Buckaroo Bonsais & The Ambient Noosphere"
+    guiding_question: "How do you wire curated foundational concepts right into AI working contexts without rotting into cargo-cult bloat?"
     cluster_ref: "/concepts/#cluster-epistemology"
+    prerequisites: ["m6-epistemology-and-apparent-consensus"]
+    unlocks: ["m8-variational-bisociation"]
+    vector: [0.72, 0.45, 0.68, 0.78, 0.96]
+    concept_keys: ["k:extended-mind", "k:bonsai-pruning", "k:buckaroo-seed", "k:jevons-paradox"]
+    citation_keys: ["cit:clark-chalmers-1998", "cit:buckaroo-bonsais", "cit:just3ws-my-bonsai", "cit:jevons-1865", "cit:polanyi-1966"]
+    proof_keys: ["prf:narrative-conformance"]
+    subtopics:
+      - "Extended Mind & Stigmergy: AGENTS.md, SKILL.md, schemas, and handoffs shaping context around the task."
+      - "Buckaroo Bonsais origin: deterministic Proc lint + privacy-preserving local Ollama + multi-step OTel + JSON Schema inference."
+      - "Careful Bonsai Pruning: keeping nonlinear 'Squirrel!' branches reachable without drowning context in cargo-cult sprawl."
     concepts:
       - "Extended Mind (Clark & Chalmers)"
       - "Distributed Cognition & Stigmergy"
@@ -161,8 +547,278 @@ modules:
         url: "https://www.just3ws.com/2026/09/06/my-the-knowledge-layer-that-remembers.html"
       - label: "From 2009 AOP & Buckaroo Bonsais to OTel & PVL"
         url: "https://www.just3ws.com/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html"
-    sound_above_anchor: "Careful Bonsai Pruning + Buckaroo Bonsais (2024 Hackathon): deliberately shaping structure rather than piling more notes."
+    sound_above_anchor: "The Buckaroo Bonsais (2022 Hackathon -> Nov 2023 Ollama -> Feb 2024 OTel/Schema) + Careful Bonsai Pruning (Dec 2024)."
     sound_above_url: "https://www.just3ws.com/panoramic-view/"
     studio_workbench_kata: "Inspect how `AGENTS.md`, `SKILL.md`, `panoramic.catalog.v1.json`, and handoff files steer Pavel in-context across repos."
-    ramblin_aimblin_seed: "Synthesize UGtastic 'bonsai exercise' reflections + Feb 2024 Buckaroo Bonsais hackathon into an essay on ambient context hygiene."
-    reality_checkpoint: "Prune speculative abstractions regularly (`Ponytail`) and verify every ambient concept maps to an observed seam or gate."
+    ramblin_aimblin_seed: "Synthesize Buckaroo Bonsais Confluence/Ollama/OTel origins with 'Careful Bonsai Pruning' into an essay on earned context."
+    reality_checkpoint: "Prune speculative abstractions regularly and verify every ambient concept maps to an observed seam or gate."
+
+  - id: "m8-variational-bisociation"
+    number: 8
+    title: "Variational Geometry, Refractive Observation & Cross-Graph Bisociation"
+    guiding_question: "How do embedded observers refract both probables (AI) and possibles (proofs) through connected graphs to escape the words gap?"
+    cluster_ref: "/concepts/#cluster-epistemology"
+    prerequisites: ["m3-sampling-and-requisite-variety", "m6-epistemology-and-apparent-consensus", "m7-bonsai-garden-ambient-context"]
+    unlocks: []
+    vector: [0.76, 0.94, 0.62, 0.84, 0.99]
+    concept_keys: ["k:variational-paths", "k:optical-refraction", "k:adjacent-possible", "k:bisociation", "k:structural-holes", "k:bootstrapping-will"]
+    citation_keys: ["cit:chiang-1998", "cit:koestler-1964", "cit:kauffman-2000", "cit:engelbart-1962", "cit:burt-granovetter", "cit:von-foerster-1981"]
+    proof_keys: ["prf:sampling-bounds", "prf:phalanx-fold"]
+    subtopics:
+      - "Fermat's Principle of Least Time & Minkowski light cones: seeing the global geodesic surface instead of isolated steps."
+      - "Optical dispersion (Snell's Law) & Takens delay embeddings: seams split blurred execution spectra into legible invariants."
+      - "The Adjacent Possible & exogenous human variety: breaking probabilistic mode collapse without pretending physics mysticism."
+      - "Bisociation & Structural Holes: orchestrating typed graphs + semantic vectors + keys so human intent bridges the words gap."
+    concepts:
+      - "Fermat Least Time & Geodesic Surfaces"
+      - "Refractive Seams & Light-Cone Observation"
+      - "Adjacent Possible vs. Probabilistic Mode Collapse"
+      - "Bisociation, Structural Holes & Bootstrapped Human Will"
+    primary_reading:
+      - label: "Agent Sensemaking (Pavel)"
+        url: "https://panoramicviewlabs.github.io/sensemaking/"
+      - label: "The 4D+ Perspective Dashboard"
+        url: "https://panoramicviewlabs.github.io/4d-plus/"
+    sound_above_anchor: "The Words Gap & Cargo-Cult Fluency: earning exact names across disciplines rather than trusting performative AI."
+    sound_above_url: "https://www.just3ws.com/series/studio-workbench/"
+    studio_workbench_kata: "Explore any node in the Syllabus Vector & Graph Explorer below to inspect typed hops alongside 5D cosine-similarity bridges."
+    ramblin_aimblin_seed: "Bridge Ted Chiang's variational physics, Koestler's Bisociation, and Buckaroo Bonsais into a Workbench keynote on human will."
+    reality_checkpoint: "Require every cross-graph insight generated via vector/graph traversal to pass a binary gate or runtime refutation test before promotion."
+
+concepts:
+  - id: "k:posiwid"
+    label: "POSIWID"
+    module: "m1-seams-and-posiwid"
+    cluster_url: "/concepts/#cluster-paradoxes"
+    summary: "The Purpose of a System Is What It Does -- measure emitted behavior over aspirational documentation."
+    vector: [0.95, 0.30, 0.50, 0.70, 0.75]
+  - id: "k:seams"
+    label: "Architectural Seams"
+    module: "m1-seams-and-posiwid"
+    cluster_url: "/concepts/#cluster-seams"
+    summary: "Places where behavior can be observed or altered cleanly without editing tightly coupled internals."
+    vector: [0.98, 0.40, 0.55, 0.85, 0.50]
+  - id: "k:aop-join-points"
+    label: "AOP Join Points"
+    module: "m1-seams-and-posiwid"
+    cluster_url: "/concepts/#cluster-seams"
+    summary: "Declared before/around/after interception boundaries generalized into span and collector seams."
+    vector: [0.96, 0.45, 0.40, 0.80, 0.45]
+  - id: "k:map-territory"
+    label: "Map-Territory Non-Identity"
+    module: "m1-seams-and-posiwid"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Dashboards, diagrams, and catalogs remain models subject to reality drift unless anchored to live runtime."
+    vector: [0.75, 0.45, 0.50, 0.65, 0.94]
+  - id: "k:pair-conservation"
+    label: "1:1 Pair Conservation"
+    module: "m1-seams-and-posiwid"
+    cluster_url: "/concepts/#cluster-seams"
+    summary: "Every boundary ingress must resolve strictly to egress, explicit error, or timeout interrupt."
+    vector: [0.94, 0.50, 0.35, 0.99, 0.55]
+  - id: "k:sli-slo-sla"
+    label: "NFR -> SLI -> SLO -> SLA"
+    module: "m2-reliability-and-goodhart"
+    cluster_url: "/concepts/#cluster-reliability"
+    summary: "Cascading reliability chain separating qualitative needs, measured distributions, and error budgets."
+    vector: [0.60, 0.55, 0.72, 0.88, 0.55]
+  - id: "k:goodhart"
+    label: "Goodhart's Law"
+    module: "m2-reliability-and-goodhart"
+    cluster_url: "/concepts/#cluster-paradoxes"
+    summary: "Once an indicator becomes a target, actors optimize the metric while distorting underlying system health."
+    vector: [0.55, 0.45, 0.85, 0.55, 0.85]
+  - id: "k:jevons-paradox"
+    label: "Jevons Paradox"
+    module: "m2-reliability-and-goodhart"
+    cluster_url: "/concepts/#cluster-paradoxes"
+    summary: "Cheaper generation of code or telemetry increases total prompt noise and volume rather than clarity."
+    vector: [0.40, 0.50, 0.75, 0.50, 0.88]
+  - id: "k:cohort-isolation"
+    label: "Control vs. Operational Cohorts"
+    module: "m2-reliability-and-goodhart"
+    cluster_url: "/concepts/#cluster-reliability"
+    summary: "Quarantining synthetic tests and chaos probes from customer production SLO percentiles."
+    vector: [0.82, 0.72, 0.45, 0.96, 0.65]
+  - id: "k:honest-no-data"
+    label: "Honest NO DATA Calibration"
+    module: "m2-reliability-and-goodhart"
+    cluster_url: "/concepts/#cluster-reliability"
+    summary: "Keeping empty operational windows explicitly unknown instead of fabricating fake 100% or 0% health."
+    vector: [0.65, 0.65, 0.40, 0.95, 0.82]
+  - id: "k:nyquist-shannon"
+    label: "Nyquist-Shannon Sampling"
+    module: "m3-sampling-and-requisite-variety"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Sampling slower than 2x the fastest consequential transition aliases inner failures into invisibility."
+    vector: [0.78, 1.00, 0.35, 0.90, 0.68]
+  - id: "k:requisite-variety"
+    label: "Ashby Requisite Variety"
+    module: "m3-sampling-and-requisite-variety"
+    cluster_url: "/concepts/#cluster-sociotechnical"
+    summary: "A diagnostic controller must encode at least as many distinct states as the boundary modes it governs."
+    vector: [0.80, 0.85, 0.75, 0.82, 0.78]
+  - id: "k:gates-waits"
+    label: "Gates, Waits & Dispositions"
+    module: "m3-sampling-and-requisite-variety"
+    cluster_url: "/concepts/#cluster-seams"
+    summary: "Classifying explicit held, deferred, rejected, and failed outcomes separately from open grey waits."
+    vector: [0.92, 0.75, 0.55, 0.94, 0.60]
+  - id: "k:dead-man-sweep"
+    label: "Dead-Man Timeout Sweep"
+    module: "m3-sampling-and-requisite-variety"
+    cluster_url: "/concepts/#cluster-seams"
+    summary: "Sweeping unclosed pairs past TTL into TimeoutInterrupt so silence becomes measurable evidence."
+    vector: [0.90, 0.78, 0.42, 0.93, 0.55]
+  - id: "k:conway"
+    label: "Conway & Inverse Conway"
+    module: "m4-sociotechnical-flow"
+    cluster_url: "/concepts/#cluster-sociotechnical"
+    summary: "System architecture mirrors communication lines; align ownership before extracting modules."
+    vector: [0.65, 0.25, 0.99, 0.45, 0.72]
+  - id: "k:team-topologies"
+    label: "Team Topologies & Cognitive Load"
+    module: "m4-sociotechnical-flow"
+    cluster_url: "/concepts/#cluster-sociotechnical"
+    summary: "Structuring stream, enabling, complicated-subsystem, and platform modes to bound complexity."
+    vector: [0.55, 0.25, 0.98, 0.45, 0.74]
+  - id: "k:ddd-contexts"
+    label: "DDD Bounded Contexts"
+    module: "m4-sociotechnical-flow"
+    cluster_url: "/concepts/#cluster-sociotechnical"
+    summary: "Protecting ubiquitous language and data schemas across explicit anti-corruption boundaries."
+    vector: [0.85, 0.30, 0.88, 0.76, 0.70]
+  - id: "k:hyrum-littles-law"
+    label: "Hyrum's Law & Little's Law"
+    module: "m4-sociotechnical-flow"
+    cluster_url: "/concepts/#cluster-sociotechnical"
+    summary: "Every observable behavior acquires implicit consumers (Hyrum), while WIP governs latency (L=lambda*W)."
+    vector: [0.76, 0.58, 0.94, 0.68, 0.65]
+  - id: "k:wu-wei-cook-ding"
+    label: "Wu Wei & Cook Ding's Blade"
+    module: "m5-craft-and-deterministic-seams"
+    cluster_url: "/concepts/#cluster-craft"
+    summary: "Moving through natural architectural joints cleanly instead of hacking bluntly against coupled bones."
+    vector: [0.88, 0.42, 0.65, 0.65, 0.82]
+  - id: "k:chesterton-fence"
+    label: "Chesterton's Fence"
+    module: "m5-craft-and-deterministic-seams"
+    cluster_url: "/concepts/#cluster-sociotechnical"
+    summary: "Never remove an existing constraint until you understand the failure mode it was erected to prevent."
+    vector: [0.78, 0.35, 0.75, 0.72, 0.84]
+  - id: "k:characterization-strangler"
+    label: "Characterization & Strangler Fig"
+    module: "m5-craft-and-deterministic-seams"
+    cluster_url: "/concepts/#cluster-craft"
+    summary: "Pin actual legacy behavior via replay and intercept edges before replacing internal modules."
+    vector: [0.95, 0.45, 0.60, 0.92, 0.62]
+  - id: "k:deterministic-environment"
+    label: "Deterministic Agent Environment"
+    module: "m5-craft-and-deterministic-seams"
+    cluster_url: "/concepts/#cluster-craft"
+    summary: "Embedding hard invariants into schemas, types, lints, and runtime checks before scaling agent autonomy."
+    vector: [0.86, 0.48, 0.58, 0.98, 0.74]
+  - id: "k:popper-falsification"
+    label: "Popperian Falsificationism"
+    module: "m6-epistemology-and-apparent-consensus"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Treating system maps and agent explanations as conjectures tested against concrete counterexamples."
+    vector: [0.70, 0.55, 0.50, 0.85, 0.98]
+  - id: "k:peirce-consensus"
+    label: "Apparent Consensus (Peirce)"
+    module: "m6-epistemology-and-apparent-consensus"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Distinct observers converge on shared working reality through public boundary criteria and reproducible verdicts."
+    vector: [0.72, 0.48, 0.78, 0.80, 0.96]
+  - id: "k:polanyi-tacit"
+    label: "Tacit Knowledge (Polanyi)"
+    module: "m6-epistemology-and-apparent-consensus"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Externalizing unspoken practitioner intuition into durable assumptions, non-goals, and guardrails."
+    vector: [0.60, 0.38, 0.72, 0.62, 0.95]
+  - id: "k:second-order-cynefin"
+    label: "Second-Order Cybernetics & Cynefin"
+    module: "m6-epistemology-and-apparent-consensus"
+    cluster_url: "/concepts/#cluster-sociotechnical"
+    summary: "Placing the observer inside the circuit and matching deterministic vs. complex sensemaking regimes."
+    vector: [0.65, 0.68, 0.82, 0.58, 0.94]
+  - id: "k:extended-mind"
+    label: "Extended Mind & Stigmergy"
+    module: "m7-bonsai-garden-ambient-context"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Leaving structured maps, schemas, and handoffs in the workspace so thought lives reliably across turns."
+    vector: [0.68, 0.40, 0.76, 0.75, 0.95]
+  - id: "k:bonsai-pruning"
+    label: "Careful Bonsai Pruning"
+    module: "m7-bonsai-garden-ambient-context"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Shaping nonlinear associative branches intentionally rather than machete-truncating context into amnesia."
+    vector: [0.58, 0.50, 0.66, 0.68, 0.97]
+  - id: "k:buckaroo-seed"
+    label: "The Buckaroo Bonsais Lineage"
+    module: "m7-bonsai-garden-ambient-context"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "2022 Confluence Proc linter -> Nov 2023 local Ollama -> Feb 2024 OTel step continuity & JSON Schema inference."
+    vector: [0.84, 0.52, 0.62, 0.88, 0.86]
+  - id: "k:variational-paths"
+    label: "Fermat Least Time & Geodesics"
+    module: "m8-variational-bisociation"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Perceiving the global extremal path/surface a distributed system follows across states instead of isolated steps."
+    vector: [0.76, 0.92, 0.55, 0.78, 0.90]
+  - id: "k:optical-refraction"
+    label: "Refractive Seams & Light Cones"
+    module: "m8-variational-bisociation"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Inserting typed boundaries like prisms into running streams to split blurred latency into distinct spectra."
+    vector: [0.88, 0.96, 0.42, 0.82, 0.86]
+  - id: "k:adjacent-possible"
+    label: "Adjacent Possible & Mode Collapse"
+    module: "m8-variational-bisociation"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Injecting exogenous human variety across probabilistic tracks to open non-average reachable futures."
+    vector: [0.52, 0.65, 0.58, 0.74, 0.98]
+  - id: "k:bisociation"
+    label: "Bisociation Across Matrices"
+    module: "m8-variational-bisociation"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Connecting unlinked conceptual and structural planes at a shared isomorphism to unlock novel leaps."
+    vector: [0.64, 0.72, 0.66, 0.68, 0.99]
+  - id: "k:structural-holes"
+    label: "Structural Holes & Weak-Tie Bridges"
+    module: "m8-variational-bisociation"
+    cluster_url: "/concepts/#cluster-sociotechnical"
+    summary: "Bridging edges across disconnected clusters yields disproportionate insight beyond dense local cliques."
+    vector: [0.60, 0.62, 0.92, 0.58, 0.92]
+  - id: "k:bootstrapping-will"
+    label: "Bootstrapped Human Will"
+    module: "m8-variational-bisociation"
+    cluster_url: "/concepts/#cluster-epistemology"
+    summary: "Co-evolving graphs, language, and probabilistic tools under falsifiable selection so human intent steers complexity."
+    vector: [0.70, 0.60, 0.72, 0.80, 0.98]
+
+edges:
+  - { source: "k:posiwid", target: "k:seams", type: "operationalizes", rationale: "Declared seams let you measure what the system actually does." }
+  - { source: "k:aop-join-points", target: "k:seams", type: "grounds", rationale: "Compile/middleware join points generalize into boundary seam wrappers." }
+  - { source: "k:seams", target: "k:pair-conservation", type: "formalizes", rationale: "Every seam ingress is governed by 1:1 terminal closure invariants." }
+  - { source: "k:map-territory", target: "k:popper-falsification", type: "bridges", rationale: "Maps earn trust only through testable discrepancies against reality." }
+  - { source: "k:pair-conservation", target: "k:cohort-isolation", type: "prerequisite", rationale: "Closed pairs still poison SLOs unless synthetic probes are quarantined." }
+  - { source: "k:goodhart", target: "k:honest-no-data", type: "warns_against", rationale: "Zero-sample placeholders must stay NoData to prevent metric gaming." }
+  - { source: "k:nyquist-shannon", target: "k:gates-waits", type: "operationalizes", rationale: "Tail sampling bound to fastest transitions retains every held/failed gate." }
+  - { source: "k:nyquist-shannon", target: "k:optical-refraction", type: "bridges", rationale: "Signal resolution governs what a prism/boundary can decompose without aliasing." }
+  - { source: "k:requisite-variety", target: "k:adjacent-possible", type: "bridges", rationale: "Exogenous human variety keeps probabilistic systems from collapsing." }
+  - { source: "k:gates-waits", target: "k:dead-man-sweep", type: "formalizes", rationale: "Explicit gate states complement TTL timeout closure for hung waits." }
+  - { source: "k:conway", target: "k:ddd-contexts", type: "prerequisite", rationale: "Team communication shapes where schema/ACL contracts actually hold." }
+  - { source: "k:hyrum-littles-law", target: "k:characterization-strangler", type: "operationalizes", rationale: "Pin implicit Hyrum consumers before cutting legacy internals." }
+  - { source: "k:wu-wei-cook-ding", target: "k:characterization-strangler", type: "operationalizes", rationale: "Find existing joints via telemetry before carving a codebase." }
+  - { source: "k:chesterton-fence", target: "k:deterministic-environment", type: "grounds", rationale: "Encode why legacy guards exist into schema checks and linters." }
+  - { source: "k:polanyi-tacit", target: "k:peirce-consensus", type: "bridges", rationale: "Externalized intuition stabilizes consensus across human and AI observers." }
+  - { source: "k:second-order-cynefin", target: "k:optical-refraction", type: "bridges", rationale: "Observers embedded inside circuits refract system paths via their chosen lens." }
+  - { source: "k:buckaroo-seed", target: "k:deterministic-environment", type: "grounds", rationale: "Nov 2023 Proc rules + local Ollama + Feb 2024 JSON Schema prefigure agent gates." }
+  - { source: "k:buckaroo-seed", target: "k:bonsai-pruning", type: "bridges", rationale: "OTel multi-step identity met careful non-destructive context pruning." }
+  - { source: "k:bonsai-pruning", target: "k:extended-mind", type: "operationalizes", rationale: "Pruning keeps workspace stigmergy lean instead of triggering Jevons bloat." }
+  - { source: "k:jevons-paradox", target: "k:bonsai-pruning", type: "warns_against", rationale: "Cheap AI generation fills context windows unless actively pruned." }
+  - { source: "k:variational-paths", target: "k:seams", type: "bridges", rationale: "Least-action geodesics reveal why traffic routes through shadow fallbacks." }
+  - { source: "k:structural-holes", target: "k:bisociation", type: "operationalizes", rationale: "Bridging disconnected clusters unlocks cross-domain creative leaps." }
+  - { source: "k:bisociation", target: "k:bootstrapping-will", type: "bridges", rationale: "Cross-graph search + formal verification expands human intent without cargo-cult drift." }
+  - { source: "k:popper-falsification", target: "k:bootstrapping-will", type: "formalizes", rationale: "Refutation gates filter candidate cross-graph leaps into verified knowledge." }

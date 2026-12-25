@@ -5,9 +5,9 @@ nodes:
     provenance: "Clustered Reference · 7 Clusters, 41 Topics"
     summary: "Discrete definitions, OpenTelemetry concept parity, socio-technical flow constraints, and foundational epistemology."
     onward:
-      - title: "7-Module Syllabus"
+      - title: "8-Module Keyed Syllabus"
         url: "/syllabus/"
-        note: "Self-study progression across PVL, The Sound Above & Studio Workbench"
+        note: "Graphed & 5D-vectorized syllabus corpus with Z3 proofs and citations"
       - title: "Lineage & Primary Sources"
         url: "/lineage/"
         note: "Author attributions, SCMC/Geekfest history, and essays"
@@ -18,8 +18,8 @@ nodes:
   /syllabus/:
     terrain: "Learn & Concepts"
     terrain_url: "/learn/"
-    provenance: "7-Module Cross-Series Syllabus"
-    summary: "Sequenced self-study track uniting PVL labs, The Sound Above interviews, Studio Workbench reaction videos, and Ramblin' & AImblin' conceptual seeds."
+    provenance: "8-Module Keyed Corpus · Graph + 5D Vectors"
+    summary: "Sequenced self-study track with interactive graph/vector explorer, citations, Z3 proofs, backlinks, and JSON corpus (/syllabus/corpus.json)."
     onward:
       - title: "41 Concepts & Clusters"
         url: "/concepts/"
