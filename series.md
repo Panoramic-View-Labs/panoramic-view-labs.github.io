@@ -17,11 +17,11 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
   </div>
 </section>
 
-<section class="card" aria-labelledby="concepts-demo-heading">
-  <h2 id="concepts-demo-heading">Live Proof Demo: Concepts in Motion</h2>
-  <p class="lede">Recorded directly from the live observability stack: operational vs. control cohort comparison, Z3 boundary proof checks, macOS <code>launchd</code> OTLP collector tap into Postgres views, and Groma/Graphify sensemaking.</p>
+<section class="video-stage" aria-labelledby="concepts-demo-heading">
+  <h2 id="concepts-demo-heading" style="margin-top:0;">Live Proof Demo: Concepts in Motion</h2>
+  <p class="section-lead">Recorded directly from the live observability stack: operational vs. control cohort comparison, Z3 boundary proof checks, macOS <code>launchd</code> OTLP collector tap into Postgres views, and Groma/Graphify sensemaking.</p>
   <figure class="demo-video">
-    <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border);background:#0d1117;">
+    <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}">
       <source src="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}" type="video/mp4">
       <track kind="captions" src="{{ '/assets/video/pvl-concepts-demo.vtt' | relative_url }}" srclang="en" label="English captions" default>
       Your browser does not support HTML5 video. You can <a href="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}">download the demo MP4</a>.
@@ -32,7 +32,7 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
 
 {% for season in c.seasons %}
 <h2>{{ season.name }}</h2>
-<p style="color:var(--muted);">{{ season.description }}</p>
+<p class="section-lead">{{ season.description }}</p>
 
 <div class="cards" style="grid-template-columns: 1fr; gap: 1.15rem;">
   {% for ep in season.episodes %}
@@ -81,7 +81,7 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
 
 {% if c.bonus_shorts %}
 <h2>Field Shorts &amp; Live Incident Cuts</h2>
-<p style="color:var(--muted);">Focused 9:16 vertical cuts connecting live system telemetry, CVE remediation discipline, and commit-anchored window diffs.</p>
+<p class="section-lead">Focused 9:16 vertical cuts connecting live system telemetry, CVE remediation discipline, and commit-anchored window diffs.</p>
 <div class="cards" style="grid-template-columns: 1fr; gap: 1.15rem;">
   {% for sh in c.bonus_shorts %}
   <article class="card" id="{{ sh.id }}">

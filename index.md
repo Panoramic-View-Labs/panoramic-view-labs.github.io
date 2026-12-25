@@ -159,6 +159,7 @@ description: Catch silent workflow failures that green HTTP 200 dashboards miss.
     <ul>
       <li><a href="{{ '/developers/' | relative_url }}">For Developers Hub</a> (6 repositories, specs, local <code>make proof-lab</code> quickstart)</li>
       <li><a href="{{ '/cookbook/' | relative_url }}">Zero-SDK Cookbook</a> (OTel Collector OTTL + tail sampling)</li>
+      <li><a href="{{ '/concepts/#concept-parity' | relative_url }}">Concept Parity &amp; 6 Clusters</a> (how <code>traceparent</code>, <code>trace</code>, and <code>span</code> map to PVL)</li>
       <li><a href="{{ '/gates-and-waits/' | relative_url }}">Gates &amp; Waits</a> and <a href="{{ '/semconv/' | relative_url }}">Semantic Conventions</a></li>
     </ul>
   </details>

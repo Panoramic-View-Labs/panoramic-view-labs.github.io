@@ -36,7 +36,7 @@ image: /assets/images/og-learn.png
 <section id="concept-parity" aria-labelledby="concept-parity-h" style="margin-bottom: 1.75rem;">
   <h2 id="concept-parity-h">Concept Parity Across Abstractions (OTel &lt;-&gt; Panoramic View &lt;-&gt; System Laws)</h2>
   <p class="section-lead">
-    <strong>Conceptual Spine:</strong> Panoramic View neither replaces OpenTelemetry primitives nor invents detached jargon. Instead, every W3C / OTel wire field maps cleanly onto a higher-order structural invariant and a socio-technical system law so telemetry, code boundaries, and team ownership speak one shared grammar.
+    <strong>Start Here in 30 Seconds:</strong> You do not need all thirty-five definitions on day one. Start with three fields layered onto normal OpenTelemetry traces: <code>journey_id</code> (which durable customer flow), <code>boundary.pair_id</code> (did its start close 1:1 with a verified outcome?), and <code>cohort</code> (live <code>operational</code> traffic vs. synthetic <code>control</code> tests). Every table below shows how those three primitives scale upward into socio-technical architecture.
   </p>
   <div class="diagram-frame" style="margin-bottom: 1rem;">
     <img src="{{ '/assets/diagrams/otel-circulation-topologies.svg' | relative_url }}" alt="Conceptual parity mapping W3C traceparent, trace_id, span_id, and attributes onto Panoramic View abstractions and the four-pillar OpenTelemetry socio-technical circulation loop." style="width:100%; height:auto; display:block; border-radius:10px;" />

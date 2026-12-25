@@ -61,6 +61,16 @@ REQUIRED_OUTPUTS = [
     "assets/video/phalanx-duel-layer-telemetry-poster.png",
     "assets/video/short-phalanx-duel-board-derived-9x16.mp4",
     "assets/video/short-phalanx-duel-board-derived-poster.png",
+    "assets/video/pvl-concepts-demo.vtt",
+    "assets/video/ep-01-4d-plus-perspective.vtt",
+    "assets/video/ep-01-4d-plus-perspective-short.vtt",
+    "assets/video/ep-02-silent-drop-16x9.vtt",
+    "assets/video/ep-02-silent-drop-short.vtt",
+    "assets/video/short-ruby2shell-commit-diff.vtt",
+    "assets/video/short-4d-mapper-gear-sampling.vtt",
+    "assets/video/phalanx-duel-layer-telemetry-16x9.vtt",
+    "assets/video/short-phalanx-duel-board-derived-9x16.vtt",
+    "assets/diagrams/otel-circulation-topologies.svg",
     "assets/diagrams/roadmap-dag.svg",
     "assets/diagrams/with-vs-without.svg",
     "schemas/panoramic.event.v1.schema.json",
@@ -128,6 +138,14 @@ def main() -> int:
             target = resolve_local_ref(ref)
             if target is not None and not target.exists():
                 errors.append(f"{html.relative_to(SITE)}: broken local ref '{ref}' -> {target}")
+
+        rel_html = str(html.relative_to(SITE))
+        if "<video" in text and 'kind="captions"' not in text:
+            errors.append(f"{rel_html}: <video> missing <track kind=\"captions\">")
+        if 'id="cmdPaletteBackdrop"' not in text:
+            errors.append(f"{rel_html}: missing Cmd+Shift+K command palette markup")
+        if rel_html != "index.html" and ('class="pvl-breadcrumb"' not in text or 'class="pvl-onward"' not in text):
+            errors.append(f"{rel_html}: missing top breadcrumb or bottom onward navigation landmark")
 
     if errors:
         for e in errors:
